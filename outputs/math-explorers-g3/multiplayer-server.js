@@ -9,6 +9,7 @@ const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: false }, maxHttpBufferSize: 1e5 });
 const PORT = Number(process.env.PORT || 3000);
 const rooms = new Map([['EGYPT', { code:'EGYPT', private:false, players:new Map(), challenge:null, scores:{} }]]);
+const livePresence = new Map();
 const MAX_PLAYERS = 24;
 const EMOTES = new Set(['👋','❤️','😂','🎉','⭐','👏','😊']);
 const MESSAGES = new Set(['Hello!','Let’s solve a quest!','Great job!','Follow me!','Thank you!','مرحباً!','هيا نحل مهمة!','أحسنت!','اتبعني!','شكراً!']);
@@ -18,6 +19,19 @@ app.get('/api/config',(_req,res)=>res.json({url:process.env.SUPABASE_URL||'',key
 app.use((req,res,next)=>{if(/^\/(supabase|node_modules)(\/|$)/i.test(req.path)||/\.(sql|ya?ml|md|json|bat|tmp|log)$/i.test(req.path)||req.path.startsWith('/.'))return res.sendStatus(404);next()});
 app.use(express.static(__dirname,{dotfiles:'deny'}));
 app.get('/health', (_req,res) => res.json({ ok:true, service:'Math Explorers multiplayer', rooms:rooms.size }));
+const supabaseUrl = process.env.SUPABASE_URL || '';
+const supabaseKey = process.env.SUPABASE_ANON_KEY || '';
+async function supaGet(path, token) {
+  if (!supabaseUrl || !supabaseKey || !token) throw new Error('PRESENCE_NOT_CONFIGURED');
+  const response = await fetch(supabaseUrl + path, { headers:{ apikey:supabaseKey, Authorization:'Bearer '+token } , signal:AbortSignal.timeout(5000) });
+  if (!response.ok) throw new Error('PRESENCE_AUTH_FAILED');
+  return response.json();
+}
+function presenceSnapshot(id) {
+  const p=livePresence.get(id);
+  return p ? { learnerId:id, online:p.online, activity:p.activity, game:p.game, changedAt:p.changedAt } :
+    { learnerId:id, online:false, activity:'offline', game:'', changedAt:null };
+}
 function cleanText(v, max=18) { return String(v || '').replace(/[<>\u0000-\u001f]/g,'').trim().slice(0,max); }
 function cleanLook(v) {
   if (!v || typeof v !== 'object') return {};
@@ -38,6 +52,47 @@ function leave(socket) {
   if (!room.players.size && room.private) rooms.delete(code); else emitRoom(room);
 }
 io.on('connection', socket => {
+  socket.on('presence:authenticate', async (payload={},ack=()=>{}) => {
+    try {
+      const token=String(payload.token||'');
+      const users=await supaGet('/auth/v1/user',token);
+      const userId=users.id;
+      const profiles=await supaGet('/rest/v1/profiles?select=role&user_id=eq.'+encodeURIComponent(userId),token);
+      const profile=profiles[0];
+      if(!profile || !['student','parent','teacher','admin'].includes(profile.role)) return ack({ok:false,error:'PROFILE_REQUIRED'});
+      let learnerId=null;
+      if(profile.role==='student') {
+        const learners=await supaGet('/rest/v1/learners?select=id&owner_id=eq.'+encodeURIComponent(userId),token);
+        if(!learners[0]) return ack({ok:false,error:'STUDENT_RECORD_REQUIRED'});
+        learnerId=learners[0].id;
+      }
+      socket.data.presence={userId,role:profile.role,token,learnerId};
+      ack({ok:true,role:profile.role,learnerId});
+    } catch { ack({ok:false,error:'PRESENCE_AUTH_FAILED'}); }
+  });
+  socket.on('presence:update', (data={}) => {
+    const auth=socket.data.presence;
+    if(!auth || auth.role!=='student' || !auth.learnerId) return;
+    const activity=data.activity==='playing'?'playing':'on-map';
+    const game=activity==='playing'?cleanText(data.game,48):'';
+    const p=livePresence.get(auth.learnerId)||{sockets:new Set()};
+    p.sockets.add(socket.id);p.online=true;p.activity=activity;p.game=game;p.changedAt=Date.now();livePresence.set(auth.learnerId,p);
+    io.to('learner:'+auth.learnerId).emit('presence:status',presenceSnapshot(auth.learnerId));
+  });
+  socket.on('presence:watch', async (payload={},ack=()=>{}) => {
+    const auth=socket.data.presence,ids=Array.isArray(payload.learnerIds)?[...new Set(payload.learnerIds.filter(x=>typeof x==='string'))].slice(0,100):[];
+    if(!auth || !['parent','teacher','admin'].includes(auth.role)) return ack({ok:false,error:'ADULT_PROFILE_REQUIRED'});
+    if(auth.role==='admin') return ack({ok:false,error:'Admin monitoring is not enabled in this pilot'});
+    if(!ids.length) return ack({ok:true,presence:[]});
+    try {
+      const query=encodeURIComponent('('+ids.join(',')+')');
+      const links=await supaGet('/rest/v1/viewer_links?select=learner_id&viewer_id=eq.'+encodeURIComponent(auth.userId)+'&learner_id=in.'+query,auth.token);
+      const authorized=new Set(links.map(x=>x.learner_id));
+      const presence=[];
+      for(const id of authorized){socket.join('learner:'+id);presence.push(presenceSnapshot(id))}
+      ack({ok:true,presence});
+    } catch { ack({ok:false,error:'PRESENCE_WATCH_FAILED'}); }
+  });
   socket.on('room:create', (data={}, ack=()=>{}) => {
     leave(socket);
     let code = roomCode(); while (rooms.has(code)) code = roomCode();
@@ -86,6 +141,6 @@ io.on('connection', socket => {
     const now=Date.now();if(now-p.lastChat<900)return;p.lastChat=now;
     io.to(r.code).emit('chat:message',{id:p.id,name:p.name,message,at:now});
   });
-  socket.on('disconnect',()=>leave(socket));
+  socket.on('disconnect',()=>{const auth=socket.data.presence;if(auth?.role==='student'&&auth.learnerId){const p=livePresence.get(auth.learnerId);if(p){p.sockets.delete(socket.id);if(!p.sockets.size){p.online=false;p.activity='offline';p.game='';p.changedAt=Date.now();livePresence.set(auth.learnerId,p);io.to('learner:'+auth.learnerId).emit('presence:status',presenceSnapshot(auth.learnerId))}}}leave(socket)});
 });
 server.listen(PORT,()=>console.log(`Math Explorers multiplayer server listening on http://localhost:${PORT}`));
