@@ -111,3 +111,5 @@ body{background:linear-gradient(145deg,#78d8d2,#e5f5c9 45%,#ffd99b);color:var(--
 .voice-privacy{margin:0;color:#71828a;font-size:10px;line-height:1.5}.voice-quest .ar-game-actions{margin-top:2px}
 @media(max-width:680px){.voice-quest{grid-template-columns:1fr;padding:10px;gap:12px}.voice-quest-art{min-height:205px}.voice-quest-art>span{font-size:62px}.voice-quest-copy{padding:4px}.voice-scroll{font-size:22px;padding:13px}.questorya-world-brand{width:95px;padding:2px 4px}}
 @media(prefers-reduced-motion:reduce){.ar-challenge-art>span,.voice-quest-art>span,.voice-ripple,.voice-meter.active i{animation:none}}
+
+.voice-error-code{display:block;padding:7px 10px;border:1px solid #e7b2a8;border-radius:9px;background:#fff0ec;color:#a24035;font-size:10px;font-weight:850;line-height:1.5}.voice-error-code[hidden]{display:none}
