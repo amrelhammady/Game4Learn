@@ -15,9 +15,11 @@ Bootstrap the first administrator once:
 
 3. Sign in as Admin and create teacher accounts.
 4. Teachers sign in, create a parent account by email, then create a student account and select that parent. The student is linked to both the parent and teacher automatically.
-5. The teacher receives a student login ID or adult email plus a generated temporary password. Share it directly with the intended person. Student logins use the generated ID; parent, teacher, and admin logins use email.
+5. The teacher receives a student nickname plus a generated temporary password. The student signs in with that nickname. Parent, teacher, and admin accounts sign in with email.
 
-Accounts created by the Edge Function have their email confirmed and no invitation email is sent. Password reset and forced password change are not implemented in this demo.
+Every role can change its own password from its role dashboard. Admins can set a new password for any other account. Accounts created by the Edge Function have their email confirmed; no invitation email is sent. Teachers must share the generated temporary password directly with the intended person.
+
+Parent and teacher dashboards include score changes, achievements, saved math stages, student-to-parent assignments, and live presence indicators for online, away, on-map, and currently-playing states.
 
 ## Render service
 
