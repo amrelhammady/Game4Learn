@@ -27,6 +27,30 @@ async function supaGet(path, token) {
   if (!response.ok) throw new Error('PRESENCE_AUTH_FAILED');
   return response.json();
 }
+let cachedSpeechAccessToken='',speechAccessTokenExpires=0;
+async function getSpeechAccessToken(){
+  const raw=process.env.GOOGLE_SERVICE_ACCOUNT_JSON;
+  if(!raw)return '';
+  const now=Math.floor(Date.now()/1000);
+  if(cachedSpeechAccessToken&&speechAccessTokenExpires>now+60)return cachedSpeechAccessToken;
+  const credential=JSON.parse(raw);
+  if(!credential.client_email||!credential.private_key)throw new Error('SPEECH_OAUTH_CREDENTIALS_INVALID');
+  const encode=value=>Buffer.from(JSON.stringify(value)).toString('base64url');
+  const header=encode({alg:'RS256',typ:'JWT'});
+  const payload=encode({iss:credential.client_email,scope:'https://www.googleapis.com/auth/cloud-platform',aud:credential.token_uri||'https://oauth2.googleapis.com/token',iat:now,exp:now+3600});
+  const unsigned=header+'.'+payload,signer=crypto.createSign('RSA-SHA256');
+  signer.update(unsigned);signer.end();
+  const assertion=unsigned+'.'+signer.sign(credential.private_key,'base64url');
+  const response=await fetch(credential.token_uri||'https://oauth2.googleapis.com/token',{
+    method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:new URLSearchParams({grant_type:'urn:ietf:params:oauth:grant-type:jwt-bearer',assertion}).toString(),
+    signal:AbortSignal.timeout(10000)
+  });
+  const result=await response.json().catch(()=>null);
+  if(!response.ok||!result?.access_token)throw new Error('SPEECH_OAUTH_TOKEN_FAILED');
+  cachedSpeechAccessToken=result.access_token;speechAccessTokenExpires=now+Number(result.expires_in||3600);
+  return cachedSpeechAccessToken;
+}
 
 const VOICE_PASSAGES = {
   ar: new Set([
@@ -44,7 +68,7 @@ const voiceLastRequest = new Map();
 app.post('/api/voice/coach', express.json({limit:'2mb'}), async (req,res) => {
   res.setHeader('Cache-Control','no-store');
   const speechApiKey=process.env.GOOGLE_SPEECH_API_KEY||process.env.GEMINI_API_KEY;
-  if(!speechApiKey) return res.status(503).json({code:'SPEECH_NOT_CONFIGURED'});
+  if(!speechApiKey&&!process.env.GOOGLE_SERVICE_ACCOUNT_JSON) return res.status(503).json({code:'SPEECH_NOT_CONFIGURED'});
   const token=String(req.get('authorization')||'').replace(/^Bearer\s+/i,'');
   if(!token) return res.status(401).json({code:'STUDENT_SIGN_IN_REQUIRED'});
   const {audio,mimeType,expected,language}=req.body||{};
@@ -64,8 +88,10 @@ app.post('/api/voice/coach', express.json({limit:'2mb'}), async (req,res) => {
   if(voiceLastRequest.size>4000) for(const [id,at] of voiceLastRequest) if(now-at>60000) voiceLastRequest.delete(id);
   const encoding=mime==='audio/webm'?'WEBM_OPUS':'OGG_OPUS';
   try {
+    const accessToken=await getSpeechAccessToken();
+    const authHeaders=accessToken?{Authorization:'Bearer '+accessToken}:{'x-goog-api-key':speechApiKey};
     const upstream=await fetch('https://speech.googleapis.com/v1/speech:recognize',{
-      method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':speechApiKey},
+      method:'POST',headers:{'Content-Type':'application/json',...authHeaders},
       body:JSON.stringify({config:{encoding,sampleRateHertz:48000,languageCode:language==='ar'?'ar-EG':'en-US',enableAutomaticPunctuation:true,model:'latest_long',maxAlternatives:3},audio:{content:audio}}),
       signal:AbortSignal.timeout(25000)
     });
@@ -79,7 +105,7 @@ app.post('/api/voice/coach', express.json({limit:'2mb'}), async (req,res) => {
         let code='SPEECH_PERMISSION_DENIED';
         if(reasons.includes('SERVICE_DISABLED')||message.includes('speech-to-text api has not been used')||message.includes('api is disabled'))code='SPEECH_SERVICE_DISABLED';
         else if(reasons.includes('API_KEY_SERVICE_BLOCKED')||reasons.includes('API_KEY_INVALID')||message.includes('api key not valid'))code='SPEECH_API_KEY_RESTRICTED';
-        else if(googleStatus==='UNAUTHENTICATED'||message.includes('oauth')||message.includes('credentials are required'))code='SPEECH_OAUTH_REQUIRED';
+        else if(!process.env.GOOGLE_SERVICE_ACCOUNT_JSON||googleStatus==='UNAUTHENTICATED'||message.includes('oauth')||message.includes('credentials are required'))code='SPEECH_OAUTH_REQUIRED';
         console.warn('Speech API authorization rejected',{httpStatus:upstream.status,googleStatus,reasons});
         return res.status(503).json({code});
       }
@@ -91,7 +117,10 @@ app.post('/api/voice/coach', express.json({limit:'2mb'}), async (req,res) => {
     const alternatives=(result?.results||[]).flatMap(x=>x.alternatives||[]);
     const best=alternatives[0]||{};
     return res.json({transcript:String(best.transcript||'').slice(0,180),confidence:Number(best.confidence)||0});
-  } catch {
+  } catch(error) {
+    if(error instanceof SyntaxError)return res.status(503).json({code:'SPEECH_OAUTH_CREDENTIALS_INVALID'});
+    if(error?.message==='SPEECH_OAUTH_CREDENTIALS_INVALID')return res.status(503).json({code:'SPEECH_OAUTH_CREDENTIALS_INVALID'});
+    if(error?.message==='SPEECH_OAUTH_TOKEN_FAILED')return res.status(503).json({code:'SPEECH_OAUTH_TOKEN_FAILED'});
     return res.status(502).json({code:'SPEECH_API_UNAVAILABLE'});
   }
 });

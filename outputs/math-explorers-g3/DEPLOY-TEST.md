@@ -36,3 +36,8 @@ The parent dashboard includes a seven-day XP activity chart, linked-student summ
 Render stores SUPABASE_URL and the public SUPABASE_ANON_KEY. Never place a Supabase service-role secret in the browser or repository.
 
 Use fictional names and accounts only in this public pilot. This system has not been approved for real student data or production school use.
+
+
+## Voice reading service
+
+The English and Arabic voice-reading games record a short reading, send it to Google Cloud Speech-to-Text, and compare the transcript with the selected sentence. The app does not store the recording. The preferred server credential is `GOOGLE_SERVICE_ACCOUNT_JSON`; never put this value in browser code or commit it. Create a Google Cloud service account, grant it the Cloud Speech Client (`roles/speech.client`) role, enable the Speech-to-Text API and billing, then add the downloaded JSON key contents as a Render secret environment variable named `GOOGLE_SERVICE_ACCOUNT_JSON`. The older `GEMINI_API_KEY` variable is only retained as a fallback for projects whose API key is accepted by Speech-to-Text.
