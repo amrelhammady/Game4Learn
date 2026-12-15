@@ -71,9 +71,21 @@ app.post('/api/voice/coach', express.json({limit:'2mb'}), async (req,res) => {
     });
     const result=await upstream.json().catch(()=>null);
     if(!upstream.ok) {
-      if(upstream.status===401||upstream.status===403) return res.status(503).json({code:'SPEECH_API_KEY_REJECTED'});
+      if(upstream.status===401||upstream.status===403) {
+        const googleStatus=String(result?.error?.status||'').toUpperCase();
+        const details=Array.isArray(result?.error?.details)?result.error.details:[];
+        const reasons=details.map(x=>String(x.reason||'').toUpperCase());
+        const message=String(result?.error?.message||'').toLowerCase();
+        let code='SPEECH_PERMISSION_DENIED';
+        if(reasons.includes('SERVICE_DISABLED')||message.includes('speech-to-text api has not been used')||message.includes('api is disabled'))code='SPEECH_SERVICE_DISABLED';
+        else if(reasons.includes('API_KEY_SERVICE_BLOCKED')||reasons.includes('API_KEY_INVALID')||message.includes('api key not valid'))code='SPEECH_API_KEY_RESTRICTED';
+        else if(googleStatus==='UNAUTHENTICATED'||message.includes('oauth')||message.includes('credentials are required'))code='SPEECH_OAUTH_REQUIRED';
+        console.warn('Speech API authorization rejected',{httpStatus:upstream.status,googleStatus,reasons});
+        return res.status(503).json({code});
+      }
       if(upstream.status===429) return res.status(429).json({code:'SPEECH_API_BUSY'});
       if(upstream.status===400) return res.status(502).json({code:'SPEECH_REQUEST_REJECTED'});
+      console.warn('Speech API request failed',{httpStatus:upstream.status,googleStatus:result?.error?.status||'unknown'});
       return res.status(502).json({code:'SPEECH_API_UNAVAILABLE'});
     }
     const alternatives=(result?.results||[]).flatMap(x=>x.alternatives||[]);

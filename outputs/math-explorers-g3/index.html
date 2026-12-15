@@ -568,13 +568,19 @@ function renderReadingCoach(box,language,onBack){
   unsupported:'This browser cannot record audio here. Try the latest Chrome or Edge.',
   sign_in:'Your student sign-in expired. Refresh the page and sign in again.',
   not_configured:'Google Speech-to-Text is not configured on the test server yet.',
-  invalid_key:'Google Speech-to-Text rejected the API key. Check the key restriction and ensure the Speech-to-Text API is enabled.',
+  invalid_key:'Google rejected the Speech-to-Text key. Check that speech.googleapis.com is allowed in the key restrictions.',
+  service_disabled:'Cloud Speech-to-Text is not enabled for this Google project. Enable the API and billing there.',
+  oauth_required:'This Speech-to-Text endpoint requires Google service-account OAuth credentials. An API key alone is not accepted.',
+  permission:'Google denied Speech-to-Text access. Check the Google project, API status, and credentials.',
   rate:'Please wait a few seconds before your next reading.',
   network:'The reading service could not be reached. Check your internet connection and try again.',
   unavailable:'Google Speech-to-Text could not process this recording just now. Please try again.',
   audio:'The recording was too short or could not be prepared. Read the sentence again.',
   unknown:'The reading could not be checked. Please try again.'
- }:{microphone:'اسمح باستخدام الميكروفون من إعدادات المتصفح ثم حاول مرة أخرى.',secure:'يلزم فتح الموقع الآمن عبر HTTPS لتسجيل الصوت. أعد فتح الموقع.',unsupported:'هذا المتصفح لا يستطيع تسجيل الصوت هنا. جرّب أحدث إصدار من Chrome أو Edge.',sign_in:'انتهت جلسة الطالب. حدّث الصفحة وسجّل الدخول مجدداً.',not_configured:'لم يتم إعداد Google Speech-to-Text على خادم الاختبار بعد.',invalid_key:'رفضت Google Speech-to-Text المفتاح. تحقق من تقييد المفتاح وتفعيل الخدمة في Google Cloud.',rate:'انتظر بضع ثوانٍ قبل القراءة التالية.',network:'تعذر الاتصال بخدمة القراءة. تحقق من الإنترنت وحاول مرة أخرى.',unavailable:'تعذرت معالجة التسجيل بواسطة Google Speech-to-Text الآن. حاول مرة أخرى.',audio:'كان التسجيل قصيراً جداً أو تعذر تجهيزه. أعد قراءة الجملة.',unknown:'تعذر تقييم القراءة. حاول مرة أخرى.'};
+ }:{microphone:'اسمح باستخدام الميكروفون من إعدادات المتصفح ثم حاول مرة أخرى.',secure:'يلزم فتح الموقع الآمن عبر HTTPS لتسجيل الصوت. أعد فتح الموقع.',unsupported:'هذا المتصفح لا يستطيع تسجيل الصوت هنا. جرّب أحدث إصدار من Chrome أو Edge.',sign_in:'انتهت جلسة الطالب. حدّث الصفحة وسجّل الدخول مجدداً.',not_configured:'لم يتم إعداد Google Speech-to-Text على خادم الاختبار بعد.',invalid_key:'رفضت Google مفتاح خدمة تحويل الصوت إلى نص. اسمح بخدمة speech.googleapis.com ضمن قيود المفتاح.',
+ service_disabled:'خدمة Google Speech-to-Text غير مفعّلة لهذا المشروع. فعّل الخدمة والفوترة في Google Cloud.',
+ oauth_required:'هذا المسار يتطلب بيانات OAuth لحساب خدمة Google؛ مفتاح API وحده غير كافٍ.',
+ permission:'رفضت Google الوصول إلى خدمة تحويل الصوت. تحقق من المشروع وتفعيل الخدمة وبيانات الدخول.',rate:'انتظر بضع ثوانٍ قبل القراءة التالية.',network:'تعذر الاتصال بخدمة القراءة. تحقق من الإنترنت وحاول مرة أخرى.',unavailable:'تعذرت معالجة التسجيل بواسطة Google Speech-to-Text الآن. حاول مرة أخرى.',audio:'كان التسجيل قصيراً جداً أو تعذر تجهيزه. أعد قراءة الجملة.',unknown:'تعذر تقييم القراءة. حاول مرة أخرى.'};
   window.__voiceError=code;draw(messages[code]||messages.unknown);say(messages[code]||messages.unknown);
  };
  const dispose=()=>{discard=true;if(timer){clearTimeout(timer);timer=null}if(recorder&&recorder.state==='recording'){try{recorder.stop()}catch{}}recorder=null;stopTracks();listening=false;processing=false;if(window.speechSynthesis)window.speechSynthesis.cancel()};
@@ -588,7 +594,7 @@ function renderReadingCoach(box,language,onBack){
    const bytes=new Uint8Array(await blob.arrayBuffer());let binary='';for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));
    const response=await fetch('/api/voice/coach',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({audio:btoa(binary),mimeType:mime,expected:rows[round][0],language:en?'en':'ar'})});
    const data=await response.json().catch(()=>({}));
-   if(!response.ok){const codes={401:'sign_in',403:'sign_in',415:'unsupported',413:'audio',429:['VOICE_TRY_AGAIN_SOON','SPEECH_API_BUSY'].includes(data.code)?'rate':'unavailable',503:data.code==='SPEECH_API_KEY_REJECTED'?'invalid_key':'not_configured',502:data.code==='SPEECH_REQUEST_REJECTED'?'audio':'unavailable'};showError(codes[response.status]||'unknown');return}
+   if(!response.ok){const codes={401:'sign_in',403:'sign_in',415:'unsupported',413:'audio',429:['VOICE_TRY_AGAIN_SOON','SPEECH_API_BUSY'].includes(data.code)?'rate':'unavailable',503:data.code==='SPEECH_API_KEY_RESTRICTED'?'invalid_key':data.code==='SPEECH_SERVICE_DISABLED'?'service_disabled':data.code==='SPEECH_OAUTH_REQUIRED'?'oauth_required':data.code==='SPEECH_PERMISSION_DENIED'?'permission':'not_configured',502:data.code==='SPEECH_REQUEST_REJECTED'?'audio':'unavailable'};showError(codes[response.status]||'unknown');return}
    heard=String(data.transcript||'').slice(0,180);hasResult=true;processing=false;window.__voiceError='';const ratio=readingAccuracy(rows[round][0],heard),feedback=heard?(ratio>=.78?(en?'Wonderful reading! You read the sentence clearly.':'قراءة رائعة! قرأت الجملة بوضوح.'):(en?'Good try. Listen to the model and repeat the sentence.':'محاولة جيدة. استمع إلى النموذج ثم أعد قراءة الجملة.')):(en?'I did not hear clear words. Move closer to the microphone and try again.':'لم أسمع كلمات واضحة. اقترب من الميكروفون وحاول مرة أخرى.');passed=ratio>=.78;draw(feedback);window.MathFeedback?.attempt(passed);
    if(passed){window.MathFeedback?.celebrate();if(!awarded.has(round)){awarded.add(round);state.xp=(state.xp||0)+5;state.coins=(state.coins||0)+2}persist();say(en?'Wonderful reading!':'قراءة رائعة!')}
    else{persist();say(rows[round][0],.82)}
