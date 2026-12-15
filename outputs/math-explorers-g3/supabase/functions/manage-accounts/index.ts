@@ -13,6 +13,12 @@ function password() {
   const b = crypto.getRandomValues(new Uint8Array(24));
   return "G4L-" + Array.from(b, x => x.toString(36).padStart(2, "0")).join("").slice(0, 30) + "!a7";
 }
+async function studentEmail(login: string) {
+  const normal = login.trim().normalize("NFKC").toLocaleLowerCase("en-US");
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(normal));
+  const hex = Array.from(new Uint8Array(digest), x => x.toString(16).padStart(2, "0")).join("");
+  return "s" + hex.slice(0, 60) + "@students.game4learn.invalid";
+}
 
 Deno.serve(async req => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
@@ -32,7 +38,7 @@ Deno.serve(async req => {
     const body = await req.json();
     if (body.action === "roster") {
       if (caller.role === "admin") {
-        const { data, error } = await admin.from("profiles").select("user_id,role,nickname,login_id,created_at").in("role", ["teacher", "parent", "student"]).order("created_at", { ascending: false }).limit(500);
+        const { data, error } = await admin.from("profiles").select("user_id,role,nickname,login_id,created_at").order("created_at", { ascending: false }).limit(500);
         if (error) throw error;
         return response({ accounts: data || [] });
       }
@@ -51,9 +57,27 @@ Deno.serve(async req => {
         ? await admin.from("learners").select("id,nickname,snapshot,updated_at").in("id", learnerIds)
         : { data: [], error: null };
       if (studentErr) throw studentErr;
-      return response({ parents: (parents || []).map(parent => ({ parent, created_at: links?.find(x => x.parent_id === parent.user_id)?.created_at })), students: students || [] });
+      const { data: shares, error: shareErr } = learnerIds.length
+        ? await admin.from("viewer_links").select("learner_id,viewer_id").in("learner_id", learnerIds).neq("viewer_id", user.id)
+        : { data: [], error: null };
+      if (shareErr) throw shareErr;
+      const parentForLearner = (id: string) => {
+        const parentId = shares?.find(x => x.learner_id === id && parentIds.includes(x.viewer_id))?.viewer_id;
+        return parents?.find(x => x.user_id === parentId) || null;
+      };
+      return response({
+        parents: (parents || []).map(parent => ({ parent, created_at: links?.find(x => x.parent_id === parent.user_id)?.created_at })),
+        students: (students || []).map(learner => ({ learner, parent: parentForLearner(learner.id) })),
+      });
     }
     const action = String(body.action || "");
+    if (action === "set-password") {
+      if (caller.role !== "admin") return response({ error: "Only admins can change other accounts' passwords" }, 403);
+      if (typeof body.user_id !== "string" || typeof body.new_password !== "string" || body.new_password.length < 10) return response({ error: "Select an account and enter a password of at least 10 characters" }, 400);
+      const { error } = await admin.auth.admin.updateUserById(body.user_id, { password: body.new_password });
+      if (error) return response({ error: "Password update failed" }, 400);
+      return response({ ok: true });
+    }
     if (action === "create-teacher" && caller.role !== "admin") return response({ error: "Only admins can create teacher accounts" }, 403);
     if (["create-parent", "create-student"].includes(action) && caller.role !== "teacher") return response({ error: "Only teachers can create parent and student accounts" }, 403);
     if (!["create-teacher", "create-parent", "create-student"].includes(action)) return response({ error: "Unknown account action" }, 400);
@@ -63,10 +87,13 @@ Deno.serve(async req => {
     let email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
     if (action === "create-student") {
       if (typeof body.parent_id !== "string") return response({ error: "Select the parent account for this student" }, 400);
+      loginId = displayName.trim().normalize("NFKC").toLocaleLowerCase("en-US");
+      const { data: duplicate, error: duplicateError } = await admin.from("profiles").select("user_id").eq("login_id", loginId).maybeSingle();
+      if (duplicateError) throw duplicateError;
+      if (duplicate) return response({ error: "That student nickname is already in use. Choose a different one." }, 409);
       const { data: parentLink, error } = await admin.from("teacher_parent_links").select("parent_id").eq("teacher_id", user.id).eq("parent_id", body.parent_id).maybeSingle();
       if (error || !parentLink) return response({ error: "Choose a parent created by this teacher account" }, 403);
-      loginId = "S" + crypto.randomUUID().replaceAll("-", "").slice(0, 10).toUpperCase();
-      email = loginId.toLowerCase() + "@students.game4learn.invalid";
+      email = await studentEmail(loginId);
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return response({ error: "Enter a valid email address for this adult" }, 400);
     }
