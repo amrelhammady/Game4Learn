@@ -1,21 +1,32 @@
-# Test deployment
+# Game4Learn test deployment
 
-The app uses Render for the Node and Socket.IO server and Supabase for sign-in, learner progress, and adult dashboards.
+The app is live on the Render free plan. Supabase project game4learn provides authentication and stores linked learner progress. The database role migration is role-login-migration.sql; parent/student/teacher account creation is handled by the manage-accounts Edge Function.
 
-The Supabase test schema is in supabase/schema.sql. It is already applied to project game4learn. Students, parents, and teachers create separate test accounts in the Student / Parent / Teacher profiles panel under Settings. Student accounts generate one-hour, single-use codes for an adult. Progress updates sync to linked adult accounts. Use fictional nicknames only.
+## Role setup
 
-Render service:
+The site requires sign-in before opening the game. Public users cannot choose their own profile role.
+
+Bootstrap the first administrator once:
+
+1. In Supabase Dashboard, open Authentication and create/confirm the administrator account.
+2. In the SQL Editor, run this statement after replacing ADMIN_EMAIL with the same account email:
+
+   insert into public.profiles(user_id,role,nickname) select id,'admin','Game Admin' from auth.users where lower(email)=lower('ADMIN_EMAIL') on conflict (user_id) do nothing;
+
+3. Sign in as Admin and create teacher accounts.
+4. Teachers sign in, create a parent account by email, then create a student account and select that parent. The student is linked to both the parent and teacher automatically.
+5. The teacher receives a student login ID or adult email plus a generated temporary password. Share it directly with the intended person. Student logins use the generated ID; parent, teacher, and admin logins use email.
+
+Accounts created by the Edge Function have their email confirmed and no invitation email is sent. Password reset and forced password change are not implemented in this demo.
+
+## Render service
+
 - Repository: amrelhammady/Game4Learn
 - Root directory: outputs/math-explorers-g3
-- Runtime: Node
-- Build: npm install
-- Start: npm start
-- Health: /health
-- Region: Frankfurt
-- Plan: Free
+- Runtime: Node, build command npm ci, start command npm start
+- Region: Frankfurt, plan: Free
+- Health check: /health
 
-Set SUPABASE_URL and SUPABASE_ANON_KEY in Render environment settings. Use the public publishable key. Never use or expose the Supabase service_role secret.
+Render stores SUPABASE_URL and the public SUPABASE_ANON_KEY. Never place a Supabase service-role secret in the browser or repository.
 
-Render account billing verification is currently blocking creation of the free service. The Render dashboard requires a payment method before it will create this service. Once verified, redeploy the service. No payment should be made or paid plan selected.
-
-Render free services sleep when idle. Supabase free projects may pause after inactivity. This is a prototype only; do not use real student identifiers or treat it as approved for production.
+Use fictional names and accounts only in this public pilot. This system has not been approved for real student data or production school use.
