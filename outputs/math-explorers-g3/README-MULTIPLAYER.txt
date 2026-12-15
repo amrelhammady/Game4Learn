@@ -1,1 +1,52 @@
-TUFUSCBFWFBMT1JFUlMg4oCUIFNIQVJFRCBNVUxUSVBMQVlFUiBXT1JMRAo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CgpXSEFUJ1MgTkVXCi0gUmVhbCBzaGFyZWQgcm9vbXMgcG93ZXJlZCBieSBTb2NrZXQuSU8gKG5vdCBzaW11bGF0ZWQgTlBDIHBsYXllcnMpLgotIENyZWF0ZSBhIHByaXZhdGUgcm9vbSBhbmQgc2hhcmUgaXRzIHNpeC1jaGFyYWN0ZXIgY29kZSB3aXRoIGZyaWVuZHMuCi0gSm9pbiBhbiBleGlzdGluZyByb29tIGJ5IGNvZGUuCi0gU2VlIG90aGVyIGNvbm5lY3RlZCBleHBsb3JlcnMgbW92ZSBhcm91bmQgdGhlIHNhbWUgaXNvbWV0cmljIEVneXB0IHdvcmxkLgotIFBsYXllciBuYW1lcyBhbmQgY3VzdG9taXplZCBhdmF0YXIgYXBwZWFyYW5jZSBhcmUgc3luY2hyb25pemVkLgotIEZyaWVuZGx5IGVtb3RlcyBhcmUgYnJvYWRjYXN0IHRvIHRoZSByb29tLgotIENoaWxkLXNhZmUgcHJlc2V0IGNoYXQgbWVzc2FnZXMgKG5vIGZyZWUtdGV4dCBjaGF0KS4KLSBPbmxpbmUgcGxheWVyIGxpc3QsIHJvb20gc3RhdHVzLCBjb3B5LWNvZGUgYW5kIGxlYXZlLXJvb20gY29udHJvbHMuCi0gU2VydmVyLXNpZGUgaW5wdXQgdmFsaWRhdGlvbiwgcm9vbSBjYXBhY2l0eSBsaW1pdCBhbmQgYmFzaWMgbW92ZW1lbnQvY2hhdCByYXRlIGxpbWl0cy4KClJVTiBPTiBXSU5ET1dTCjEuIEluc3RhbGwgTm9kZS5qcyBMVFMgZnJvbSBodHRwczovL25vZGVqcy5vcmcvIChvbmNlKS4KMi4gRXh0cmFjdCB0aGUgY29tcGxldGUgcHJvamVjdCBmb2xkZXIuCjMuIERvdWJsZS1jbGljayBTVEFSVC1NVUxUSVBMQVlFUi1XSU5ET1dTLmJhdC4KICAgT3Igb3BlbiBhIHRlcm1pbmFsIGluIHRoaXMgZm9sZGVyIGFuZCBydW46CiAgICAgICBucG0gaW5zdGFsbAogICAgICAgbnBtIHN0YXJ0CjQuIE9wZW4gaHR0cDovL2xvY2FsaG9zdDozMDAwIGFuZCBzZWxlY3QgdGhlIPCfjI0gV29ybGQgbGluay4KNS4gSW4gdGhlIGlzb21ldHJpYyB3b3JsZCBzZWxlY3QgUGxheSBUb2dldGhlciAtPiBDcmVhdGUgcHJpdmF0ZSByb29tLgo2LiBPbiBhbm90aGVyIGNvbXB1dGVyL2RldmljZSBvbiB0aGUgc2FtZSBuZXR3b3JrLCBvcGVuIGh0dHA6Ly9ZT1VSLUhPU1QtTEFOLUlQOjMwMDAsCiAgIHRoZW4gY2hvb3NlIFBsYXkgVG9nZXRoZXIgYW5kIGVudGVyIHRoZSByb29tIGNvZGUuCgpJTlRFUk5FVCBNVUxUSVBMQVlFUgpUbyBwbGF5IGFjcm9zcyBkaWZmZXJlbnQgbmV0d29ya3MsIGRlcGxveSB0aGlzIGZvbGRlciB0byBhIE5vZGUuanMgaG9zdCB0aGF0IHN1cHBvcnRzCnBlcnNpc3RlbnQgV2ViU29ja2V0IGNvbm5lY3Rpb25zLiBTZXQgUE9SVCBpZiByZXF1aXJlZCBieSB0aGUgaG9zdCBhbmQgc2hhcmUgdGhlIGhvc3RlZApVUkwuIERvIG5vdCB1c2UgYSBzdGF0aWMtb25seSBob3N0aW5nIHNlcnZpY2UgZm9yIHRoZSBtdWx0aXBsYXllciBzZXJ2ZXIuCgpJTVBPUlRBTlQgREVQTE9ZTUVOVCBOT1RFUwotIFRoZSBicm93c2VyIGNsaWVudCBpcyBzZXJ2ZWQgYnkgdGhlIHNhbWUgTm9kZS9FeHByZXNzIHNlcnZlciBhcyB0aGUgU29ja2V0LklPIGVuZHBvaW50LgotIEZvciBwdWJsaWMgZGVwbG95bWVudCB1c2UgSFRUUFMgKFdTUyksIGNvbmZpZ3VyZSBob3N0LWxldmVsIHJhdGUgbGltaXRpbmcsIGJhY2t1cHMsCiAgbW9uaXRvcmluZywgYW5kIGFwcHJvcHJpYXRlIGNoaWxkLXNhZmV0eS9wcml2YWN5IGNvbnRyb2xzLgotIFRoaXMgc3RhcnRlciB1c2VzIHByaXZhdGUgcm9vbSBjb2RlcywgYnV0IGl0IGRvZXMgbm90IHlldCBpbXBsZW1lbnQgcGFyZW50LW1hbmFnZWQKICBhY2NvdW50cywgZHVyYWJsZSBzZXJ2ZXItc2lkZSBwbGF5ZXIgcHJvZmlsZXMsIG1vZGVyYXRpb24gY29uc29sZSwgb3IgY2xhc3Nyb29tIHJvc3Rlci4KLSBQbGF5ZXIgcHJvZ3Jlc3MgcmVtYWlucyBpbiB0aGUgZXhpc3RpbmcgYnJvd3NlciBsb2NhbCBzdG9yYWdlLiBNdWx0aXBsYXllciBwcmVzZW5jZSwKICByb29tIG1lbWJlcnNoaXAsIG1vdmVtZW50IGFuZCBjaGF0IGFyZSBsaXZlIG9ubHkgd2hpbGUgcGxheWVycyBhcmUgY29ubmVjdGVkLgotIERvIG5vdCBleHBvc2UgYSBjaGlsZCdzIHNjaG9vbCwgZnVsbCBuYW1lLCBwaG9uZSBudW1iZXIsIGxvY2F0aW9uIG9yIG90aGVyIHBlcnNvbmFsIGRhdGEuCiAgVXNlIGEgbmlja25hbWUuIENoYXQgaXMgaW50ZW50aW9uYWxseSByZXN0cmljdGVkIHRvIHByZWRlZmluZWQgcGhyYXNlcy4KClRST1VCTEVTSE9PVElORwotIElmIHRoZSBtdWx0aXBsYXllciBzdGF0dXMgc2F5cyBzZXJ2ZXIgdW5hdmFpbGFibGUsIHN0YXJ0IHRoZSBzZXJ2ZXIgdXNpbmcgdGhlIHN0ZXBzIGFib3ZlLgotIElmIHJlbW90ZSBwbGF5ZXJzIGRvIG5vdCBhcHBlYXIgYWNyb3NzIGRldmljZXMsIGNoZWNrIGZpcmV3YWxsIGFjY2VzcyB0byB0aGUgc2VsZWN0ZWQgcG9ydC4KLSBJZiBkZXBsb3lpbmcgYmVoaW5kIGEgcHJveHksIGVuc3VyZSBXZWJTb2NrZXQgdXBncmFkZXMgYXJlIGVuYWJsZWQuCgpWSVNVQUwgUkVGRVJFTkNFClRoZSBzdXBwbGllZCBjaGliaSBFZ3lwdGlhbiBleHBsb3JlciBhcnR3b3JrIGlzIGluY2x1ZGVkIGF0CmFzc2V0cy9hdmF0YXItc3R5bGUtcmVmZXJlbmNlLndlYnAgYXMgYSBkZXNpZ24gcmVmZXJlbmNlIGZvciBmdXR1cmUgYXZhdGFyLApwZXQtY29tcGFuaW9uIGFuZCBjdXN0b21pemF0aW9uLXNjcmVlbiBhcnQuIFRoZSBleGlzdGluZyBwcm9jZWR1cmFsIGF2YXRhcgpyZW5kZXJlciBhbmQgb3JpZ2luYWwgRWd5cHRpYW4gd29ybGQgYXJ0d29yayByZW1haW4gaW50YWN0Lgo=
+MATH EXPLORERS — SHARED MULTIPLAYER WORLD
+========================================
+
+WHAT'S NEW
+- Real shared rooms powered by Socket.IO (not simulated NPC players).
+- Create a private room and share its six-character code with friends.
+- Join an existing room by code.
+- See other connected explorers move around the same isometric Egypt world.
+- Player names and customized avatar appearance are synchronized.
+- Friendly emotes are broadcast to the room.
+- Child-safe preset chat messages (no free-text chat).
+- Online player list, room status, copy-code and leave-room controls.
+- Server-side input validation, room capacity limit and basic movement/chat rate limits.
+
+RUN ON WINDOWS
+1. Install Node.js LTS from https://nodejs.org/ (once).
+2. Extract the complete project folder.
+3. Double-click START-MULTIPLAYER-WINDOWS.bat.
+   Or open a terminal in this folder and run:
+       npm install
+       npm start
+4. Open http://localhost:3000 and select the 🌍 World link.
+5. In the isometric world select Play Together -> Create private room.
+6. On another computer/device on the same network, open http://YOUR-HOST-LAN-IP:3000,
+   then choose Play Together and enter the room code.
+
+INTERNET MULTIPLAYER
+To play across different networks, deploy this folder to a Node.js host that supports
+persistent WebSocket connections. Set PORT if required by the host and share the hosted
+URL. Do not use a static-only hosting service for the multiplayer server.
+
+IMPORTANT DEPLOYMENT NOTES
+- The browser client is served by the same Node/Express server as the Socket.IO endpoint.
+- For public deployment use HTTPS (WSS), configure host-level rate limiting, backups,
+  monitoring, and appropriate child-safety/privacy controls.
+- This starter uses private room codes, but it does not yet implement parent-managed
+  accounts, durable server-side player profiles, moderation console, or classroom roster.
+- Player progress remains in the existing browser local storage. Multiplayer presence,
+  room membership, movement and chat are live only while players are connected.
+- Do not expose a child's school, full name, phone number, location or other personal data.
+  Use a nickname. Chat is intentionally restricted to predefined phrases.
+
+TROUBLESHOOTING
+- If the multiplayer status says server unavailable, start the server using the steps above.
+- If remote players do not appear across devices, check firewall access to the selected port.
+- If deploying behind a proxy, ensure WebSocket upgrades are enabled.
+
+VISUAL REFERENCE
+The supplied chibi Egyptian explorer artwork is included at
+assets/avatar-style-reference.webp as a design reference for future avatar,
+pet-companion and customization-screen art. The existing procedural avatar
+renderer and original Egyptian world artwork remain intact.

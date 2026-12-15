@@ -1,1 +1,15 @@
-c2VydmljZXM6CiAgLSB0eXBlOiB3ZWIKICAgIG5hbWU6IG1hdGgtZXhwbG9yZXJzLXRlc3QKICAgIHJ1bnRpbWU6IG5vZGUKICAgIHBsYW46IGZyZWUKICAgIGJ1aWxkQ29tbWFuZDogbnBtIGluc3RhbGwKICAgIHN0YXJ0Q29tbWFuZDogbnBtIHN0YXJ0CiAgICBoZWFsdGhDaGVja1BhdGg6IC9oZWFsdGgKICAgIGVudlZhcnM6CiAgICAgIC0ga2V5OiBOT0RFX0VOVgogICAgICAgIHZhbHVlOiBwcm9kdWN0aW9uCiAgICAgIC0ga2V5OiBTVVBBQkFTRV9VUkwKICAgICAgICBzeW5jOiBmYWxzZQogICAgICAtIGtleTogU1VQQUJBU0VfQU5PTl9LRVkKICAgICAgICBzeW5jOiBmYWxzZQo=
+services:
+  - type: web
+    name: math-explorers-test
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false

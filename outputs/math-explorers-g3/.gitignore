@@ -1,1 +1,7 @@
-bm9kZV9tb2R1bGVzLw0KLmVudg0KLmVudi4qDQohLmVudi5leGFtcGxlDQoqLmxvZw0KLkRTX1N0b3JlDQphdmF0YXItYmxvY2sudG1wDQo=
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+avatar-block.tmp

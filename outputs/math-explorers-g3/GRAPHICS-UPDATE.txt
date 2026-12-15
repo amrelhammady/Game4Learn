@@ -1,1 +1,8 @@
-TWF0aCBFeHBsb3JlcnMgRWd5cHQg4oCUIEdyYXBoaWNzIFJlZnJlc2gNCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0NCi0gUmVwbGFjZWQgdGhlIG1haW4gYXZhdGFyIHByZXZpZXcgd2l0aCBmdWxsLWJvZHksIGhpZ2gtZGV0YWlsIEVneXB0aWFuIGV4cGxvcmVyIGFydHdvcmsgaW4gYW4gYW5raCBoZWFkYmFuZCwgYmx1ZSBjYXBlIGFuZCBnb2xkIGFybW9yLg0KLSBSZW9yZ2FuaXplZCB0aGUgYXZhdGFyIG1ha2VyIGFyb3VuZCBmb3VyIHJlbmRlcmVkIGhlcm8gcG9ydHJhaXRzIHdpdGggd29ya2luZyBzZWxlY3Rpb24sIHJhbmRvbSBzdXJwcmlzZSBhbmQgc2F2ZWQgcHJvZmlsZSBzeW5jaHJvbml6YXRpb24uDQotIE9wZW5lZCB0aGUgd29ybGQgb24gdGhlIGlsbHVzdHJhdGVkIEVneXB0IGF0bGFzLCB3aXRoIHRhcHBhYmxlIGxhbmRtYXJrcyB0aGF0IG9wZW4gdGhlaXIgbWF0Y2hpbmcgbWF0aCBtaXNzaW9ucyBhbmQgYSB0b2dnbGUgYmFjayB0byB0aGUgd2Fsa2FibGUgdG93bi4NCi0gSW1wcm92ZWQgbWFwIG1hcmtlcnMgYW5kIHRoZSBpc29tZXRyaWMgdG93biB3aXRoIGJyaWdodGVyIHJlZ2lvbmFsIGFydCBhbmQgcmljaGVyIHRlcnJhaW4gZGV0YWlsLg0KLSBLZXB0IG9yaWdpbmFsIGdhbWUgbG9naWMsIHNhdmVkIHByb2dyZXNzIGFuZCBiaWxpbmd1YWwgY29udGVudC4NClJ1biBpbmRleC5odG1sIGZvciB0aGUgbWFpbiBNYXRoIEV4cGxvcmVycyBnYW1lLCBvciB3b3JsZC5odG1sIGZvciB0aGUgc2VwYXJhdGUgaXNvbWV0cmljIHdvcmxkLg0K
+Math Explorers Egypt — Graphics Refresh
+========================================
+- Replaced the main avatar preview with full-body, high-detail Egyptian explorer artwork in an ankh headband, blue cape and gold armor.
+- Reorganized the avatar maker around four rendered hero portraits with working selection, random surprise and saved profile synchronization.
+- Opened the world on the illustrated Egypt atlas, with tappable landmarks that open their matching math missions and a toggle back to the walkable town.
+- Improved map markers and the isometric town with brighter regional art and richer terrain detail.
+- Kept original game logic, saved progress and bilingual content.
+Run index.html for the main Math Explorers game, or world.html for the separate isometric world.

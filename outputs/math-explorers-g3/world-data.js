@@ -1,1 +1,457 @@
-LyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQogICBNYXRoIEV4cGxvcmVycyBXb3JsZCDigJQgZGF0YSBsYXllcgogICBUZXJyYWluLCBjYXRhbG9ncywgYXZhdGFyIG9wdGlvbnMsIGkxOG4gYW5kIHNoYXJlZCBoZWxwZXJzLgogICA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ICovCihmdW5jdGlvbiAoKSB7CiAgJ3VzZSBzdHJpY3QnOwogIGNvbnN0IFcgPSAod2luZG93LlcgPSB3aW5kb3cuVyB8fCB7fSk7CgogIC8qIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSBjb25zdGFudHMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tICovCiAgVy5UVyA9IDcyOyAgICAgICAgICAgIC8vIGlzb21ldHJpYyB0aWxlIHdpZHRoICAocHggYXQgem9vbSAxKQogIFcuVEggPSAzNjsgICAgICAgICAgICAvLyBpc29tZXRyaWMgdGlsZSBoZWlnaHQKICBXLkNPTFMgPSAyNDsKICBXLlJPV1MgPSAyNDsKICBXLlNBVkVfS0VZID0gJ21hdGhFeHBsb3JlcnNXb3JsZCc7CiAgVy5HQU1FX0tFWSA9ICdtYXRoRXhwbG9yZXJzRGVsdXhlJzsKICBXLlZFUlNJT04gPSAxOwoKICBXLmNsYW1wID0gKHYsIGEsIGIpID0+ICh2IDwgYSA/IGEgOiB2ID4gYiA/IGIgOiB2KTsKICBXLmxlcnAgPSAoYSwgYiwgdCkgPT4gYSArIChiIC0gYSkgKiB0OwogIFcuUkkgPSAoYSwgYikgPT4gTWF0aC5mbG9vcihNYXRoLnJhbmRvbSgpICogKGIgLSBhICsgMSkpICsgYTsKICBXLnBpY2sgPSAoYSkgPT4gYVtNYXRoLmZsb29yKE1hdGgucmFuZG9tKCkgKiBhLmxlbmd0aCldOwoKICBXLmhhc2ggPSBmdW5jdGlvbiAoeCwgeSkgewogICAgbGV0IGggPSAoeCB8IDApICogMzc0NzYxMzkzICsgKHkgfCAwKSAqIDY2ODI2NTI2MzsKICAgIGggPSAoaCBeIChoID4+PiAxMykpICogMTI3NDEyNjE3NzsKICAgIHJldHVybiAoKGggXiAoaCA+Pj4gMTYpKSA+Pj4gMCkgLyA0Mjk0OTY3Mjk1OwogIH07CgogIFcucmVhZEpTT04gPSBmdW5jdGlvbiAoaykgewogICAgdHJ5IHsgcmV0dXJuIEpTT04ucGFyc2UobG9jYWxTdG9yYWdlLmdldEl0ZW0oaykpOyB9IGNhdGNoIChlKSB7IHJldHVybiBudWxsOyB9CiAgfTsKICBXLndyaXRlSlNPTiA9IGZ1bmN0aW9uIChrLCB2KSB7CiAgICB0cnkgeyBsb2NhbFN0b3JhZ2Uuc2V0SXRlbShrLCBKU09OLnN0cmluZ2lmeSh2KSk7IHJldHVybiB0cnVlOyB9IGNhdGNoIChlKSB7IHJldHVybiBmYWxzZTsgfQogIH07CgogIC8qIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gdGVycmFpbiAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQogICAgIFRoZSBOaWxlIHJ1bnMgdmVydGljYWxseSB0aHJvdWdoIHRoZSBtaWRkbGUgb2YgdGhlIG1hcC4gVGhlIGVhc3QgYmFuayBpcwogICAgIGEgYnVzeSB0b3duIHBsYXphOyB0aGUgd2VzdCBiYW5rIGhvbGRzIGZhcm1zIGFuZCBkZXNlcnQgbGFuZG1hcmtzLgogICAgIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gKi8KICBXLk5JTEVfRlJPTSA9IDEwOwogIFcuTklMRV9UTyA9IDEyOwoKICBXLnRlcnJhaW5BdCA9IGZ1bmN0aW9uICh4LCB5KSB7CiAgICBpZiAoeCA8IDAgfHwgeSA8IDAgfHwgeCA+PSBXLkNPTFMgfHwgeSA+PSBXLlJPV1MpIHJldHVybiAndm9pZCc7CiAgICBpZiAoeSA+PSBXLk5JTEVfRlJPTSAmJiB5IDw9IFcuTklMRV9UTykgewogICAgICAvLyB0d28gYnJpZGdlcyBjb25uZWN0IHRoZSBiYW5rcwogICAgICBpZiAoeCA9PT0gNCB8fCB4ID09PSA1IHx8IHggPT09IDE4IHx8IHggPT09IDE5KSByZXR1cm4gJ2JyaWRnZSc7CiAgICAgIHJldHVybiAnd2F0ZXInOwogICAgfQogICAgY29uc3QgaCA9IFcuaGFzaCh4LCB5KTsKICAgIC8vIHJpdmVyc2lkZSBncmVlbiBiZWx0CiAgICBpZiAoeSA9PT0gVy5OSUxFX0ZST00gLSAxIHx8IHkgPT09IFcuTklMRV9UTyArIDEpIHsKICAgICAgcmV0dXJuIGggPCAwLjgyID8gJ2dyYXNzJyA6ICdzYW5kJzsKICAgIH0KICAgIC8vIHRvd24gcGxhemEgb24gdGhlIGVhc3QgYmFuawogICAgaWYgKHggPj0gMTIgJiYgeCA8PSAyMSAmJiB5ID49IDMgJiYgeSA8PSA5KSB7CiAgICAgIGlmICgoeCArIHkpICUgMiA9PT0gMCkgcmV0dXJuICdwbGF6YSc7CiAgICAgIHJldHVybiAncGxhemEyJzsKICAgIH0KICAgIC8vIG1haW4gYXZlbnVlCiAgICBpZiAoeCA9PT0gMTEgJiYgeSA+PSAyICYmIHkgPD0gOSkgcmV0dXJuICdyb2FkJzsKICAgIGlmICh5ID09PSA4ICYmIHggPj0gMTEgJiYgeCA8PSAyMSkgcmV0dXJuICdyb2FkJzsKICAgIC8vIGZhcm1zIG9uIHRoZSB3ZXN0IGJhbmsKICAgIGlmICh4ID49IDIgJiYgeCA8PSA4ICYmIHkgPj0gMTQgJiYgeSA8PSAxOSAmJiBoIDwgMC43NSkgcmV0dXJuICdmaWVsZCc7CiAgICAvLyBzY2F0dGVyZWQgZ3Jhc3MgcGF0Y2hlcwogICAgaWYgKGggPiAwLjkpIHJldHVybiAnZ3Jhc3MnOwogICAgcmV0dXJuICdzYW5kJzsKICB9OwoKICBXLmlzQnVpbGRhYmxlID0gZnVuY3Rpb24gKHgsIHkpIHsKICAgIGNvbnN0IHQgPSBXLnRlcnJhaW5BdCh4LCB5KTsKICAgIHJldHVybiB0ICE9PSAnd2F0ZXInICYmIHQgIT09ICd2b2lkJyAmJiB0ICE9PSAnYnJpZGdlJzsKICB9OwoKICBXLnRpbGVUb3AgPSBmdW5jdGlvbiAoeCwgeSkgewogICAgcmV0dXJuIFcudGVycmFpbkF0KHgsIHkpID09PSAnd2F0ZXInID8gVy5USCAqIDAuNjIgOiAwOwogIH07CgogIC8qIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSBkZWZhdWx0IHdvcmxkIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tICovCiAgLy8gTGFuZG1hcmtzIGRvdWJsZSBhcyBtaXNzaW9uIGRvb3JzLiBgd29ybGRgIG1hcHMgdG8gdGhlIG1hdGggZ2FtZSdzIHdvcmxkLgogIFcuTEFORE1BUktTID0gWwogICAgeyB0eXBlOiAncHlyYW1pZCcsICAgeDogNC41LCAgeTogNS4yLCAgd29ybGQ6IDAsIHJvdDogMCB9LAogICAgeyB0eXBlOiAnbGlnaHRob3VzZScseDogMjEuMiwgeTogMi40LCAgd29ybGQ6IDEsIHJvdDogMCB9LAogICAgeyB0eXBlOiAncGFsbScsICAgICAgeDogNy4wLCAgeTogMTYuNSwgd29ybGQ6IDIsIHJvdDogMCwgYmlnOiB0cnVlIH0sCiAgICB7IHR5cGU6ICd0ZW1wbGUnLCAgICB4OiAyMC4wLCB5OiAxMi42LCB3b3JsZDogMywgcm90OiAwIH0sCiAgICB7IHR5cGU6ICdvYmVsaXNrJywgICB4OiAzLjYsICB5OiAyMC40LCB3b3JsZDogNCwgcm90OiAwIH0sCiAgICB7IHR5cGU6ICd0b3dlcicsICAgICB4OiAxMy40LCB5OiA0LjYsICB3b3JsZDogNSwgcm90OiAwIH0sCiAgICB7IHR5cGU6ICdtb3VudGFpbicsICB4OiAxNy4yLCB5OiAyMS4wLCB3b3JsZDogNiwgcm90OiAwIH0KICBdOwoKICBXLkRFRkFVTFRfSVRFTVMgPSBmdW5jdGlvbiAoKSB7CiAgICBjb25zdCBpdGVtcyA9IFtdOwogICAgbGV0IG4gPSAwOwogICAgY29uc3QgYWRkID0gKHR5cGUsIHgsIHksIGV4dHJhKSA9PiB7CiAgICAgIGl0ZW1zLnB1c2goT2JqZWN0LmFzc2lnbih7IGlkOiAnbycgKyAoKytuKSwgdHlwZSwgeCwgeSwgcm90OiAwLCBmaXhlZDogZmFsc2UgfSwgZXh0cmEgfHwge30pKTsKICAgIH07CiAgICAvLyBtaXNzaW9uIGxhbmRtYXJrcyAobG9ja2VkIGluIGJ1aWxkIG1vZGUpCiAgICBXLkxBTkRNQVJLUy5mb3JFYWNoKChsKSA9PiBhZGQobC50eXBlLCBsLngsIGwueSwgeyByb3Q6IGwucm90IHx8IDAsIGZpeGVkOiB0cnVlLCB3b3JsZDogbC53b3JsZCB9KSk7CiAgICAvLyBzdGFydGVyIHBhbG1zIGFsb25nIHRoZSBOaWxlCiAgICBbWzIuNSw5LjVdLFs2LjUsOS42XSxbOC41LDkuNF0sWzE0LDkuNF0sWzE2LDkuNV0sWzIwLjUsOS40XSxbMi41LDEzLjZdLFs4LjUsMTMuNF0sWzE1LjUsMTMuNV0sWzIxLDEzLjRdXQogICAgICAuZm9yRWFjaCgocCkgPT4gYWRkKCdwYWxtJywgcFswXSwgcFsxXSkpOwogICAgLy8gaG9tZXMgJiBtYXJrZXQKICAgIGFkZCgnaG91c2UnLCAxNi40LCA2LjYsIHsgcm90OiAwIH0pOwogICAgYWRkKCdob3VzZTInLCAxOS4yLCA2LjIsIHsgcm90OiAwIH0pOwogICAgYWRkKCdzdGFsbCcsIDEzLjIsIDcuMiwgeyByb3Q6IDAgfSk7CiAgICBhZGQoJ3N0YWxsMicsIDE0LjYsIDcuNSwgeyByb3Q6IDAgfSk7CiAgICBhZGQoJ3dlbGwnLCAxNi4yLCA4LjQpOwogICAgYWRkKCdmb3VudGFpbicsIDE4LjYsIDguMSk7CiAgICBhZGQoJ2xhbXAnLCAxMi4yLCA1LjYpOwogICAgYWRkKCdsYW1wJywgMTIuMiwgOC44KTsKICAgIGFkZCgnbGFtcCcsIDIxLjAsIDYuMCk7CiAgICAvLyBmYXJtIHNpZGUKICAgIGFkZCgnZmllbGRodXQnLCA1LjYsIDE1LjYpOwogICAgYWRkKCdwYWxtJywgMy4wLCAxNS4wKTsKICAgIGFkZCgncGFsbScsIDkuNCwgMTUuNCk7CiAgICBhZGQoJ3NhY2snLCA2LjQsIDE3LjQpOwogICAgYWRkKCdzYWNrJywgNy4yLCAxNy4xKTsKICAgIGFkZCgnY2FtZWwnLCAxMC4yLCAyMC4yKTsKICAgIGFkZCgnYm9hdCcsIDEwLjYsIDExLjAsIHsgcm90OiAwIH0pOwogICAgYWRkKCdib2F0JywgMTkuNCwgMTEuMiwgeyByb3Q6IDEgfSk7CiAgICBhZGQoJ2Zsb3dlcnMnLCAyMC40LCAxNS42KTsKICAgIGFkZCgnZmxvd2VycycsIDE1LjQsIDE2LjIpOwogICAgYWRkKCdydWcnLCAxOC4wLCA4LjcpOwogICAgYWRkKCdzdGF0dWUnLCAxNC4yLCAzLjQpOwogICAgYWRkKCdmbGFnJywgMjEuNiwgOC4yKTsKICAgIHJldHVybiBpdGVtczsKICB9OwoKICAvKiAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gYnVpbGQgY2F0YWxvZyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSAqLwogIFcuQ0FURUdPUklFUyA9IFsKICAgIHsgaWQ6ICduYXR1cmUnLCBhcjogJ9i32KjZiti52KknLCBlbjogJ05hdHVyZScgfSwKICAgIHsgaWQ6ICdsYW5kbWFyaycsIGFyOiAn2YXYudin2YTZhScsIGVuOiAnTGFuZG1hcmtzJyB9LAogICAgeyBpZDogJ2hvbWUnLCBhcjogJ9io2YrZiNiqJywgZW46ICdIb21lcycgfSwKICAgIHsgaWQ6ICdtYXJrZXQnLCBhcjogJ9iz2YjZgicsIGVuOiAnTWFya2V0JyB9LAogICAgeyBpZDogJ2Z1bicsIGFyOiAn2YXYsditJywgZW46ICdGdW4nIH0sCiAgICB7IGlkOiAnZGVjb3InLCBhcjogJ9iv2YrZg9mI2LEnLCBlbjogJ0RlY29yJyB9CiAgXTsKCiAgVy5DQVRBTE9HID0gWwogICAgeyB0eXBlOiAncGFsbScsICAgICBjYXQ6ICduYXR1cmUnLCBhcjogJ9mG2K7ZhNipJywgZW46ICdQYWxtJywgY29zdDogMCB9LAogICAgeyB0eXBlOiAncGFsbTInLCAgICBjYXQ6ICduYXR1cmUnLCBhcjogJ9mG2K7ZhNipINmC2LXZitix2KknLCBlbjogJ1Nob3J0IHBhbG0nLCBjb3N0OiAwIH0sCiAgICB7IHR5cGU6ICdidXNoJywgICAgIGNhdDogJ25hdHVyZScsIGFyOiAn2LTYrNmK2LHYqScsIGVuOiAnQnVzaCcsIGNvc3Q6IDAgfSwKICAgIHsgdHlwZTogJ2Zsb3dlcnMnLCAgY2F0OiAnbmF0dXJlJywgYXI6ICfYstmH2YjYsScsIGVuOiAnRmxvd2VycycsIGNvc3Q6IDAgfSwKICAgIHsgdHlwZTogJ2NhY3R1cycsICAgY2F0OiAnbmF0dXJlJywgYXI6ICfYtdio2KfYsScsIGVuOiAnQ2FjdHVzJywgY29zdDogMCB9LAogICAgeyB0eXBlOiAncm9jaycsICAgICBjYXQ6ICduYXR1cmUnLCBhcjogJ9i12K7YsdipJywgZW46ICdSb2NrJywgY29zdDogMCB9LAogICAgeyB0eXBlOiAncHlyYW1pZCcsICBjYXQ6ICdsYW5kbWFyaycsIGFyOiAn2YfYsdmFJywgZW46ICdQeXJhbWlkJywgY29zdDogMCB9LAogICAgeyB0eXBlOiAnb2JlbGlzaycsICBjYXQ6ICdsYW5kbWFyaycsIGFyOiAn2YXYs9mE2KknLCBlbjogJ09iZWxpc2snLCBjb3N0OiAwIH0sCiAgICB7IHR5cGU6ICdzcGhpbngnLCAgIGNhdDogJ2xhbmRtYXJrJywgYXI6ICfYo9io2Ygg2KfZhNmH2YjZhCcsIGVuOiAnU3BoaW54JywgY29zdDogOCB9LAogICAgeyB0eXBlOiAndGVtcGxlJywgICBjYXQ6ICdsYW5kbWFyaycsIGFyOiAn2YXYudio2K8nLCBlbjogJ1RlbXBsZScsIGNvc3Q6IDEyIH0sCiAgICB7IHR5cGU6ICdob3VzZScsICAgIGNhdDogJ2hvbWUnLCBhcjogJ9io2YrYqicsIGVuOiAnSG91c2UnLCBjb3N0OiAwIH0sCiAgICB7IHR5cGU6ICdob3VzZTInLCAgIGNhdDogJ2hvbWUnLCBhcjogJ9io2YrYqiDYo9iy2LHZgicsIGVuOiAnQmx1ZSBob3VzZScsIGNvc3Q6IDAgfSwKICAgIHsgdHlwZTogJ2ZpZWxkaHV0JywgY2F0OiAnaG9tZScsIGFyOiAn2YPZiNiuJywgZW46ICdGYXJtIGh1dCcsIGNvc3Q6IDAgfSwKICAgIHsgdHlwZTogJ3RlbnQnLCAgICAgY2F0OiAnaG9tZScsIGFyOiAn2K7ZitmF2KknLCBlbjogJ1RlbnQnLCBjb3N0OiAwIH0sCiAgICB7IHR5cGU6ICdzdGFsbCcsICAgIGNhdDogJ21hcmtldCcsIGFyOiAn2KjYs9i32KknLCBlbjogJ01hcmtldCBzdGFsbCcsIGNvc3Q6IDAgfSwKICAgIHsgdHlwZTogJ3N0YWxsMicsICAgY2F0OiAnbWFya2V0JywgYXI6ICfYqNiz2LfYqSDZgdmI2KfZg9mHJywgZW46ICdGcnVpdCBzdGFsbCcsIGNvc3Q6IDAgfSwKICAgIHsgdHlwZTogJ3NhY2snLCAgICAgY2F0OiAnbWFya2V0JywgYXI6ICfYo9mD2YrYp9izJywgZW46ICdTYWNrcycsIGNvc3Q6IDAgfSwKICAgIHsgdHlwZTogJ2NyYXRlJywgICAgY2F0OiAnbWFya2V0JywgYXI6ICfYtdmG2K/ZiNmCJywgZW46ICdDcmF0ZScsIGNvc3Q6IDAgfSwKICAgIHsgdHlwZTogJ2JvYXQnLCAgICAgY2F0OiAnZnVuJywgYXI6ICfZhdix2YPYqCcsIGVuOiAnU2FpbCBib2F0JywgY29zdDogMCB9LAogICAgeyB0eXBlOiAnY2FtZWwnLCAgICBjYXQ6ICdmdW4nLCBhcjogJ9is2YXZhCcsIGVuOiAnQ2FtZWwnLCBjb3N0OiAwIH0sCiAgICB7IHR5cGU6ICdjYW1wZmlyZScsIGNhdDogJ2Z1bicsIGFyOiAn2YbYp9ixINin2YTZhdiu2YrZhScsIGVuOiAnQ2FtcGZpcmUnLCBjb3N0OiAwIH0sCiAgICB7IHR5cGU6ICd0aHJvbmUnLCAgIGNhdDogJ2Z1bicsIGFyOiAn2LnYsdi0JywgZW46ICdUaHJvbmUnLCBjb3N0OiAxMCB9LAogICAgeyB0eXBlOiAnd2VsbCcsICAgICBjYXQ6ICdkZWNvcicsIGFyOiAn2KjYptixJywgZW46ICdXZWxsJywgY29zdDogMCB9LAogICAgeyB0eXBlOiAnZm91bnRhaW4nLCBjYXQ6ICdkZWNvcicsIGFyOiAn2YbYp9mB2YjYsdipJywgZW46ICdGb3VudGFpbicsIGNvc3Q6IDYgfSwKICAgIHsgdHlwZTogJ2xhbXAnLCAgICAgY2F0OiAnZGVjb3InLCBhcjogJ9mF2LXYqNin2K0nLCBlbjogJ0xhbnRlcm4nLCBjb3N0OiAwIH0sCiAgICB7IHR5cGU6ICdydWcnLCAgICAgIGNhdDogJ2RlY29yJywgYXI6ICfYs9is2KfYr9ipJywgZW46ICdSdWcnLCBjb3N0OiAwIH0sCiAgICB7IHR5cGU6ICdzdGF0dWUnLCAgIGNhdDogJ2RlY29yJywgYXI6ICfYqtmF2KvYp9mEJywgZW46ICdTdGF0dWUnLCBjb3N0OiA1IH0sCiAgICB7IHR5cGU6ICdmbGFnJywgICAgIGNhdDogJ2RlY29yJywgYXI6ICfYudmE2YUnLCBlbjogJ0ZsYWcnLCBjb3N0OiAwIH0sCiAgICB7IHR5cGU6ICdhcmNoJywgICAgIGNhdDogJ2RlY29yJywgYXI6ICfYqNmI2KfYqNipJywgZW46ICdBcmNoJywgY29zdDogNCB9LAogICAgeyB0eXBlOiAnZ29sZHN0YXR1ZScsIGNhdDogJ2RlY29yJywgYXI6ICfYqtmF2KvYp9mEINiw2YfYqNmKJywgZW46ICdHb2xkZW4gc3RhdHVlJywgY29zdDogMTUgfQogIF07CgogIFcuY2F0YWxvZ0l0ZW0gPSBmdW5jdGlvbiAodHlwZSkgewogICAgcmV0dXJuIFcuQ0FUQUxPRy5maW5kKChjKSA9PiBjLnR5cGUgPT09IHR5cGUpIHx8IG51bGw7CiAgfTsKCiAgLyogLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tIGF2YXRhciBvcHRpb25zIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gKi8KICBXLlNLSU5TID0gWycjZjZkM2IzJywgJyNlZWMzOWUnLCAnI2Q5YTI3MycsICcjYjk3YTRlJywgJyM4ZDU3MzUnLCAnIzZhM2YyNyddOwogIFcuSEFJUlMgPSBbJyMyYjFkMTYnLCAnIzRhMmYyMScsICcjN2E0YTJhJywgJyNiNTc2MmYnLCAnI2Q5YjE2OCcsICcjMWQxNzE0J107CiAgVy5TSElSVFMgPSBbJyMyN2I5YTYnLCAnI2U1NmQ1NScsICcjNzk2NWQ4JywgJyNlMmE2MmYnLCAnIzNkODNjNycsICcjZjJmMGU4JywgJyMyYzNlNTAnLCAnI2U4NWQ5ZSddOwogIFcuUEFOVFMgPSBbJyMyZjRiNmUnLCAnIzRhM2IyYycsICcjNmI3YzhlJywgJyM4YTVhM2InLCAnIzIyMjYyYicsICcjZTllMmNmJ107CiAgVy5TSE9FUyA9IFsnIzNiMmIyMicsICcjZjBlZWU2JywgJyM4YTVhM2InLCAnIzIyMjYyYicsICcjZDhiNDVjJ107CgogIFcuQVZBVEFSX1RBQlMgPSBbCiAgICB7IGlkOiAnZ2VuZGVyJywgYXI6ICfYp9mE2LTZg9mEJywgZW46ICdCb2R5JyB9LAogICAgeyBpZDogJ3NraW4nLCBhcjogJ9in2YTYqNi02LHYqScsIGVuOiAnU2tpbicgfSwKICAgIHsgaWQ6ICdoYWlyJywgYXI6ICfYp9mE2LTYudixJywgZW46ICdIYWlyJyB9LAogICAgeyBpZDogJ291dGZpdCcsIGFyOiAn2KfZhNmF2YTYp9io2LMnLCBlbjogJ091dGZpdCcgfSwKICAgIHsgaWQ6ICdoYXQnLCBhcjogJ9i62LfYp9ihINin2YTYsdij2LMnLCBlbjogJ0hlYWR3ZWFyJyB9LAogICAgeyBpZDogJ2V4dHJhJywgYXI6ICfYpdi22KfZgdin2KonLCBlbjogJ0V4dHJhcycgfSwKICAgIHsgaWQ6ICdwZXQnLCBhcjogJ9it2YrZiNin2YYg2KPZhNmK2YEnLCBlbjogJ1BldCcgfQogIF07CgogIFcuSEFJUl9TVFlMRVMgPSBbCiAgICB7IGlkOiAnc2hvcnQnLCBhcjogJ9mC2LXZitixJywgZW46ICdTaG9ydCcgfSwKICAgIHsgaWQ6ICd3YXZ5JywgYXI6ICfZhdmF2YjYrCcsIGVuOiAnV2F2ZXMnIH0sCiAgICB7IGlkOiAnY3VybHknLCBhcjogJ9mF2KzYudivJywgZW46ICdDdXJseScgfSwKICAgIHsgaWQ6ICdib2InLCBhcjogJ9io2YjZiicsIGVuOiAnQm9iJyB9LAogICAgeyBpZDogJ2J1bicsIGFyOiAn2YPYudmD2KknLCBlbjogJ0J1bicgfSwKICAgIHsgaWQ6ICdwb255dGFpbCcsIGFyOiAn2LDZitmEINmB2LHYsycsIGVuOiAnUG9ueXRhaWwnIH0sCiAgICB7IGlkOiAnbG9uZycsIGFyOiAn2LfZiNmK2YQnLCBlbjogJ0xvbmcnIH0sCiAgICB7IGlkOiAnYWZybycsIGFyOiAn2KPZgdix2YgnLCBlbjogJ0Fmcm8nIH0KICBdOwogIFcuSEFUUyA9IFsKICAgIHsgaWQ6ICdub25lJywgYXI6ICfYqNiv2YjZhicsIGVuOiAnTm9uZScgfSwKICAgIHsgaWQ6ICdjYXAnLCBhcjogJ9mD2KfYqCcsIGVuOiAnQ2FwJyB9LAogICAgeyBpZDogJ2Fua2gnLCBhcjogJ9i52LXYp9io2Kkg2KfZhNi52YbYricsIGVuOiAnQW5raCBoZWFkYmFuZCcgfSwKICAgIHsgaWQ6ICdoYXQnLCBhcjogJ9mC2KjYudipINmF2LPYqtmD2LTZgScsIGVuOiAnRXhwbG9yZXIgaGF0JyB9LAogICAgeyBpZDogJ2Nyb3duJywgYXI6ICfYqtin2KwnLCBlbjogJ0Nyb3duJyB9LAogICAgeyBpZDogJ3NjYXJmJywgYXI6ICfZiNi02KfYrScsIGVuOiAnU2NhcmYnIH0sCiAgICB7IGlkOiAnaGlqYWInLCBhcjogJ9it2KzYp9ioJywgZW46ICdIaWphYicgfSwKICAgIHsgaWQ6ICdmbG93ZXInLCBhcjogJ9iy2YfYsdipJywgZW46ICdGbG93ZXInIH0sCiAgICB7IGlkOiAnaGVhZHBob25lcycsIGFyOiAn2LPZhdin2LnYp9iqJywgZW46ICdIZWFkcGhvbmVzJyB9LAogICAgeyBpZDogJ3BhcnR5JywgYXI6ICfZgtio2LnYqSDYrdmB2YTYqScsIGVuOiAnUGFydHkgaGF0JyB9CiAgXTsKICBXLkVYVFJBUyA9IFsKICAgIHsgaWQ6ICdub25lJywgYXI6ICfYqNiv2YjZhicsIGVuOiAnTm9uZScgfSwKICAgIHsgaWQ6ICdnbGFzc2VzJywgYXI6ICfZhti42KfYsdipJywgZW46ICdHbGFzc2VzJyB9LAogICAgeyBpZDogJ3N1bmdsYXNzZXMnLCBhcjogJ9mG2LjYp9ix2Kkg2LTZhdizJywgZW46ICdTdW5nbGFzc2VzJyB9LAogICAgeyBpZDogJ25lY2tsYWNlJywgYXI6ICfZgtmE2KfYr9ipJywgZW46ICdOZWNrbGFjZScgfSwKICAgIHsgaWQ6ICdiYWNrcGFjaycsIGFyOiAn2K3ZgtmK2KjYqSDYuNmH2LEnLCBlbjogJ0JhY2twYWNrJyB9LAogICAgeyBpZDogJ3dpbmdzJywgYXI6ICfYo9is2YbYrdipJywgZW46ICdXaW5ncycgfSwKICAgIHsgaWQ6ICdiYWxsb29uJywgYXI6ICfYqNin2YTZiNmG2KknLCBlbjogJ0JhbGxvb24nIH0KICBdOwoKICAvKiByZWFkeS1tYWRlIGNoYXJhY3RlcnM6IG9uZSB0YXAgZ2l2ZXMgYSBjb21wbGV0ZSwgY29oZXJlbnQgbG9vayAqLwogIFcuUFJFU0VUUyA9IFsKICAgIHsKICAgICAgaWQ6ICdleHBsb3JlcicsIGVtb2ppOiAn8J+nrScsIGFyOiAn2KfZhNmF2LPYqtmD2LTZgScsIGVuOiAnRXhwbG9yZXInLAogICAgICBsb29rOiB7IGdlbmRlcjogJ2JveScsIHNraW46ICcjZDlhMjczJywgaGFpclN0eWxlOiAnc2hvcnQnLCBoYWlyQ29sb3I6ICcjMmIxZDE2JywgdG9wOiAndmVzdCcsIGJvdHRvbTogJ3BhbnRzJywgc2hpcnQ6ICcjZTJhNjJmJywgcGFudHM6ICcjN2E1YTNhJywgc2hvZXM6ICcjNGEzNTJhJywgaGF0OiAnaGF0JywgZXh0cmE6ICdiYWNrcGFjaycsIHBldDogJ2NhbWVsJywgc2NhcmY6ICcjN2ZiNmM4JyB9CiAgICB9LAogICAgewogICAgICBpZDogJ25pbGUnLCBlbW9qaTogJ/CfjIonLCBhcjogJ9io2YbYqiDYp9mE2YbZitmEJywgZW46ICdOaWxlIGdpcmwnLAogICAgICBsb29rOiB7IGdlbmRlcjogJ2dpcmwnLCBza2luOiAnI2VlYzM5ZScsIGhhaXJTdHlsZTogJ3Bvbnl0YWlsJywgaGFpckNvbG9yOiAnIzRhMmYyMScsIHRvcDogJ2RyZXNzJywgYm90dG9tOiAnc2tpcnQnLCBzaGlydDogJyMzZDgzYzcnLCBwYW50czogJyMzZDgzYzcnLCBzaG9lczogJyNmMGVlZTYnLCBoYXQ6ICdmbG93ZXInLCBleHRyYTogJ25vbmUnLCBwZXQ6ICdjYXQnLCBzY2FyZjogJyM3ZmI2YzgnIH0KICAgIH0sCiAgICB7CiAgICAgIGlkOiAnbnViaWFuJywgZW1vamk6ICfwn4+6JywgYXI6ICfZhtmI2KjZitipJywgZW46ICdOdWJpYW4nLAogICAgICBsb29rOiB7IGdlbmRlcjogJ2dpcmwnLCBza2luOiAnIzhkNTczNScsIGhhaXJTdHlsZTogJ2Fmcm8nLCBoYWlyQ29sb3I6ICcjMWQxNzE0JywgdG9wOiAnZ2FsYWJleWEnLCBib3R0b206ICdza2lydCcsIHNoaXJ0OiAnI2U1NmQ1NScsIHBhbnRzOiAnI2U1NmQ1NScsIHNob2VzOiAnI2Q4YjQ1YycsIGhhdDogJ3NjYXJmJywgZXh0cmE6ICduZWNrbGFjZScsIHBldDogJ25vbmUnLCBzY2FyZjogJyNmMmMxNGUnIH0KICAgIH0sCiAgICB7CiAgICAgIGlkOiAncGhhcmFvaCcsIGVtb2ppOiAn8J+RkScsIGFyOiAn2KfZhNmB2LHYudmI2YYg2KfZhNi12LrZitixJywgZW46ICdMaXR0bGUgcGhhcmFvaCcsCiAgICAgIGxvb2s6IHsgZ2VuZGVyOiAnYm95Jywgc2tpbjogJyNiOTdhNGUnLCBoYWlyU3R5bGU6ICdzaG9ydCcsIGhhaXJDb2xvcjogJyMxZDE3MTQnLCB0b3A6ICdnYWxhYmV5YScsIGJvdHRvbTogJ3BhbnRzJywgc2hpcnQ6ICcjZjJmMGU4JywgcGFudHM6ICcjZTllMmNmJywgc2hvZXM6ICcjZDhiNDVjJywgaGF0OiAnY3Jvd24nLCBleHRyYTogJ25lY2tsYWNlJywgcGV0OiAnbm9uZScsIHNjYXJmOiAnI2Q4YjQ1YycgfQogICAgfSwKICAgIHsKICAgICAgaWQ6ICdmYXJtZXInLCBlbW9qaTogJ/CfjL4nLCBhcjogJ9in2YTZgdmE2KfYrScsIGVuOiAnRmFybWVyJywKICAgICAgbG9vazogeyBnZW5kZXI6ICdib3knLCBza2luOiAnIzhkNTczNScsIGhhaXJTdHlsZTogJ2N1cmx5JywgaGFpckNvbG9yOiAnIzJiMWQxNicsIHRvcDogJ292ZXJhbGxzJywgYm90dG9tOiAnc2hvcnRzJywgc2hpcnQ6ICcjZjJmMGU4JywgcGFudHM6ICcjMmY0YjZlJywgc2hvZXM6ICcjNGEzNTJhJywgaGF0OiAnaGF0JywgZXh0cmE6ICdub25lJywgcGV0OiAnZ29hdCcsIHNjYXJmOiAnIzdmYjZjOCcgfQogICAgfSwKICAgIHsKICAgICAgaWQ6ICdzY2llbnRpc3QnLCBlbW9qaTogJ/CflKwnLCBhcjogJ9in2YTYudin2YTZhdipJywgZW46ICdTY2llbnRpc3QnLAogICAgICBsb29rOiB7IGdlbmRlcjogJ2dpcmwnLCBza2luOiAnI2Y2ZDNiMycsIGhhaXJTdHlsZTogJ2J1bicsIGhhaXJDb2xvcjogJyM3YTRhMmEnLCB0b3A6ICd0ZWUnLCBib3R0b206ICdza2lydCcsIHNoaXJ0OiAnI2YyZjBlOCcsIHBhbnRzOiAnIzJmNGI2ZScsIHNob2VzOiAnIzIyMjYyYicsIGhhdDogJ25vbmUnLCBleHRyYTogJ2dsYXNzZXMnLCBwZXQ6ICdub25lJywgc2NhcmY6ICcjN2ZiNmM4JyB9CiAgICB9CiAgXTsKICBXLlRPUFMgPSBbCiAgICB7IGlkOiAndGVlJywgYXI6ICfYqtmKINi02YrYsdiqJywgZW46ICdULXNoaXJ0JyB9LAogICAgeyBpZDogJ2hvb2RpZScsIGFyOiAn2YfZiNiv2YonLCBlbjogJ0hvb2RpZScgfSwKICAgIHsgaWQ6ICdnYWxhYmV5YScsIGFyOiAn2KzZhNin2KjZitipJywgZW46ICdHYWxhYmV5YScgfSwKICAgIHsgaWQ6ICdkcmVzcycsIGFyOiAn2YHYs9iq2KfZhicsIGVuOiAnRHJlc3MnIH0sCiAgICB7IGlkOiAnb3ZlcmFsbHMnLCBhcjogJ9ij2YHYsdmI2YQnLCBlbjogJ092ZXJhbGxzJyB9LAogICAgeyBpZDogJ3Zlc3QnLCBhcjogJ9mB2YrYs9iqINmF2LPYqtmD2LTZgScsIGVuOiAnRXhwbG9yZXIgdmVzdCcgfQogIF07CiAgVy5CT1RUT01TID0gWwogICAgeyBpZDogJ3BhbnRzJywgYXI6ICfYqNmG2LfZhNmI2YYnLCBlbjogJ1Ryb3VzZXJzJyB9LAogICAgeyBpZDogJ3Nob3J0cycsIGFyOiAn2LTZiNix2KonLCBlbjogJ1Nob3J0cycgfSwKICAgIHsgaWQ6ICdza2lydCcsIGFyOiAn2KzZitio2KknLCBlbjogJ1NraXJ0JyB9CiAgXTsKICBXLlNDQVJWRVMgPSBbJyM3ZmI2YzgnLCAnI2U1OWFiMCcsICcjYzlhNGUwJywgJyNmMmMxNGUnLCAnIzhmYmY4YScsICcjZjRlZmU0J107CiAgVy5QRVRTID0gWwogICAgeyBpZDogJ25vbmUnLCBlbW9qaTogJycsIGFyOiAn2KjYr9mI2YYnLCBlbjogJ05vbmUnIH0sCiAgICB7IGlkOiAnY2F0JywgZW1vamk6ICfwn5CIJywgYXI6ICfZgti32KknLCBlbjogJ0NhdCcgfSwKICAgIHsgaWQ6ICdmYWxjb24nLCBlbW9qaTogJ/CfpoUnLCBhcjogJ9i12YLYsScsIGVuOiAnRmFsY29uJyB9LAogICAgeyBpZDogJ3R1cnRsZScsIGVtb2ppOiAn8J+QoicsIGFyOiAn2LPZhNit2YHYp9ipJywgZW46ICdUdXJ0bGUnIH0sCiAgICB7IGlkOiAnbW9ua2V5JywgZW1vamk6ICfwn5CSJywgYXI6ICfZgtix2K8nLCBlbjogJ01vbmtleScgfSwKICAgIHsgaWQ6ICdjYW1lbCcsIGVtb2ppOiAn8J+QqycsIGFyOiAn2KzZhdmEJywgZW46ICdDYW1lbCcgfSwKICAgIHsgaWQ6ICdnb2F0JywgZW1vamk6ICfwn5CQJywgYXI6ICfYudmG2LLYqScsIGVuOiAnR29hdCcgfSwKICAgIHsgaWQ6ICdmbGFtaW5nbycsIGVtb2ppOiAn8J+mqScsIGFyOiAn2YHZhNin2YXZhtis2YgnLCBlbjogJ0ZsYW1pbmdvJyB9LAogICAgeyBpZDogJ3NjYXJhYicsIGVtb2ppOiAn8J+qsicsIGFyOiAn2KzYudix2KfZhicsIGVuOiAnU2NhcmFiJyB9CiAgXTsKCiAgVy5kZWZhdWx0QXZhdGFyID0gZnVuY3Rpb24gKCkgewogICAgcmV0dXJuIHsKICAgICAgZ2VuZGVyOiAnYm95JywKICAgICAgc2tpbjogVy5TS0lOU1sxXSwKICAgICAgaGFpclN0eWxlOiAnc2hvcnQnLAogICAgICBoYWlyQ29sb3I6IFcuSEFJUlNbMF0sCiAgICAgIHRvcDogJ3RlZScsCiAgICAgIGJvdHRvbTogJ3BhbnRzJywKICAgICAgc2hpcnQ6IFcuU0hJUlRTWzBdLAogICAgICBwYW50czogVy5QQU5UU1swXSwKICAgICAgc2hvZXM6IFcuU0hPRVNbMF0sCiAgICAgIHNjYXJmOiBXLlNDQVJWRVNbMF0sCiAgICAgIGhhdDogJ2Fua2gnLAogICAgICBleHRyYTogJ25vbmUnLAogICAgICBwZXQ6ICdub25lJwogICAgfTsKICB9OwoKICAvKiAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSBpMThuIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSAqLwogIFcuSTE4TiA9IHsKICAgIGFyOiB7CiAgICAgIG1pc3Npb25zOiAn2KfZhNmF2YfYp9mFJywKICAgICAgbXVsdGlwbGF5ZXI6ICfYp9mE2LnYqCDZhdi5INin2YTYo9i12K/Zgtin2KEnLCBwdWJsaWNXb3JsZDogJ9in2YbYttmFINil2YTZiSDYudin2YTZhSDZhdi12LEg2KfZhNi52KfZhScsIGdyb3VwQ2hhbGxlbmdlOiAn2KrYrdiv2Yog2KfZhNix2YrYp9i22YrYp9iqINin2YTYrNmF2KfYudmKJywgc3RhcnRDaGFsbGVuZ2U6ICfYp9io2K/YoyDYqtit2K/Zitin2Ysg2KzZhdin2LnZitin2YsnLCBtcEludHJvOiAn2YLYp9io2YQg2YXYs9iq2YPYtNmB2YrZhiDYotiu2LHZitmGINmB2Yog2LnYp9mE2YUg2YXYtdixINmG2YHYs9mHLiDYo9mG2LTYpiDYutix2YHYqSDYrtin2LXYqSDYo9mIINin2YbYttmFINio2KfYs9iq2K7Yr9in2YUg2LHZhdiyLicsIGNyZWF0ZVJvb206ICfYpdmG2LTYp9ihINi62LHZgdipINiu2KfYtdipJywgam9pblJvb206ICfYp9mG2LbZhdin2YUnLCByb29tQ29kZTogJ9ix2YXYsiDYp9mE2LrYsdmB2KknLCBjb3B5Q29kZTogJ9mG2LPYriDYp9mE2LHZhdiyJywgZXhwbG9yZXJzT25saW5lOiAn2KfZhNmF2LPYqtmD2LTZgdmI2YYg2KfZhNmF2KrYtdmE2YjZhicsIGZyaWVuZGx5Q2hhdDogJ9iv2LHYr9i02Kkg2KLZhdmG2KknLCBsZWF2ZVJvb206ICfZhdi62KfYr9ix2Kkg2KfZhNi62LHZgdipJywgbXBTYWZldHk6ICfYsdiz2KfYptmEINis2KfZh9iy2Kkg2YjYotmF2YbYqSDZhNmE2KPYt9mB2KfZhCDZgdmC2LcuINmE2Kcg2KrZiNis2K8g2K/Ysdiv2LTYqSDZhti12YrYqSDZhdmB2KrZiNit2Kkg2KPZiCDZhdi02KfYsdmD2Kkg2YTYqNmK2KfZhtin2Kog2KfZhNin2KrYtdin2YQg2KfZhNi02K7YtdmK2KkuJywKICAgICAgZWRpdFdvcmxkOiAn2LnYr9mR2YQg2KfZhNi52KfZhNmFJywKICAgICAgYXRsYXNWaWV3OiAn2K7YsdmK2LfYqSDZhdi12LEnLCB0b3duVmlldzogJ9in2LPYqtmD2LTZgSDYp9mE2LnYp9mE2YUnLCBhdGxhc1RpdGxlOiAn2K7YsdmK2LfYqSDZhdi62KfZhdix2Kkg2YXYtdixJywgYXRsYXNIaW50OiAn2KfYrtiq2LEg2YXYudmE2YXZi9inINmF2LbZitim2YvYpyDZhNmF2YfYp9mF2Ycg2KfZhNix2YrYp9i22YrYqScsCiAgICAgIG5pZ2h0OiAn2KfZhNmE2YrZhCcsCiAgICAgIGRheTogJ9in2YTZhtmH2KfYsScsCiAgICAgIHNvdW5kOiAn2KfZhNi12YjYqicsCiAgICAgIGhvbWU6ICfYp9mE2LHYptmK2LPZitipJywKICAgICAgY2F0YWxvZzogJ9mF2YPYqtio2Kkg2KfZhNi52YbYp9i12LEnLAogICAgICByZXNldDogJ9in2LPYqti52KfYr9ipJywKICAgICAgZG9uZTogJ9iq2YUnLAogICAgICByb3RhdGU6ICfYqtiv2YjZitixJywKICAgICAgZGVsZXRlOiAn2K3YsNmBJywKICAgICAgZWRpdEF2YXRhcjogJ9mF2K3YsdixINin2YTYtNiu2LXZitipJywKICAgICAgeW91ck5hbWU6ICfYp9iz2YXZgycsCiAgICAgIHN1cnByaXNlOiAn2YHYp9is2KbZhtmKJywKICAgICAgc2F2ZTogJ9it2YHYuCcsCiAgICAgIG1pc3Npb25zU3ViOiAn2YPZhCDZhdi52YTZhSDZgdmKINin2YTYudin2YTZhSDZitiu2YHZiiDZhdmH2YXYqSDYsdmK2KfYttmK2KfYqi4g2KfYtti62Lcg2LnZhNmK2Ycg2YTYqtio2K/Yoy4nLAogICAgICBoZWxwOiAn2YPZitmBINij2YTYudio2J8nLAogICAgICB3b3JsZFRpcDogJ9in2LbYuti3INi52YTZiSDYp9mE2KPYsdi2INmE2KrZhdi02YrYjCDZiNin2LbYuti3INi52YTZiSDZhdi52YTZhSDZhNiq2YHYqtitINmF2YfZhdiq2YcuJywKICAgICAgYnVpbGRUaXA6ICfYp9iu2KrYsSDYudmG2LXYsdmL2Kcg2YXZhiDYp9mE2YXZg9iq2KjYqSDYq9mFINin2LbYuti3INi52YTZiSDYp9mE2KPYsdi2INmE2YjYtti52YcuINin2LPYrdioINin2YTYudmG2KfYtdixINmE2KrYrdix2YrZg9mH2KcuJywKICAgICAgYnVpbGRIaW50OiAn2KfYrtiq2LEg2LnZhti12LHZi9inINir2YUg2KfYtti62Lcg2LnZhNmJINin2YTYo9ix2LYg2YTZiNi22LnZhy4g2KfYs9it2Kgg2KPZiiDYudmG2LXYsSDZhNiq2K3YsdmK2YPZh9iMINmI2KfYtti62Lcg2LnZhNmK2Ycg2YTYqtit2K/Zitiv2YcuJywKICAgICAgbG9ja2VkU3RhcnM6ICfZitit2KrYp9isIHtufSDZhtis2YXYqScsCiAgICAgIGxvY2tlZENvaW5zOiAn2YrYrdiq2KfYrCB7bn0g2LnZhdmE2KknLAogICAgICBwbGFjZU9uTGFuZDogJ9i22Lkg2KfZhNi52YbYp9i12LEg2LnZhNmJINin2YTYo9ix2LYg2YHZgti3IScsCiAgICAgIHNhdmVkOiAn2KrZhSDYrdmB2Lgg2LnYp9mE2YXZgyDinKgnLAogICAgICByZXNldEFzazogJ9mH2YQg2KrYsdmK2K8g2KfYs9iq2LnYp9iv2Kkg2KfZhNi52KfZhNmFINin2YTYo9i12YTZitifJywKICAgICAgcmVzZXREb25lOiAn2KrZhdiqINin2LPYqti52KfYr9ipINin2YTYudin2YTZhScsCiAgICAgIG5vQ29pbnM6ICfYqtit2KrYp9isINi52YXZhNin2Kog2KPZg9ir2LEg4oCUINin2YTYudioINmF2YfZhdipINix2YrYp9i22YrYp9iqIScsCiAgICAgIHdlbGNvbWVCYWNrOiAn2KPZh9mE2KfZiyDYqNi52YjYr9iq2YMnLAogICAgICBxdWVzdEJ1aWxkOiAn2LbYuSAzINi52YbYp9i12LEg2KzYr9mK2K/YqScsCiAgICAgIHF1ZXN0RG9uZTogJ9ij2YPZhdmE2Kog2YXZh9mF2Kkg2KfZhNmK2YjZhSEg8J+OgScsCiAgICAgIHF1ZXN0UmV3YXJkOiAn2YXZg9in2YHYo9ipOiDYudmG2LXYsSDYsNmH2KjZiicsCiAgICAgIHN0YXJ0TWlzc2lvbjogJ9in2KjYr9ijINmF2LrYp9mF2LHYqSDYp9mE2LHZitin2LbZitin2KonLAogICAgICB3b3JsZFN0YXJzOiAn2YbYrNmI2YXZgycsCiAgICAgIHdvcmxkQ29pbnM6ICfYudmF2YTYp9iq2YMnLAogICAgICB3b3JsZERlc2M6ICfZhdmG2LfZgtipINmF2YTZitim2Kkg2KjZhdmH2KfZhSDYp9mE2LHZitin2LbZitin2Kog2YjYp9mE2KPZhNi52KfYqCDYp9mE2YXZhdiq2LnYqS4nLAogICAgICBjbGVhcmVkOiAn2YXZg9iq2YXZhCcsCiAgICAgIG5vdENsZWFyZWQ6ICfZhNmFINmK2Y/ZhNi52Kgg2KjYudivJywKICAgICAgdGFsazogJ9iq2K3Yr9irJywKICAgICAgaGVsbG86ICfZhdix2K3YqNmL2KchINis2KfZh9iyINmE2YXYutin2YXYsdipINix2YrYp9i22YrYp9iq2J8nLAogICAgICBmYWN0MTogJ9mH2YQg2KrYudmE2YXYnyDYp9mE2YfYsdmFINin2YTYo9mD2KjYsSDYqNmP2YbZiiDZhdmGINij2YPYq9ixINmF2YYgMiDZhdmE2YrZiNmGINit2KzYsSEnLAogICAgICBmYWN0MjogJ9mG2YfYsSDYp9mE2YbZitmEINij2LfZiNmEINmG2YfYsSDZgdmKINin2YTYudin2YTZhSDigJQgNjY1MCDZg9mFIScsCiAgICAgIGZhY3QzOiAn2KfZhNmF2LXYsdmK2YjZhiDYp9mE2YLYr9mF2KfYoSDYp9iz2KrYrtiv2YXZiNinINin2YTZg9iz2YjYsSDZgdmKINio2YbYp9ihINin2YTZhdi52KfYqNivLicsCiAgICAgIGZhY3Q0OiAn2LnYr9ivINij2LbZhNin2Lkg2KfZhNmH2LHZhSA02Iwg2YjZg9mEINi22YTYuSDZhdir2YTYqyEnLAogICAgICB6b29tSW46ICfYqtmD2KjZitixJywKICAgICAgem9vbU91dDogJ9iq2LXYutmK2LEnLAogICAgICByZWNlbnRlcjogJ9iq2YXYsdmD2LInLAogICAgICBuYW1lUGxhY2Vob2xkZXI6ICfYp9mD2KrYqCDYp9iz2YXZgycsCiAgICAgIGJ1aWxkT246ICfZiNi22Lkg2KfZhNiq2LnYr9mK2YQnLAogICAgICBidWlsZE9mZjogJ9il2YbZh9in2KEg2KfZhNiq2LnYr9mK2YQnLAogICAgICB5ZXN0ZXJkYXk6ICfZhdmH2YXYqSDYp9mE2YrZiNmFJywKICAgICAgaXRlbUxpbWl0OiAn2KfZhNmF2YPYqtio2Kkg2YXZhNmK2KfZhtipISDYp9it2LDZgSDYqNi52LYg2KfZhNi52YbYp9i12LEuJywKICAgICAgbm9TYXZlZDogJ9mE2YUg2KrYrdmB2Lgg2KrYudiv2YrZhNin2KrZgyDYqNi52K8nLAogICAgICBjb25maXJtOiAn2K3Ys9mG2YvYpycsCiAgICAgIGNhbmNlbDogJ9il2YTYutin2KEnLAogICAgICBvbjogJ9mF2YHYqtmI2K0nLAogICAgICBvZmY6ICfZhdi62YTZgicsCiAgICAgIGxhbmdOYW1lOiAnRU4nCiAgICB9LAogICAgZW46IHsKICAgICAgbWlzc2lvbnM6ICdNaXNzaW9ucycsCiAgICAgIG11bHRpcGxheWVyOiAnUGxheSBUb2dldGhlcicsIHB1YmxpY1dvcmxkOiAnSm9pbiBFZ3lwdCBwdWJsaWMgd29ybGQnLCBncm91cENoYWxsZW5nZTogJ0dyb3VwIG1hdGggY2hhbGxlbmdlJywgc3RhcnRDaGFsbGVuZ2U6ICdTdGFydCBncm91cCBjaGFsbGVuZ2UnLCBtcEludHJvOiAnTWVldCBvdGhlciBleHBsb3JlcnMgaW4gdGhlIHNhbWUgRWd5cHQgd29ybGQuIENyZWF0ZSBhIHByaXZhdGUgcm9vbSBvciBqb2luIHdpdGggYSBjb2RlLicsIGNyZWF0ZVJvb206ICdDcmVhdGUgcHJpdmF0ZSByb29tJywgam9pblJvb206ICdKb2luJywgcm9vbUNvZGU6ICdST09NIENPREUnLCBjb3B5Q29kZTogJ0NvcHkgY29kZScsIGV4cGxvcmVyc09ubGluZTogJ0V4cGxvcmVycyBvbmxpbmUnLCBmcmllbmRseUNoYXQ6ICdGcmllbmRseSBjaGF0JywgbGVhdmVSb29tOiAnTGVhdmUgcm9vbScsIG1wU2FmZXR5OiAnQ2hpbGQtc2FmZSBwcmVzZXQgbWVzc2FnZXMgb25seS4gTm8gZnJlZS10ZXh0IGNoYXQgb3Igc2hhcmluZyBvZiBwZXJzb25hbCBjb250YWN0IGRldGFpbHMuJywKICAgICAgZWRpdFdvcmxkOiAnRWRpdCB3b3JsZCcsCiAgICAgIGF0bGFzVmlldzogJ0VneXB0IG1hcCcsIHRvd25WaWV3OiAnRXhwbG9yZSB3b3JsZCcsIGF0bGFzVGl0bGU6ICdFZ3lwdCBFeHBsb3JlciBNYXAnLCBhdGxhc0hpbnQ6ICdDaG9vc2UgYSBnbG93aW5nIGxhbmRtYXJrIGZvciBpdHMgbWF0aCBxdWVzdHMnLAogICAgICBuaWdodDogJ05pZ2h0JywKICAgICAgZGF5OiAnRGF5JywKICAgICAgc291bmQ6ICdTb3VuZCcsCiAgICAgIGhvbWU6ICdIb21lJywKICAgICAgY2F0YWxvZzogJ0l0ZW0gY2F0YWxvZycsCiAgICAgIHJlc2V0OiAnUmVzZXQnLAogICAgICBkb25lOiAnRG9uZScsCiAgICAgIHJvdGF0ZTogJ1JvdGF0ZScsCiAgICAgIGRlbGV0ZTogJ0RlbGV0ZScsCiAgICAgIGVkaXRBdmF0YXI6ICdBdmF0YXIgZWRpdG9yJywKICAgICAgeW91ck5hbWU6ICdZb3VyIG5hbWUnLAogICAgICBzdXJwcmlzZTogJ1N1cnByaXNlIG1lJywKICAgICAgc2F2ZTogJ1NhdmUnLAogICAgICBtaXNzaW9uc1N1YjogJ0V2ZXJ5IGxhbmRtYXJrIGhpZGVzIGEgbWF0aCBtaXNzaW9uLiBUYXAgb25lIHRvIHN0YXJ0LicsCiAgICAgIGhlbHA6ICdIb3cgZG8gSSBwbGF5PycsCiAgICAgIHdvcmxkVGlwOiAnVGFwIHRoZSBncm91bmQgdG8gd2Fsay4gVGFwIGEgbGFuZG1hcmsgdG8gb3BlbiBpdHMgbWlzc2lvbi4nLAogICAgICBidWlsZFRpcDogJ1BpY2sgYW4gaXRlbSBmcm9tIHRoZSBjYXRhbG9nLCB0aGVuIHRhcCB0aGUgZ3JvdW5kIHRvIHBsYWNlIGl0LiBEcmFnIGl0ZW1zIHRvIG1vdmUgdGhlbS4nLAogICAgICBidWlsZEhpbnQ6ICdQaWNrIGFuIGl0ZW0sIHRhcCB0aGUgZ3JvdW5kIHRvIHBsYWNlIGl0LiBEcmFnIGFueSBpdGVtIHRvIG1vdmUgaXQsIHRhcCB0byBzZWxlY3QuJywKICAgICAgbG9ja2VkU3RhcnM6ICdOZWVkcyB7bn0gc3RhcnMnLAogICAgICBsb2NrZWRDb2luczogJ05lZWRzIHtufSBjb2lucycsCiAgICAgIHBsYWNlT25MYW5kOiAnT25seSBwbGFjZSBpdGVtcyBvbiBsYW5kIScsCiAgICAgIHNhdmVkOiAnWW91ciB3b3JsZCBpcyBzYXZlZCDinKgnLAogICAgICByZXNldEFzazogJ1Jlc3RvcmUgdGhlIG9yaWdpbmFsIHdvcmxkPycsCiAgICAgIHJlc2V0RG9uZTogJ1dvcmxkIHJlc3RvcmVkJywKICAgICAgbm9Db2luczogJ05vdCBlbm91Z2ggY29pbnMg4oCUIHBsYXkgYSBtYXRoIG1pc3Npb24hJywKICAgICAgd2VsY29tZUJhY2s6ICdXZWxjb21lIGJhY2snLAogICAgICBxdWVzdEJ1aWxkOiAnUGxhY2UgMyBuZXcgaXRlbXMnLAogICAgICBxdWVzdERvbmU6ICdEYWlseSBxdWVzdCBjb21wbGV0ZSEg8J+OgScsCiAgICAgIHF1ZXN0UmV3YXJkOiAnUmV3YXJkOiBnb2xkZW4gaXRlbScsCiAgICAgIHN0YXJ0TWlzc2lvbjogJ1N0YXJ0IHRoZSBtYXRoIGFkdmVudHVyZScsCiAgICAgIHdvcmxkU3RhcnM6ICdZb3VyIHN0YXJzJywKICAgICAgd29ybGRDb2luczogJ1lvdXIgY29pbnMnLAogICAgICB3b3JsZERlc2M6ICdBIHJlZ2lvbiBwYWNrZWQgd2l0aCBtYXRoIG1pc3Npb25zIGFuZCBwbGF5ZnVsIGNoYWxsZW5nZXMuJywKICAgICAgY2xlYXJlZDogJ0NsZWFyZWQnLAogICAgICBub3RDbGVhcmVkOiAnTm90IHBsYXllZCB5ZXQnLAogICAgICB0YWxrOiAnVGFsaycsCiAgICAgIGhlbGxvOiAnSGVsbG8hIFJlYWR5IGZvciBhIG1hdGggYWR2ZW50dXJlPycsCiAgICAgIGZhY3QxOiAnRGlkIHlvdSBrbm93PyBUaGUgR3JlYXQgUHlyYW1pZCB1c2VkIG92ZXIgMiBtaWxsaW9uIHN0b25lIGJsb2NrcyEnLAogICAgICBmYWN0MjogJ1RoZSBOaWxlIGlzIHRoZSBsb25nZXN0IHJpdmVyIGluIHRoZSB3b3JsZCDigJQgNiw2NTAga20hJywKICAgICAgZmFjdDM6ICdBbmNpZW50IEVneXB0aWFucyB1c2VkIGZyYWN0aW9ucyB3aGVuIGJ1aWxkaW5nIHRlbXBsZXMuJywKICAgICAgZmFjdDQ6ICdBIHB5cmFtaWQgaGFzIDQgc2lkZXMg4oCUIGFuZCBldmVyeSBzaWRlIGlzIGEgdHJpYW5nbGUhJywKICAgICAgem9vbUluOiAnWm9vbSBpbicsCiAgICAgIHpvb21PdXQ6ICdab29tIG91dCcsCiAgICAgIHJlY2VudGVyOiAnUmVjZW50ZXInLAogICAgICBuYW1lUGxhY2Vob2xkZXI6ICdUeXBlIHlvdXIgbmFtZScsCiAgICAgIGJ1aWxkT246ICdFZGl0IG1vZGUnLAogICAgICBidWlsZE9mZjogJ0ZpbmlzaCBlZGl0aW5nJywKICAgICAgeWVzdGVyZGF5OiAnRGFpbHkgcXVlc3QnLAogICAgICBpdGVtTGltaXQ6ICdZb3VyIHdvcmxkIGlzIGZ1bGwhIERlbGV0ZSBhIGZldyBpdGVtcy4nLAogICAgICBub1NhdmVkOiAnWW91ciBjaGFuZ2VzIGFyZSBub3Qgc2F2ZWQgeWV0JywKICAgICAgY29uZmlybTogJ09LJywKICAgICAgY2FuY2VsOiAnQ2FuY2VsJywKICAgICAgb246ICdPbicsCiAgICAgIG9mZjogJ09mZicsCiAgICAgIGxhbmdOYW1lOiAn2LknCiAgICB9CiAgfTsKCiAgVy5sYW5nID0gJ2FyJzsKICBXLnQgPSBmdW5jdGlvbiAoa2V5LCB2YXJzKSB7CiAgICBsZXQgcyA9IChXLkkxOE5bVy5sYW5nXSAmJiBXLkkxOE5bVy5sYW5nXVtrZXldKSB8fCBXLkkxOE4uZW5ba2V5XSB8fCBrZXk7CiAgICBpZiAodmFycykgT2JqZWN0LmtleXModmFycykuZm9yRWFjaCgoaykgPT4geyBzID0gcy5yZXBsYWNlKCd7JyArIGsgKyAnfScsIHZhcnNba10pOyB9KTsKICAgIHJldHVybiBzOwogIH07CiAgVy5waWNrTGFuZyA9IGZ1bmN0aW9uIChvYmopIHsKICAgIGlmICghb2JqKSByZXR1cm4gJyc7CiAgICByZXR1cm4gb2JqW1cubGFuZ10gfHwgb2JqLmVuIHx8ICcnOwogIH07CgogIC8qIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSBnYW1lIHNhdmUgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tICovCiAgVy5yZWFkR2FtZSA9IGZ1bmN0aW9uICgpIHsKICAgIGNvbnN0IGQgPSBXLnJlYWRKU09OKFcuR0FNRV9LRVkpIHx8IHt9OwogICAgcmV0dXJuIHsKICAgICAgbmFtZTogZC5uYW1lIHx8ICcnLAogICAgICBjb2luczogTnVtYmVyKGQuY29pbnMpIHx8IDAsCiAgICAgIHN0YXJzOiBOdW1iZXIoZC5zdGFycykgfHwgMCwKICAgICAgY2xlYXJlZDogQXJyYXkuaXNBcnJheShkLmNsZWFyZWQpID8gZC5jbGVhcmVkIDogW10sCiAgICAgIGF2YXRhcjogZC5hdmF0YXJMb29rIHx8IG51bGwsCiAgICAgIGF2YXRhckVtb2ppOiBkLmF2YXRhciB8fCAn8J+nkicsCiAgICAgIGxhbmc6IGQubGFuZyA9PT0gJ2VuJyA/ICdlbicgOiAnYXInCiAgICB9OwogIH07CgogIFcud29ybGROYW1lID0gZnVuY3Rpb24gKGkpIHsKICAgIGNvbnN0IGFyID0gWyfYp9mE2KzZitiy2KknLCAn2KfZhNil2LPZg9mG2K/YsdmK2KknLCAn2KfZhNmB2YrZiNmFJywgJ9in2YTYo9mC2LXYsScsICfYo9iz2YjYp9mGJywgJ9in2YTZgtin2YfYsdipJywgJ9iz2YrZhtin2KEnXTsKICAgIGNvbnN0IGVuID0gWydHaXphJywgJ0FsZXhhbmRyaWEnLCAnRmF5b3VtJywgJ0x1eG9yJywgJ0Fzd2FuJywgJ0NhaXJvJywgJ1NpbmFpJ107CiAgICByZXR1cm4gVy5sYW5nID09PSAnYXInID8gYXJbaV0gOiBlbltpXTsKICB9OwogIFcud29ybGRUb3BpYyA9IGZ1bmN0aW9uIChpKSB7CiAgICBjb25zdCBhciA9IFsn2KfZhNi22LHYqCDZiNin2YTYo9mG2YXYp9i3JywgJ9in2YTYrNmF2Lkg2YjYp9mE2LfYsditJywgJ9in2YTZiNmC2Kog2YjYp9mE2YLZitin2LMnLCAn2KfZhNmC2LPZhdipINmI2KfZhNmF2KzZhdmI2LnYp9iqJywgJ9in2YTYt9mI2YQg2YjYp9mE2YXYrdmK2LcnLCAn2KfZhNmD2LPZiNixINmI2KfZhNmG2YLZiNivJywgJ9in2YTYo9mG2YXYp9i3INmI2KfZhNiq2YLYsdmK2KgnXTsKICAgIGNvbnN0IGVuID0gWydNdWx0aXBsaWNhdGlvbiAmIHBhdHRlcm5zJywgJ0FkZGl0aW9uICYgc3VidHJhY3Rpb24nLCAnVGltZSAmIG1lYXN1cmVtZW50JywgJ0RpdmlzaW9uICYgZ3JvdXBzJywgJ0xlbmd0aCAmIHBlcmltZXRlcicsICdGcmFjdGlvbnMgJiBtb25leScsICdQYXR0ZXJucyAmIHJvdW5kaW5nJ107CiAgICByZXR1cm4gVy5sYW5nID09PSAnYXInID8gYXJbaV0gOiBlbltpXTsKICB9Owp9KSgpOwo=
+/* =========================================================================
+   Math Explorers World — data layer
+   Terrain, catalogs, avatar options, i18n and shared helpers.
+   ========================================================================= */
+(function () {
+  'use strict';
+  const W = (window.W = window.W || {});
+
+  /* ------------------------------ constants ------------------------------ */
+  W.TW = 72;            // isometric tile width  (px at zoom 1)
+  W.TH = 36;            // isometric tile height
+  W.COLS = 24;
+  W.ROWS = 24;
+  W.SAVE_KEY = 'mathExplorersWorld';
+  W.GAME_KEY = 'mathExplorersDeluxe';
+  W.VERSION = 1;
+
+  W.clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  W.lerp = (a, b, t) => a + (b - a) * t;
+  W.RI = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+  W.pick = (a) => a[Math.floor(Math.random() * a.length)];
+
+  W.hash = function (x, y) {
+    let h = (x | 0) * 374761393 + (y | 0) * 668265263;
+    h = (h ^ (h >>> 13)) * 1274126177;
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
+  };
+
+  W.readJSON = function (k) {
+    try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; }
+  };
+  W.writeJSON = function (k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; }
+  };
+
+  /* ------------------------------- terrain --------------------------------
+     The Nile runs vertically through the middle of the map. The east bank is
+     a busy town plaza; the west bank holds farms and desert landmarks.
+     ---------------------------------------------------------------------- */
+  W.NILE_FROM = 10;
+  W.NILE_TO = 12;
+
+  W.terrainAt = function (x, y) {
+    if (x < 0 || y < 0 || x >= W.COLS || y >= W.ROWS) return 'void';
+    if (y >= W.NILE_FROM && y <= W.NILE_TO) {
+      // two bridges connect the banks
+      if (x === 4 || x === 5 || x === 18 || x === 19) return 'bridge';
+      return 'water';
+    }
+    const h = W.hash(x, y);
+    // riverside green belt
+    if (y === W.NILE_FROM - 1 || y === W.NILE_TO + 1) {
+      return h < 0.82 ? 'grass' : 'sand';
+    }
+    // town plaza on the east bank
+    if (x >= 12 && x <= 21 && y >= 3 && y <= 9) {
+      if ((x + y) % 2 === 0) return 'plaza';
+      return 'plaza2';
+    }
+    // main avenue
+    if (x === 11 && y >= 2 && y <= 9) return 'road';
+    if (y === 8 && x >= 11 && x <= 21) return 'road';
+    // farms on the west bank
+    if (x >= 2 && x <= 8 && y >= 14 && y <= 19 && h < 0.75) return 'field';
+    // scattered grass patches
+    if (h > 0.9) return 'grass';
+    return 'sand';
+  };
+
+  W.isBuildable = function (x, y) {
+    const t = W.terrainAt(x, y);
+    return t !== 'water' && t !== 'void' && t !== 'bridge';
+  };
+
+  W.tileTop = function (x, y) {
+    return W.terrainAt(x, y) === 'water' ? W.TH * 0.62 : 0;
+  };
+
+  /* --------------------------- default world ----------------------------- */
+  // Landmarks double as mission doors. `world` maps to the math game's world.
+  W.LANDMARKS = [
+    { type: 'pyramid',   x: 4.5,  y: 5.2,  world: 0, rot: 0 },
+    { type: 'lighthouse',x: 21.2, y: 2.4,  world: 1, rot: 0 },
+    { type: 'palm',      x: 7.0,  y: 16.5, world: 2, rot: 0, big: true },
+    { type: 'temple',    x: 20.0, y: 12.6, world: 3, rot: 0 },
+    { type: 'obelisk',   x: 3.6,  y: 20.4, world: 4, rot: 0 },
+    { type: 'tower',     x: 13.4, y: 4.6,  world: 5, rot: 0 },
+    { type: 'mountain',  x: 17.2, y: 21.0, world: 6, rot: 0 }
+  ];
+
+  W.DEFAULT_ITEMS = function () {
+    const items = [];
+    let n = 0;
+    const add = (type, x, y, extra) => {
+      items.push(Object.assign({ id: 'o' + (++n), type, x, y, rot: 0, fixed: false }, extra || {}));
+    };
+    // mission landmarks (locked in build mode)
+    W.LANDMARKS.forEach((l) => add(l.type, l.x, l.y, { rot: l.rot || 0, fixed: true, world: l.world }));
+    // starter palms along the Nile
+    [[2.5,9.5],[6.5,9.6],[8.5,9.4],[14,9.4],[16,9.5],[20.5,9.4],[2.5,13.6],[8.5,13.4],[15.5,13.5],[21,13.4]]
+      .forEach((p) => add('palm', p[0], p[1]));
+    // homes & market
+    add('house', 16.4, 6.6, { rot: 0 });
+    add('house2', 19.2, 6.2, { rot: 0 });
+    add('stall', 13.2, 7.2, { rot: 0 });
+    add('stall2', 14.6, 7.5, { rot: 0 });
+    add('well', 16.2, 8.4);
+    add('fountain', 18.6, 8.1);
+    add('lamp', 12.2, 5.6);
+    add('lamp', 12.2, 8.8);
+    add('lamp', 21.0, 6.0);
+    // farm side
+    add('fieldhut', 5.6, 15.6);
+    add('palm', 3.0, 15.0);
+    add('palm', 9.4, 15.4);
+    add('sack', 6.4, 17.4);
+    add('sack', 7.2, 17.1);
+    add('camel', 10.2, 20.2);
+    add('boat', 10.6, 11.0, { rot: 0 });
+    add('boat', 19.4, 11.2, { rot: 1 });
+    add('flowers', 20.4, 15.6);
+    add('flowers', 15.4, 16.2);
+    add('rug', 18.0, 8.7);
+    add('statue', 14.2, 3.4);
+    add('flag', 21.6, 8.2);
+    return items;
+  };
+
+  /* --------------------------- build catalog ----------------------------- */
+  W.CATEGORIES = [
+    { id: 'nature', ar: 'طبيعة', en: 'Nature' },
+    { id: 'landmark', ar: 'معالم', en: 'Landmarks' },
+    { id: 'home', ar: 'بيوت', en: 'Homes' },
+    { id: 'market', ar: 'سوق', en: 'Market' },
+    { id: 'fun', ar: 'مرح', en: 'Fun' },
+    { id: 'decor', ar: 'ديكور', en: 'Decor' }
+  ];
+
+  W.CATALOG = [
+    { type: 'palm',     cat: 'nature', ar: 'نخلة', en: 'Palm', cost: 0 },
+    { type: 'palm2',    cat: 'nature', ar: 'نخلة قصيرة', en: 'Short palm', cost: 0 },
+    { type: 'bush',     cat: 'nature', ar: 'شجيرة', en: 'Bush', cost: 0 },
+    { type: 'flowers',  cat: 'nature', ar: 'زهور', en: 'Flowers', cost: 0 },
+    { type: 'cactus',   cat: 'nature', ar: 'صبار', en: 'Cactus', cost: 0 },
+    { type: 'rock',     cat: 'nature', ar: 'صخرة', en: 'Rock', cost: 0 },
+    { type: 'pyramid',  cat: 'landmark', ar: 'هرم', en: 'Pyramid', cost: 0 },
+    { type: 'obelisk',  cat: 'landmark', ar: 'مسلة', en: 'Obelisk', cost: 0 },
+    { type: 'sphinx',   cat: 'landmark', ar: 'أبو الهول', en: 'Sphinx', cost: 8 },
+    { type: 'temple',   cat: 'landmark', ar: 'معبد', en: 'Temple', cost: 12 },
+    { type: 'house',    cat: 'home', ar: 'بيت', en: 'House', cost: 0 },
+    { type: 'house2',   cat: 'home', ar: 'بيت أزرق', en: 'Blue house', cost: 0 },
+    { type: 'fieldhut', cat: 'home', ar: 'كوخ', en: 'Farm hut', cost: 0 },
+    { type: 'tent',     cat: 'home', ar: 'خيمة', en: 'Tent', cost: 0 },
+    { type: 'stall',    cat: 'market', ar: 'بسطة', en: 'Market stall', cost: 0 },
+    { type: 'stall2',   cat: 'market', ar: 'بسطة فواكه', en: 'Fruit stall', cost: 0 },
+    { type: 'sack',     cat: 'market', ar: 'أكياس', en: 'Sacks', cost: 0 },
+    { type: 'crate',    cat: 'market', ar: 'صندوق', en: 'Crate', cost: 0 },
+    { type: 'boat',     cat: 'fun', ar: 'مركب', en: 'Sail boat', cost: 0 },
+    { type: 'camel',    cat: 'fun', ar: 'جمل', en: 'Camel', cost: 0 },
+    { type: 'campfire', cat: 'fun', ar: 'نار المخيم', en: 'Campfire', cost: 0 },
+    { type: 'throne',   cat: 'fun', ar: 'عرش', en: 'Throne', cost: 10 },
+    { type: 'well',     cat: 'decor', ar: 'بئر', en: 'Well', cost: 0 },
+    { type: 'fountain', cat: 'decor', ar: 'نافورة', en: 'Fountain', cost: 6 },
+    { type: 'lamp',     cat: 'decor', ar: 'مصباح', en: 'Lantern', cost: 0 },
+    { type: 'rug',      cat: 'decor', ar: 'سجادة', en: 'Rug', cost: 0 },
+    { type: 'statue',   cat: 'decor', ar: 'تمثال', en: 'Statue', cost: 5 },
+    { type: 'flag',     cat: 'decor', ar: 'علم', en: 'Flag', cost: 0 },
+    { type: 'arch',     cat: 'decor', ar: 'بوابة', en: 'Arch', cost: 4 },
+    { type: 'goldstatue', cat: 'decor', ar: 'تمثال ذهبي', en: 'Golden statue', cost: 15 }
+  ];
+
+  W.catalogItem = function (type) {
+    return W.CATALOG.find((c) => c.type === type) || null;
+  };
+
+  /* --------------------------- avatar options ---------------------------- */
+  W.SKINS = ['#f6d3b3', '#eec39e', '#d9a273', '#b97a4e', '#8d5735', '#6a3f27'];
+  W.HAIRS = ['#2b1d16', '#4a2f21', '#7a4a2a', '#b5762f', '#d9b168', '#1d1714'];
+  W.SHIRTS = ['#27b9a6', '#e56d55', '#7965d8', '#e2a62f', '#3d83c7', '#f2f0e8', '#2c3e50', '#e85d9e'];
+  W.PANTS = ['#2f4b6e', '#4a3b2c', '#6b7c8e', '#8a5a3b', '#22262b', '#e9e2cf'];
+  W.SHOES = ['#3b2b22', '#f0eee6', '#8a5a3b', '#22262b', '#d8b45c'];
+
+  W.AVATAR_TABS = [
+    { id: 'gender', ar: 'الشكل', en: 'Body' },
+    { id: 'skin', ar: 'البشرة', en: 'Skin' },
+    { id: 'hair', ar: 'الشعر', en: 'Hair' },
+    { id: 'outfit', ar: 'الملابس', en: 'Outfit' },
+    { id: 'hat', ar: 'غطاء الرأس', en: 'Headwear' },
+    { id: 'extra', ar: 'إضافات', en: 'Extras' },
+    { id: 'pet', ar: 'حيوان أليف', en: 'Pet' }
+  ];
+
+  W.HAIR_STYLES = [
+    { id: 'short', ar: 'قصير', en: 'Short' },
+    { id: 'wavy', ar: 'مموج', en: 'Waves' },
+    { id: 'curly', ar: 'مجعد', en: 'Curly' },
+    { id: 'bob', ar: 'بوي', en: 'Bob' },
+    { id: 'bun', ar: 'كعكة', en: 'Bun' },
+    { id: 'ponytail', ar: 'ذيل فرس', en: 'Ponytail' },
+    { id: 'long', ar: 'طويل', en: 'Long' },
+    { id: 'afro', ar: 'أفرو', en: 'Afro' }
+  ];
+  W.HATS = [
+    { id: 'none', ar: 'بدون', en: 'None' },
+    { id: 'cap', ar: 'كاب', en: 'Cap' },
+    { id: 'ankh', ar: 'عصابة العنخ', en: 'Ankh headband' },
+    { id: 'hat', ar: 'قبعة مستكشف', en: 'Explorer hat' },
+    { id: 'crown', ar: 'تاج', en: 'Crown' },
+    { id: 'scarf', ar: 'وشاح', en: 'Scarf' },
+    { id: 'hijab', ar: 'حجاب', en: 'Hijab' },
+    { id: 'flower', ar: 'زهرة', en: 'Flower' },
+    { id: 'headphones', ar: 'سماعات', en: 'Headphones' },
+    { id: 'party', ar: 'قبعة حفلة', en: 'Party hat' }
+  ];
+  W.EXTRAS = [
+    { id: 'none', ar: 'بدون', en: 'None' },
+    { id: 'glasses', ar: 'نظارة', en: 'Glasses' },
+    { id: 'sunglasses', ar: 'نظارة شمس', en: 'Sunglasses' },
+    { id: 'necklace', ar: 'قلادة', en: 'Necklace' },
+    { id: 'backpack', ar: 'حقيبة ظهر', en: 'Backpack' },
+    { id: 'wings', ar: 'أجنحة', en: 'Wings' },
+    { id: 'balloon', ar: 'بالونة', en: 'Balloon' }
+  ];
+
+  /* ready-made characters: one tap gives a complete, coherent look */
+  W.PRESETS = [
+    {
+      id: 'explorer', emoji: '🧭', ar: 'المستكشف', en: 'Explorer',
+      look: { gender: 'boy', skin: '#d9a273', hairStyle: 'short', hairColor: '#2b1d16', top: 'vest', bottom: 'pants', shirt: '#e2a62f', pants: '#7a5a3a', shoes: '#4a352a', hat: 'hat', extra: 'backpack', pet: 'camel', scarf: '#7fb6c8' }
+    },
+    {
+      id: 'nile', emoji: '🌊', ar: 'بنت النيل', en: 'Nile girl',
+      look: { gender: 'girl', skin: '#eec39e', hairStyle: 'ponytail', hairColor: '#4a2f21', top: 'dress', bottom: 'skirt', shirt: '#3d83c7', pants: '#3d83c7', shoes: '#f0eee6', hat: 'flower', extra: 'none', pet: 'cat', scarf: '#7fb6c8' }
+    },
+    {
+      id: 'nubian', emoji: '🏺', ar: 'نوبية', en: 'Nubian',
+      look: { gender: 'girl', skin: '#8d5735', hairStyle: 'afro', hairColor: '#1d1714', top: 'galabeya', bottom: 'skirt', shirt: '#e56d55', pants: '#e56d55', shoes: '#d8b45c', hat: 'scarf', extra: 'necklace', pet: 'none', scarf: '#f2c14e' }
+    },
+    {
+      id: 'pharaoh', emoji: '👑', ar: 'الفرعون الصغير', en: 'Little pharaoh',
+      look: { gender: 'boy', skin: '#b97a4e', hairStyle: 'short', hairColor: '#1d1714', top: 'galabeya', bottom: 'pants', shirt: '#f2f0e8', pants: '#e9e2cf', shoes: '#d8b45c', hat: 'crown', extra: 'necklace', pet: 'none', scarf: '#d8b45c' }
+    },
+    {
+      id: 'farmer', emoji: '🌾', ar: 'الفلاح', en: 'Farmer',
+      look: { gender: 'boy', skin: '#8d5735', hairStyle: 'curly', hairColor: '#2b1d16', top: 'overalls', bottom: 'shorts', shirt: '#f2f0e8', pants: '#2f4b6e', shoes: '#4a352a', hat: 'hat', extra: 'none', pet: 'goat', scarf: '#7fb6c8' }
+    },
+    {
+      id: 'scientist', emoji: '🔬', ar: 'العالمة', en: 'Scientist',
+      look: { gender: 'girl', skin: '#f6d3b3', hairStyle: 'bun', hairColor: '#7a4a2a', top: 'tee', bottom: 'skirt', shirt: '#f2f0e8', pants: '#2f4b6e', shoes: '#22262b', hat: 'none', extra: 'glasses', pet: 'none', scarf: '#7fb6c8' }
+    }
+  ];
+  W.TOPS = [
+    { id: 'tee', ar: 'تي شيرت', en: 'T-shirt' },
+    { id: 'hoodie', ar: 'هودي', en: 'Hoodie' },
+    { id: 'galabeya', ar: 'جلابية', en: 'Galabeya' },
+    { id: 'dress', ar: 'فستان', en: 'Dress' },
+    { id: 'overalls', ar: 'أفرول', en: 'Overalls' },
+    { id: 'vest', ar: 'فيست مستكشف', en: 'Explorer vest' }
+  ];
+  W.BOTTOMS = [
+    { id: 'pants', ar: 'بنطلون', en: 'Trousers' },
+    { id: 'shorts', ar: 'شورت', en: 'Shorts' },
+    { id: 'skirt', ar: 'جيبة', en: 'Skirt' }
+  ];
+  W.SCARVES = ['#7fb6c8', '#e59ab0', '#c9a4e0', '#f2c14e', '#8fbf8a', '#f4efe4'];
+  W.PETS = [
+    { id: 'none', emoji: '', ar: 'بدون', en: 'None' },
+    { id: 'cat', emoji: '🐈', ar: 'قطة', en: 'Cat' },
+    { id: 'falcon', emoji: '🦅', ar: 'صقر', en: 'Falcon' },
+    { id: 'turtle', emoji: '🐢', ar: 'سلحفاة', en: 'Turtle' },
+    { id: 'monkey', emoji: '🐒', ar: 'قرد', en: 'Monkey' },
+    { id: 'camel', emoji: '🐫', ar: 'جمل', en: 'Camel' },
+    { id: 'goat', emoji: '🐐', ar: 'عنزة', en: 'Goat' },
+    { id: 'flamingo', emoji: '🦩', ar: 'فلامنجو', en: 'Flamingo' },
+    { id: 'scarab', emoji: '🪲', ar: 'جعران', en: 'Scarab' }
+  ];
+
+  W.defaultAvatar = function () {
+    return {
+      gender: 'boy',
+      skin: W.SKINS[1],
+      hairStyle: 'short',
+      hairColor: W.HAIRS[0],
+      top: 'tee',
+      bottom: 'pants',
+      shirt: W.SHIRTS[0],
+      pants: W.PANTS[0],
+      shoes: W.SHOES[0],
+      scarf: W.SCARVES[0],
+      hat: 'ankh',
+      extra: 'none',
+      pet: 'none'
+    };
+  };
+
+  /* -------------------------------- i18n --------------------------------- */
+  W.I18N = {
+    ar: {
+      missions: 'المهام',
+      multiplayer: 'العب مع الأصدقاء', publicWorld: 'انضم إلى عالم مصر العام', groupChallenge: 'تحدي الرياضيات الجماعي', startChallenge: 'ابدأ تحدياً جماعياً', mpIntro: 'قابل مستكشفين آخرين في عالم مصر نفسه. أنشئ غرفة خاصة أو انضم باستخدام رمز.', createRoom: 'إنشاء غرفة خاصة', joinRoom: 'انضمام', roomCode: 'رمز الغرفة', copyCode: 'نسخ الرمز', explorersOnline: 'المستكشفون المتصلون', friendlyChat: 'دردشة آمنة', leaveRoom: 'مغادرة الغرفة', mpSafety: 'رسائل جاهزة وآمنة للأطفال فقط. لا توجد دردشة نصية مفتوحة أو مشاركة لبيانات الاتصال الشخصية.',
+      editWorld: 'عدّل العالم',
+      atlasView: 'خريطة مصر', townView: 'استكشف العالم', atlasTitle: 'خريطة مغامرة مصر', atlasHint: 'اختر معلمًا مضيئًا لمهامه الرياضية',
+      night: 'الليل',
+      day: 'النهار',
+      sound: 'الصوت',
+      home: 'الرئيسية',
+      catalog: 'مكتبة العناصر',
+      reset: 'استعادة',
+      done: 'تم',
+      rotate: 'تدوير',
+      delete: 'حذف',
+      editAvatar: 'محرر الشخصية',
+      yourName: 'اسمك',
+      surprise: 'فاجئني',
+      save: 'حفظ',
+      missionsSub: 'كل معلم في العالم يخفي مهمة رياضيات. اضغط عليه لتبدأ.',
+      help: 'كيف ألعب؟',
+      worldTip: 'اضغط على الأرض لتمشي، واضغط على معلم لتفتح مهمته.',
+      buildTip: 'اختر عنصرًا من المكتبة ثم اضغط على الأرض لوضعه. اسحب العناصر لتحريكها.',
+      buildHint: 'اختر عنصرًا ثم اضغط على الأرض لوضعه. اسحب أي عنصر لتحريكه، واضغط عليه لتحديده.',
+      lockedStars: 'يحتاج {n} نجمة',
+      lockedCoins: 'يحتاج {n} عملة',
+      placeOnLand: 'ضع العناصر على الأرض فقط!',
+      saved: 'تم حفظ عالمك ✨',
+      resetAsk: 'هل تريد استعادة العالم الأصلي؟',
+      resetDone: 'تمت استعادة العالم',
+      noCoins: 'تحتاج عملات أكثر — العب مهمة رياضيات!',
+      welcomeBack: 'أهلاً بعودتك',
+      questBuild: 'ضع 3 عناصر جديدة',
+      questDone: 'أكملت مهمة اليوم! 🎁',
+      questReward: 'مكافأة: عنصر ذهبي',
+      startMission: 'ابدأ مغامرة الرياضيات',
+      worldStars: 'نجومك',
+      worldCoins: 'عملاتك',
+      worldDesc: 'منطقة مليئة بمهام الرياضيات والألعاب الممتعة.',
+      cleared: 'مكتمل',
+      notCleared: 'لم يُلعب بعد',
+      talk: 'تحدث',
+      hello: 'مرحبًا! جاهز لمغامرة رياضيات؟',
+      fact1: 'هل تعلم؟ الهرم الأكبر بُني من أكثر من 2 مليون حجر!',
+      fact2: 'نهر النيل أطول نهر في العالم — 6650 كم!',
+      fact3: 'المصريون القدماء استخدموا الكسور في بناء المعابد.',
+      fact4: 'عدد أضلاع الهرم 4، وكل ضلع مثلث!',
+      zoomIn: 'تكبير',
+      zoomOut: 'تصغير',
+      recenter: 'تمركز',
+      namePlaceholder: 'اكتب اسمك',
+      buildOn: 'وضع التعديل',
+      buildOff: 'إنهاء التعديل',
+      yesterday: 'مهمة اليوم',
+      itemLimit: 'المكتبة مليانة! احذف بعض العناصر.',
+      noSaved: 'لم تحفظ تعديلاتك بعد',
+      confirm: 'حسنًا',
+      cancel: 'إلغاء',
+      on: 'مفتوح',
+      off: 'مغلق',
+      langName: 'EN'
+    },
+    en: {
+      missions: 'Missions',
+      multiplayer: 'Play Together', publicWorld: 'Join Egypt public world', groupChallenge: 'Group math challenge', startChallenge: 'Start group challenge', mpIntro: 'Meet other explorers in the same Egypt world. Create a private room or join with a code.', createRoom: 'Create private room', joinRoom: 'Join', roomCode: 'ROOM CODE', copyCode: 'Copy code', explorersOnline: 'Explorers online', friendlyChat: 'Friendly chat', leaveRoom: 'Leave room', mpSafety: 'Child-safe preset messages only. No free-text chat or sharing of personal contact details.',
+      editWorld: 'Edit world',
+      atlasView: 'Egypt map', townView: 'Explore world', atlasTitle: 'Egypt Explorer Map', atlasHint: 'Choose a glowing landmark for its math quests',
+      night: 'Night',
+      day: 'Day',
+      sound: 'Sound',
+      home: 'Home',
+      catalog: 'Item catalog',
+      reset: 'Reset',
+      done: 'Done',
+      rotate: 'Rotate',
+      delete: 'Delete',
+      editAvatar: 'Avatar editor',
+      yourName: 'Your name',
+      surprise: 'Surprise me',
+      save: 'Save',
+      missionsSub: 'Every landmark hides a math mission. Tap one to start.',
+      help: 'How do I play?',
+      worldTip: 'Tap the ground to walk. Tap a landmark to open its mission.',
+      buildTip: 'Pick an item from the catalog, then tap the ground to place it. Drag items to move them.',
+      buildHint: 'Pick an item, tap the ground to place it. Drag any item to move it, tap to select.',
+      lockedStars: 'Needs {n} stars',
+      lockedCoins: 'Needs {n} coins',
+      placeOnLand: 'Only place items on land!',
+      saved: 'Your world is saved ✨',
+      resetAsk: 'Restore the original world?',
+      resetDone: 'World restored',
+      noCoins: 'Not enough coins — play a math mission!',
+      welcomeBack: 'Welcome back',
+      questBuild: 'Place 3 new items',
+      questDone: 'Daily quest complete! 🎁',
+      questReward: 'Reward: golden item',
+      startMission: 'Start the math adventure',
+      worldStars: 'Your stars',
+      worldCoins: 'Your coins',
+      worldDesc: 'A region packed with math missions and playful challenges.',
+      cleared: 'Cleared',
+      notCleared: 'Not played yet',
+      talk: 'Talk',
+      hello: 'Hello! Ready for a math adventure?',
+      fact1: 'Did you know? The Great Pyramid used over 2 million stone blocks!',
+      fact2: 'The Nile is the longest river in the world — 6,650 km!',
+      fact3: 'Ancient Egyptians used fractions when building temples.',
+      fact4: 'A pyramid has 4 sides — and every side is a triangle!',
+      zoomIn: 'Zoom in',
+      zoomOut: 'Zoom out',
+      recenter: 'Recenter',
+      namePlaceholder: 'Type your name',
+      buildOn: 'Edit mode',
+      buildOff: 'Finish editing',
+      yesterday: 'Daily quest',
+      itemLimit: 'Your world is full! Delete a few items.',
+      noSaved: 'Your changes are not saved yet',
+      confirm: 'OK',
+      cancel: 'Cancel',
+      on: 'On',
+      off: 'Off',
+      langName: 'ع'
+    }
+  };
+
+  W.lang = 'ar';
+  W.t = function (key, vars) {
+    let s = (W.I18N[W.lang] && W.I18N[W.lang][key]) || W.I18N.en[key] || key;
+    if (vars) Object.keys(vars).forEach((k) => { s = s.replace('{' + k + '}', vars[k]); });
+    return s;
+  };
+  W.pickLang = function (obj) {
+    if (!obj) return '';
+    return obj[W.lang] || obj.en || '';
+  };
+
+  /* ------------------------------ game save ------------------------------ */
+  W.readGame = function () {
+    const d = W.readJSON(W.GAME_KEY) || {};
+    return {
+      name: d.name || '',
+      coins: Number(d.coins) || 0,
+      stars: Number(d.stars) || 0,
+      cleared: Array.isArray(d.cleared) ? d.cleared : [],
+      avatar: d.avatarLook || null,
+      avatarEmoji: d.avatar || '🧒',
+      lang: d.lang === 'en' ? 'en' : 'ar'
+    };
+  };
+
+  W.worldName = function (i) {
+    const ar = ['الجيزة', 'الإسكندرية', 'الفيوم', 'الأقصر', 'أسوان', 'القاهرة', 'سيناء'];
+    const en = ['Giza', 'Alexandria', 'Fayoum', 'Luxor', 'Aswan', 'Cairo', 'Sinai'];
+    return W.lang === 'ar' ? ar[i] : en[i];
+  };
+  W.worldTopic = function (i) {
+    const ar = ['الضرب والأنماط', 'الجمع والطرح', 'الوقت والقياس', 'القسمة والمجموعات', 'الطول والمحيط', 'الكسور والنقود', 'الأنماط والتقريب'];
+    const en = ['Multiplication & patterns', 'Addition & subtraction', 'Time & measurement', 'Division & groups', 'Length & perimeter', 'Fractions & money', 'Patterns & rounding'];
+    return W.lang === 'ar' ? ar[i] : en[i];
+  };
+})();

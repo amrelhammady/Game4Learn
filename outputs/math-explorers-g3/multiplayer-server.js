@@ -1,1 +1,91 @@
-J3VzZSBzdHJpY3QnOw0KY29uc3QgZXhwcmVzcyA9IHJlcXVpcmUoJ2V4cHJlc3MnKTsNCmNvbnN0IGh0dHAgPSByZXF1aXJlKCdodHRwJyk7DQpjb25zdCB7IFNlcnZlciB9ID0gcmVxdWlyZSgnc29ja2V0LmlvJyk7DQpjb25zdCBjcnlwdG8gPSByZXF1aXJlKCdjcnlwdG8nKTsNCmNvbnN0IHBhdGggPSByZXF1aXJlKCdwYXRoJyk7DQpjb25zdCBhcHAgPSBleHByZXNzKCk7DQpjb25zdCBzZXJ2ZXIgPSBodHRwLmNyZWF0ZVNlcnZlcihhcHApOw0KY29uc3QgaW8gPSBuZXcgU2VydmVyKHNlcnZlciwgeyBjb3JzOiB7IG9yaWdpbjogZmFsc2UgfSwgbWF4SHR0cEJ1ZmZlclNpemU6IDFlNSB9KTsNCmNvbnN0IFBPUlQgPSBOdW1iZXIocHJvY2Vzcy5lbnYuUE9SVCB8fCAzMDAwKTsNCmNvbnN0IHJvb21zID0gbmV3IE1hcChbWydFR1lQVCcsIHsgY29kZTonRUdZUFQnLCBwcml2YXRlOmZhbHNlLCBwbGF5ZXJzOm5ldyBNYXAoKSwgY2hhbGxlbmdlOm51bGwsIHNjb3Jlczp7fSB9XV0pOw0KY29uc3QgTUFYX1BMQVlFUlMgPSAyNDsNCmNvbnN0IEVNT1RFUyA9IG5ldyBTZXQoWyfwn5GLJywn4p2k77iPJywn8J+YgicsJ/CfjoknLCfirZAnLCfwn5GPJywn8J+YiiddKTsNCmNvbnN0IE1FU1NBR0VTID0gbmV3IFNldChbJ0hlbGxvIScsJ0xldOKAmXMgc29sdmUgYSBxdWVzdCEnLCdHcmVhdCBqb2IhJywnRm9sbG93IG1lIScsJ1RoYW5rIHlvdSEnLCfZhdix2K3YqNin2YshJywn2YfZitinINmG2K3ZhCDZhdmH2YXYqSEnLCfYo9it2LPZhtiqIScsJ9in2KrYqNi52YbZiiEnLCfYtNmD2LHYp9mLISddKTsNCmFwcC5kaXNhYmxlKCd4LXBvd2VyZWQtYnknKTsNCmFwcC51c2UoKF9yZXEscmVzLG5leHQpPT57cmVzLnNldEhlYWRlcignWC1Db250ZW50LVR5cGUtT3B0aW9ucycsJ25vc25pZmYnKTtyZXMuc2V0SGVhZGVyKCdSZWZlcnJlci1Qb2xpY3knLCdzdHJpY3Qtb3JpZ2luLXdoZW4tY3Jvc3Mtb3JpZ2luJyk7cmVzLnNldEhlYWRlcignWC1GcmFtZS1PcHRpb25zJywnREVOWScpO25leHQoKX0pOw0KYXBwLmdldCgnL2FwaS9jb25maWcnLChfcmVxLHJlcyk9PnJlcy5qc29uKHt1cmw6cHJvY2Vzcy5lbnYuU1VQQUJBU0VfVVJMfHwnJyxrZXk6cHJvY2Vzcy5lbnYuU1VQQUJBU0VfQU5PTl9LRVl8fCcnfSkpOw0KYXBwLnVzZSgocmVxLHJlcyxuZXh0KT0+e2lmKC9eXC8oc3VwYWJhc2V8bm9kZV9tb2R1bGVzKShcL3wkKS9pLnRlc3QocmVxLnBhdGgpfHwvXC4oc3FsfHlhP21sfG1kfGpzb258YmF0fHRtcHxsb2cpJC9pLnRlc3QocmVxLnBhdGgpfHxyZXEucGF0aC5zdGFydHNXaXRoKCcvLicpKXJldHVybiByZXMuc2VuZFN0YXR1cyg0MDQpO25leHQoKX0pOw0KYXBwLnVzZShleHByZXNzLnN0YXRpYyhfX2Rpcm5hbWUse2RvdGZpbGVzOidkZW55J30pKTsNCmFwcC5nZXQoJy9oZWFsdGgnLCAoX3JlcSxyZXMpID0+IHJlcy5qc29uKHsgb2s6dHJ1ZSwgc2VydmljZTonTWF0aCBFeHBsb3JlcnMgbXVsdGlwbGF5ZXInLCByb29tczpyb29tcy5zaXplIH0pKTsNCmZ1bmN0aW9uIGNsZWFuVGV4dCh2LCBtYXg9MTgpIHsgcmV0dXJuIFN0cmluZyh2IHx8ICcnKS5yZXBsYWNlKC9bPD5cdTAwMDAtXHUwMDFmXS9nLCcnKS50cmltKCkuc2xpY2UoMCxtYXgpOyB9DQpmdW5jdGlvbiBjbGVhbkxvb2sodikgew0KICBpZiAoIXYgfHwgdHlwZW9mIHYgIT09ICdvYmplY3QnKSByZXR1cm4ge307DQogIGNvbnN0IG91dCA9IHt9Ow0KICBmb3IgKGNvbnN0IGsgb2YgWydnZW5kZXInLCdza2luJywnaGFpclN0eWxlJywnaGFpckNvbG9yJywndG9wJywnc2hpcnQnLCdib3R0b20nLCdoYXQnLCdleHRyYScsJ3NjYXJmJ10pIHsNCiAgICBjb25zdCB2YWx1ZSA9IHZba107IGlmICh0eXBlb2YgdmFsdWUgPT09ICdzdHJpbmcnKSBvdXRba10gPSB2YWx1ZS5zbGljZSgwLDMyKTsNCiAgfQ0KICByZXR1cm4gb3V0Ow0KfQ0KZnVuY3Rpb24gcm9vbUNvZGUoKSB7IHJldHVybiBjcnlwdG8ucmFuZG9tQnl0ZXMoMykudG9TdHJpbmcoJ2hleCcpLnRvVXBwZXJDYXNlKCk7IH0NCmZ1bmN0aW9uIHNuYXBzaG90KHJvb20pIHsgcmV0dXJuIFsuLi5yb29tLnBsYXllcnMudmFsdWVzKCldLm1hcChwID0+ICh7IGlkOnAuaWQsIG5hbWU6cC5uYW1lLCB4OnAueCwgeTpwLnksIGxvb2s6cC5sb29rLCBlbW90ZTpwLmVtb3RlLCBlbW90ZVVudGlsOnAuZW1vdGVVbnRpbCB9KSk7IH0NCmZ1bmN0aW9uIGVtaXRSb29tKHJvb20pIHsgaW8udG8ocm9vbS5jb2RlKS5lbWl0KCd3b3JsZDpwbGF5ZXJzJywgc25hcHNob3Qocm9vbSkpOyB9DQpmdW5jdGlvbiBsZWF2ZShzb2NrZXQpIHsNCiAgY29uc3QgY29kZSA9IHNvY2tldC5kYXRhLnJvb207IGlmICghY29kZSkgcmV0dXJuOw0KICBjb25zdCByb29tID0gcm9vbXMuZ2V0KGNvZGUpOyBzb2NrZXQubGVhdmUoY29kZSk7IHNvY2tldC5kYXRhLnJvb20gPSBudWxsOw0KICBpZiAoIXJvb20pIHJldHVybjsNCiAgcm9vbS5wbGF5ZXJzLmRlbGV0ZShzb2NrZXQuaWQpOw0KICBpZiAoIXJvb20ucGxheWVycy5zaXplICYmIHJvb20ucHJpdmF0ZSkgcm9vbXMuZGVsZXRlKGNvZGUpOyBlbHNlIGVtaXRSb29tKHJvb20pOw0KfQ0KaW8ub24oJ2Nvbm5lY3Rpb24nLCBzb2NrZXQgPT4gew0KICBzb2NrZXQub24oJ3Jvb206Y3JlYXRlJywgKGRhdGE9e30sIGFjaz0oKT0+e30pID0+IHsNCiAgICBsZWF2ZShzb2NrZXQpOw0KICAgIGxldCBjb2RlID0gcm9vbUNvZGUoKTsgd2hpbGUgKHJvb21zLmhhcyhjb2RlKSkgY29kZSA9IHJvb21Db2RlKCk7DQogICAgY29uc3Qgcm9vbSA9IHsgY29kZSwgcHJpdmF0ZTp0cnVlLCBwbGF5ZXJzOm5ldyBNYXAoKSwgY2hhbGxlbmdlOm51bGwsIHNjb3Jlczp7fSB9OyByb29tcy5zZXQoY29kZSxyb29tKTsNCiAgICBqb2luKHNvY2tldCwgcm9vbSwgZGF0YSwgYWNrKTsNCiAgfSk7DQogIHNvY2tldC5vbigncm9vbTpqb2luJywgKGRhdGE9e30sIGFjaz0oKT0+e30pID0+IHsNCiAgICBjb25zdCBjb2RlID0gY2xlYW5UZXh0KGRhdGEuY29kZSw4KS50b1VwcGVyQ2FzZSgpOyBjb25zdCByb29tID0gcm9vbXMuZ2V0KGNvZGUpOw0KICAgIGlmICghcm9vbSkgcmV0dXJuIGFjayh7b2s6ZmFsc2UsZXJyb3I6J1JPT01fTk9UX0ZPVU5EJ30pOw0KICAgIGlmIChyb29tLnBsYXllcnMuc2l6ZSA+PSBNQVhfUExBWUVSUykgcmV0dXJuIGFjayh7b2s6ZmFsc2UsZXJyb3I6J1JPT01fRlVMTCd9KTsNCiAgICBsZWF2ZShzb2NrZXQpOyBqb2luKHNvY2tldCxyb29tLGRhdGEsYWNrKTsNCiAgfSk7DQogIGZ1bmN0aW9uIGpvaW4ocyxyb29tLGRhdGEsYWNrKSB7DQogICAgY29uc3QgcGxheWVyID0geyBpZDpzLmlkLCBuYW1lOmNsZWFuVGV4dChkYXRhLm5hbWUsMTgpIHx8ICdFeHBsb3JlcicsIHg6MTIuNCwgeTo4LjQsIGxvb2s6Y2xlYW5Mb29rKGRhdGEubG9vayksIGVtb3RlOicnLCBlbW90ZVVudGlsOjAsIGxhc3RNb3ZlOjAsIGxhc3RDaGF0OjAgfTsNCiAgICBjb25zdCB4ID0gTnVtYmVyKGRhdGEueCksIHkgPSBOdW1iZXIoZGF0YS55KTsNCiAgICBpZiAoTnVtYmVyLmlzRmluaXRlKHgpKSBwbGF5ZXIueCA9IE1hdGgubWF4KDAsTWF0aC5taW4oMjcseCkpOw0KICAgIGlmIChOdW1iZXIuaXNGaW5pdGUoeSkpIHBsYXllci55ID0gTWF0aC5tYXgoMCxNYXRoLm1pbigyNyx5KSk7DQogICAgcm9vbS5wbGF5ZXJzLnNldChzLmlkLHBsYXllcik7IHMuam9pbihyb29tLmNvZGUpOyBzLmRhdGEucm9vbSA9IHJvb20uY29kZTsNCiAgICBhY2soe29rOnRydWUsY29kZTpyb29tLmNvZGUscGxheWVyczpzbmFwc2hvdChyb29tKX0pOyBlbWl0Um9vbShyb29tKTsNCiAgICBzLnRvKHJvb20uY29kZSkuZW1pdCgnd29ybGQ6bm90aWNlJyx7dHlwZTonam9pbicsbmFtZTpwbGF5ZXIubmFtZX0pOw0KICB9DQogIHNvY2tldC5vbigncGxheWVyOm1vdmUnLCBkYXRhID0+IHsNCiAgICBjb25zdCByb29tPXJvb21zLmdldChzb2NrZXQuZGF0YS5yb29tKTsgaWYoIXJvb20pcmV0dXJuOyBjb25zdCBwPXJvb20ucGxheWVycy5nZXQoc29ja2V0LmlkKTsgaWYoIXApcmV0dXJuOw0KICAgIGNvbnN0IG5vdz1EYXRlLm5vdygpOyBpZihub3ctcC5sYXN0TW92ZTw2NSlyZXR1cm47IHAubGFzdE1vdmU9bm93Ow0KICAgIGNvbnN0IHg9TnVtYmVyKGRhdGEmJmRhdGEueCkseT1OdW1iZXIoZGF0YSYmZGF0YS55KTsgaWYoIU51bWJlci5pc0Zpbml0ZSh4KXx8IU51bWJlci5pc0Zpbml0ZSh5KSlyZXR1cm47DQogICAgcC54PU1hdGgubWF4KDAsTWF0aC5taW4oMjcseCkpO3AueT1NYXRoLm1heCgwLE1hdGgubWluKDI3LHkpKTsNCiAgICBzb2NrZXQudG8ocm9vbS5jb2RlKS52b2xhdGlsZS5lbWl0KCdwbGF5ZXI6bW92ZWQnLHtpZDpwLmlkLHg6cC54LHk6cC55fSk7DQogIH0pOw0KICBzb2NrZXQub24oJ3BsYXllcjpsb29rJywgbG9vayA9PiB7IGNvbnN0IHI9cm9vbXMuZ2V0KHNvY2tldC5kYXRhLnJvb20pLHA9ciYmci5wbGF5ZXJzLmdldChzb2NrZXQuaWQpO2lmKCFwKXJldHVybjtwLmxvb2s9Y2xlYW5Mb29rKGxvb2spO3NvY2tldC50byhyLmNvZGUpLmVtaXQoJ3BsYXllcjpjaGFuZ2VkJyx7aWQ6cC5pZCxsb29rOnAubG9va30pOyB9KTsNCiAgc29ja2V0Lm9uKCdjaGFsbGVuZ2U6c3RhcnQnLCAoKSA9PiB7DQogICAgY29uc3Qgcj1yb29tcy5nZXQoc29ja2V0LmRhdGEucm9vbSkscD1yJiZyLnBsYXllcnMuZ2V0KHNvY2tldC5pZCk7IGlmKCFyfHwhcClyZXR1cm47DQogICAgY29uc3QgYT0yK2NyeXB0by5yYW5kb21JbnQoMiwxMCksIGI9MitjcnlwdG8ucmFuZG9tSW50KDIsMTApLCBvcD1bJysnLCfiiJInLCfDlyddW2NyeXB0by5yYW5kb21JbnQoMCwzKV07DQogICAgY29uc3QgYW5zd2VyPW9wPT09JysnP2ErYjpvcD09PSfiiJInP01hdGgubWF4KGEsYiktTWF0aC5taW4oYSxiKTphKmI7DQogICAgY29uc3QgbGVmdD1vcD09PSfiiJInP01hdGgubWF4KGEsYik6YSwgcmlnaHQ9b3A9PT0n4oiSJz9NYXRoLm1pbihhLGIpOmI7DQogICAgci5jaGFsbGVuZ2U9e2lkOmNyeXB0by5yYW5kb21VVUlEKCkscXVlc3Rpb246YCR7bGVmdH0gJHtvcH0gJHtyaWdodH0gPSA/YCxhbnN3ZXIsZW5kczpEYXRlLm5vdygpKzMwMDAwLHNvbHZlZEJ5Om51bGx9Ow0KICAgIGlvLnRvKHIuY29kZSkuZW1pdCgnY2hhbGxlbmdlOnN0YXJ0ZWQnLHtpZDpyLmNoYWxsZW5nZS5pZCxxdWVzdGlvbjpyLmNoYWxsZW5nZS5xdWVzdGlvbixlbmRzOnIuY2hhbGxlbmdlLmVuZHN9KTsNCiAgfSk7DQogIHNvY2tldC5vbignY2hhbGxlbmdlOmFuc3dlcicsIHBheWxvYWQgPT4gew0KICAgIGNvbnN0IHI9cm9vbXMuZ2V0KHNvY2tldC5kYXRhLnJvb20pLHA9ciYmci5wbGF5ZXJzLmdldChzb2NrZXQuaWQpLGM9ciYmci5jaGFsbGVuZ2U7IGlmKCFwfHwhY3x8Yy5zb2x2ZWRCeXx8RGF0ZS5ub3coKT5jLmVuZHN8fCFwYXlsb2FkfHxwYXlsb2FkLmlkIT09Yy5pZClyZXR1cm47DQogICAgaWYoTnVtYmVyKHBheWxvYWQuYW5zd2VyKSE9PWMuYW5zd2VyKXJldHVybjsgYy5zb2x2ZWRCeT1wLm5hbWU7IHIuc2NvcmVzW3AuaWRdPShyLnNjb3Jlc1twLmlkXXx8MCkrMTsNCiAgICBpby50byhyLmNvZGUpLmVtaXQoJ2NoYWxsZW5nZTpzb2x2ZWQnLHtpZDpjLmlkLHdpbm5lcjpwLm5hbWUsc2NvcmVzOlsuLi5yLnBsYXllcnMudmFsdWVzKCldLm1hcCh4PT4oe2lkOnguaWQsbmFtZTp4Lm5hbWUsc2NvcmU6ci5zY29yZXNbeC5pZF18fDB9KSl9KTsNCiAgfSk7DQogIHNvY2tldC5vbigncGxheWVyOmVtb3RlJywgZW1vamkgPT4geyBjb25zdCByPXJvb21zLmdldChzb2NrZXQuZGF0YS5yb29tKSxwPXImJnIucGxheWVycy5nZXQoc29ja2V0LmlkKTtpZighcHx8IUVNT1RFUy5oYXMoZW1vamkpKXJldHVybjtwLmVtb3RlPWVtb2ppO3AuZW1vdGVVbnRpbD1EYXRlLm5vdygpKzI1MDA7aW8udG8oci5jb2RlKS5lbWl0KCdwbGF5ZXI6ZW1vdGVkJyx7aWQ6cC5pZCxlbW90ZTplbW9qaSxlbW90ZVVudGlsOnAuZW1vdGVVbnRpbH0pOyB9KTsNCiAgc29ja2V0Lm9uKCdjaGF0OnNlbmQnLCBtZXNzYWdlID0+IHsNCiAgICBjb25zdCByPXJvb21zLmdldChzb2NrZXQuZGF0YS5yb29tKSxwPXImJnIucGxheWVycy5nZXQoc29ja2V0LmlkKTtpZighcHx8IU1FU1NBR0VTLmhhcyhtZXNzYWdlKSlyZXR1cm47DQogICAgY29uc3Qgbm93PURhdGUubm93KCk7aWYobm93LXAubGFzdENoYXQ8OTAwKXJldHVybjtwLmxhc3RDaGF0PW5vdzsNCiAgICBpby50byhyLmNvZGUpLmVtaXQoJ2NoYXQ6bWVzc2FnZScse2lkOnAuaWQsbmFtZTpwLm5hbWUsbWVzc2FnZSxhdDpub3d9KTsNCiAgfSk7DQogIHNvY2tldC5vbignZGlzY29ubmVjdCcsKCk9PmxlYXZlKHNvY2tldCkpOw0KfSk7DQpzZXJ2ZXIubGlzdGVuKFBPUlQsKCk9PmNvbnNvbGUubG9nKGBNYXRoIEV4cGxvcmVycyBtdWx0aXBsYXllciBzZXJ2ZXIgbGlzdGVuaW5nIG9uIGh0dHA6Ly9sb2NhbGhvc3Q6JHtQT1JUfWApKTsNCg==
+'use strict';
+const express = require('express');
+const http = require('http');
+const { Server } = require('socket.io');
+const crypto = require('crypto');
+const path = require('path');
+const app = express();
+const server = http.createServer(app);
+const io = new Server(server, { cors: { origin: false }, maxHttpBufferSize: 1e5 });
+const PORT = Number(process.env.PORT || 3000);
+const rooms = new Map([['EGYPT', { code:'EGYPT', private:false, players:new Map(), challenge:null, scores:{} }]]);
+const MAX_PLAYERS = 24;
+const EMOTES = new Set(['👋','❤️','😂','🎉','⭐','👏','😊']);
+const MESSAGES = new Set(['Hello!','Let’s solve a quest!','Great job!','Follow me!','Thank you!','مرحباً!','هيا نحل مهمة!','أحسنت!','اتبعني!','شكراً!']);
+app.disable('x-powered-by');
+app.use((_req,res,next)=>{res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');res.setHeader('X-Frame-Options','DENY');next()});
+app.get('/api/config',(_req,res)=>res.json({url:process.env.SUPABASE_URL||'',key:process.env.SUPABASE_ANON_KEY||''}));
+app.use((req,res,next)=>{if(/^\/(supabase|node_modules)(\/|$)/i.test(req.path)||/\.(sql|ya?ml|md|json|bat|tmp|log)$/i.test(req.path)||req.path.startsWith('/.'))return res.sendStatus(404);next()});
+app.use(express.static(__dirname,{dotfiles:'deny'}));
+app.get('/health', (_req,res) => res.json({ ok:true, service:'Math Explorers multiplayer', rooms:rooms.size }));
+function cleanText(v, max=18) { return String(v || '').replace(/[<>\u0000-\u001f]/g,'').trim().slice(0,max); }
+function cleanLook(v) {
+  if (!v || typeof v !== 'object') return {};
+  const out = {};
+  for (const k of ['gender','skin','hairStyle','hairColor','top','shirt','bottom','hat','extra','scarf']) {
+    const value = v[k]; if (typeof value === 'string') out[k] = value.slice(0,32);
+  }
+  return out;
+}
+function roomCode() { return crypto.randomBytes(3).toString('hex').toUpperCase(); }
+function snapshot(room) { return [...room.players.values()].map(p => ({ id:p.id, name:p.name, x:p.x, y:p.y, look:p.look, emote:p.emote, emoteUntil:p.emoteUntil })); }
+function emitRoom(room) { io.to(room.code).emit('world:players', snapshot(room)); }
+function leave(socket) {
+  const code = socket.data.room; if (!code) return;
+  const room = rooms.get(code); socket.leave(code); socket.data.room = null;
+  if (!room) return;
+  room.players.delete(socket.id);
+  if (!room.players.size && room.private) rooms.delete(code); else emitRoom(room);
+}
+io.on('connection', socket => {
+  socket.on('room:create', (data={}, ack=()=>{}) => {
+    leave(socket);
+    let code = roomCode(); while (rooms.has(code)) code = roomCode();
+    const room = { code, private:true, players:new Map(), challenge:null, scores:{} }; rooms.set(code,room);
+    join(socket, room, data, ack);
+  });
+  socket.on('room:join', (data={}, ack=()=>{}) => {
+    const code = cleanText(data.code,8).toUpperCase(); const room = rooms.get(code);
+    if (!room) return ack({ok:false,error:'ROOM_NOT_FOUND'});
+    if (room.players.size >= MAX_PLAYERS) return ack({ok:false,error:'ROOM_FULL'});
+    leave(socket); join(socket,room,data,ack);
+  });
+  function join(s,room,data,ack) {
+    const player = { id:s.id, name:cleanText(data.name,18) || 'Explorer', x:12.4, y:8.4, look:cleanLook(data.look), emote:'', emoteUntil:0, lastMove:0, lastChat:0 };
+    const x = Number(data.x), y = Number(data.y);
+    if (Number.isFinite(x)) player.x = Math.max(0,Math.min(27,x));
+    if (Number.isFinite(y)) player.y = Math.max(0,Math.min(27,y));
+    room.players.set(s.id,player); s.join(room.code); s.data.room = room.code;
+    ack({ok:true,code:room.code,players:snapshot(room)}); emitRoom(room);
+    s.to(room.code).emit('world:notice',{type:'join',name:player.name});
+  }
+  socket.on('player:move', data => {
+    const room=rooms.get(socket.data.room); if(!room)return; const p=room.players.get(socket.id); if(!p)return;
+    const now=Date.now(); if(now-p.lastMove<65)return; p.lastMove=now;
+    const x=Number(data&&data.x),y=Number(data&&data.y); if(!Number.isFinite(x)||!Number.isFinite(y))return;
+    p.x=Math.max(0,Math.min(27,x));p.y=Math.max(0,Math.min(27,y));
+    socket.to(room.code).volatile.emit('player:moved',{id:p.id,x:p.x,y:p.y});
+  });
+  socket.on('player:look', look => { const r=rooms.get(socket.data.room),p=r&&r.players.get(socket.id);if(!p)return;p.look=cleanLook(look);socket.to(r.code).emit('player:changed',{id:p.id,look:p.look}); });
+  socket.on('challenge:start', () => {
+    const r=rooms.get(socket.data.room),p=r&&r.players.get(socket.id); if(!r||!p)return;
+    const a=2+crypto.randomInt(2,10), b=2+crypto.randomInt(2,10), op=['+','−','×'][crypto.randomInt(0,3)];
+    const answer=op==='+'?a+b:op==='−'?Math.max(a,b)-Math.min(a,b):a*b;
+    const left=op==='−'?Math.max(a,b):a, right=op==='−'?Math.min(a,b):b;
+    r.challenge={id:crypto.randomUUID(),question:`${left} ${op} ${right} = ?`,answer,ends:Date.now()+30000,solvedBy:null};
+    io.to(r.code).emit('challenge:started',{id:r.challenge.id,question:r.challenge.question,ends:r.challenge.ends});
+  });
+  socket.on('challenge:answer', payload => {
+    const r=rooms.get(socket.data.room),p=r&&r.players.get(socket.id),c=r&&r.challenge; if(!p||!c||c.solvedBy||Date.now()>c.ends||!payload||payload.id!==c.id)return;
+    if(Number(payload.answer)!==c.answer)return; c.solvedBy=p.name; r.scores[p.id]=(r.scores[p.id]||0)+1;
+    io.to(r.code).emit('challenge:solved',{id:c.id,winner:p.name,scores:[...r.players.values()].map(x=>({id:x.id,name:x.name,score:r.scores[x.id]||0}))});
+  });
+  socket.on('player:emote', emoji => { const r=rooms.get(socket.data.room),p=r&&r.players.get(socket.id);if(!p||!EMOTES.has(emoji))return;p.emote=emoji;p.emoteUntil=Date.now()+2500;io.to(r.code).emit('player:emoted',{id:p.id,emote:emoji,emoteUntil:p.emoteUntil}); });
+  socket.on('chat:send', message => {
+    const r=rooms.get(socket.data.room),p=r&&r.players.get(socket.id);if(!p||!MESSAGES.has(message))return;
+    const now=Date.now();if(now-p.lastChat<900)return;p.lastChat=now;
+    io.to(r.code).emit('chat:message',{id:p.id,name:p.name,message,at:now});
+  });
+  socket.on('disconnect',()=>leave(socket));
+});
+server.listen(PORT,()=>console.log(`Math Explorers multiplayer server listening on http://localhost:${PORT}`));

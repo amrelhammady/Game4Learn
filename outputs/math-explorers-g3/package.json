@@ -1,1 +1,16 @@
-ew0KICAibmFtZSI6ICJtYXRoLWV4cGxvcmVycy1lZ3lwdC1tdWx0aXBsYXllciIsDQogICJ2ZXJzaW9uIjogIjEuMC4wIiwNCiAgInByaXZhdGUiOiB0cnVlLA0KICAiZGVzY3JpcHRpb24iOiAiRWd5cHQgR3JhZGUgMyBNYXRoIEV4cGxvcmVycyBzaGFyZWQtd29ybGQgZ2FtZSBzZXJ2ZXIiLA0KICAic2NyaXB0cyI6IHsNCiAgICAic3RhcnQiOiAibm9kZSBtdWx0aXBsYXllci1zZXJ2ZXIuanMiDQogIH0sDQogICJkZXBlbmRlbmNpZXMiOiB7DQogICAgImV4cHJlc3MiOiAiXjQuMjEuMiIsDQogICAgInNvY2tldC5pbyI6ICJeNC44LjEiDQogIH0sDQogICJlbmdpbmVzIjogew0KICAgICJub2RlIjogIj49MjIiDQogIH0NCn0NCg==
+{
+  "name": "math-explorers-egypt-multiplayer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Egypt Grade 3 Math Explorers shared-world game server",
+  "scripts": {
+    "start": "node multiplayer-server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,1 +1,20 @@
-QGVjaG8gb2ZmCmNkIC9kICIlfmRwMCIKd2hlcmUgbm9kZSA+bnVsIDI+bnVsCmlmIGVycm9ybGV2ZWwgMSAoCiAgZWNobyBOb2RlLmpzIGlzIHJlcXVpcmVkLiBJbnN0YWxsIHRoZSBjdXJyZW50IExUUyB2ZXJzaW9uIGZyb20gaHR0cHM6Ly9ub2RlanMub3JnLwogIHBhdXNlCiAgZXhpdCAvYiAxCikKaWYgbm90IGV4aXN0IG5vZGVfbW9kdWxlc1xzb2NrZXQuaW9ccGFja2FnZS5qc29uICgKICBlY2hvIEluc3RhbGxpbmcgbXVsdGlwbGF5ZXIgc2VydmVyIGRlcGVuZGVuY2llcy4uLgogIGNhbGwgbnBtIGluc3RhbGwKICBpZiBlcnJvcmxldmVsIDEgKAogICAgZWNobyBEZXBlbmRlbmN5IGluc3RhbGxhdGlvbiBmYWlsZWQuIENoZWNrIHlvdXIgaW50ZXJuZXQgY29ubmVjdGlvbiBhbmQgdHJ5IGFnYWluLgogICAgcGF1c2UKICAgIGV4aXQgL2IgMQogICkKKQpzdGFydCAiTWF0aCBFeHBsb3JlcnMiIGh0dHA6Ly9sb2NhbGhvc3Q6MzAwMApjYWxsIG5wbSBzdGFydApwYXVzZQo=
+@echo off
+cd /d "%~dp0"
+where node >nul 2>nul
+if errorlevel 1 (
+  echo Node.js is required. Install the current LTS version from https://nodejs.org/
+  pause
+  exit /b 1
+)
+if not exist node_modules\socket.io\package.json (
+  echo Installing multiplayer server dependencies...
+  call npm install
+  if errorlevel 1 (
+    echo Dependency installation failed. Check your internet connection and try again.
+    pause
+    exit /b 1
+  )
+)
+start "Math Explorers" http://localhost:3000
+call npm start
+pause
