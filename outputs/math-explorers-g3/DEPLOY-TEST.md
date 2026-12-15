@@ -21,6 +21,10 @@ Every role can change its own password from its role dashboard. Admins can set a
 
 Parent and teacher dashboards include score changes, achievements, saved math stages, student-to-parent assignments, and live presence indicators for online, away, on-map, and currently-playing states.
 
+Existing student accounts retain their original login ID until an admin changes it. For the OmarKhaled test account, the existing login ID is SA30C32313E. Admins can edit the student's login nickname or reset the password in the Accounts section. New student accounts use their nickname for sign-in.
+
+The parent dashboard includes a seven-day XP activity chart, linked-student summary cards, total XP/coins/stars, math-stage progress, badges, individual completed games, latest learning highlight, last saved time, and live online/game status.
+
 ## Render service
 
 - Repository: amrelhammady/Game4Learn
