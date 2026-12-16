@@ -55,7 +55,7 @@ app.post('/api/art/analyze',express.json({limit:'9mb'}),async(req,res)=>{
   res.setHeader('Cache-Control','no-store');
   try{
     const user=await requireArtUser(req),{bytes,mime}=decodeImageData(req.body?.image);
-    const prompt=String(req.body?.prompt||'Describe this child's artwork kindly and specifically. Do not infer identity, emotions, ability, or intent. Return JSON with title, student, parent, teacher fields.').slice(0,1600);
+    const prompt=String(req.body?.prompt||"Describe this child's artwork kindly and specifically. Do not infer identity, emotions, ability, or intent. Return JSON with title, student, parent, teacher fields.").slice(0,1600);
     const image='data:'+mime+';base64,'+bytes.toString('base64');
     const upstream=await cloudflareAI('@cf/moondream/moondream3.1-9B-A2B',{
       method:'POST',headers:{'Content-Type':'application/json'},
@@ -79,7 +79,7 @@ app.post('/api/art/enhance',express.json({limit:'9mb'}),async(req,res)=>{
     if(type.includes('application/json')){
       const payload=await upstream.json(),encoded=payload.result?.image||payload.image;
       if(!encoded)throw new Error('AI_IMAGE_EMPTY');
-      return res.json({ok:true,image:'data:image/png;base64,'+String(encoded).replace(/^data:image\\/[^;]+;base64,/,'')});
+      return res.json({ok:true,image:'data:image/png;base64,'+String(encoded).replace(/^data:image\/[^;]+;base64,/,'')});
     }
     const out=Buffer.from(await upstream.arrayBuffer());
     if(!out.length||out.length>12*1024*1024)throw new Error('AI_IMAGE_EMPTY');
