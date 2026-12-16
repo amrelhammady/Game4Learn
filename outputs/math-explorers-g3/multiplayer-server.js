@@ -59,10 +59,26 @@ app.post('/api/art/analyze',express.json({limit:'9mb'}),async(req,res)=>{
     const image='data:'+mime+';base64,'+bytes.toString('base64');
     const upstream=await cloudflareAI('@cf/moondream/moondream3.1-9B-A2B',{
       method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({task:'query',image,question:prompt})
+      body:JSON.stringify({task:'query',image,question:prompt,reasoning:false,temperature:0.2,max_tokens:700})
     });
-    const payload=await upstream.json(),result=payload.result||payload;
-    res.json({ok:true,description:result.answer||result.description||result.response||result.text||JSON.stringify(result),userId:user.id});
+    const payload=await upstream.json();
+    let result=payload.result||payload;
+    let description=String(result.answer||result.description||result.response||result.text||result.caption||'').trim();
+    // Moondream may return an empty query answer. Retry with its dedicated caption task.
+    if(!description){
+      const captionResponse=await cloudflareAI('@cf/moondream/moondream3.1-9B-A2B',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({task:'caption',image,caption_length:'long',max_tokens:700})
+      });
+      const captionPayload=await captionResponse.json();
+      result=captionPayload.result||captionPayload;
+      description=String(result.caption||result.description||result.answer||result.text||'').trim();
+    }
+    if(!description){
+      console.error('Art analysis returned no text',JSON.stringify({keys:Object.keys(result||{}),finish_reason:result?.finish_reason||null}));
+      throw Object.assign(new Error('AI_EMPTY_DESCRIPTION'),{status:502});
+    }
+    res.json({ok:true,description,userId:user.id});
   }catch(e){res.status(e.status||500).json({code:e.message==='AI_PROVIDER_ERROR'?'AI_PROVIDER_ERROR':e.message||'ART_ANALYSIS_FAILED'});}
 });
 app.post('/api/art/enhance',express.json({limit:'9mb'}),async(req,res)=>{
