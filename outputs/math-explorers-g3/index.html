@@ -573,6 +573,8 @@ function renderReadingCoach(box,language,onBack){
   oauth_required:'ElevenLabs authentication is not configured correctly on the server.',
   token_failed:'ElevenLabs authentication failed. Check the server API key.',
   permission:'ElevenLabs denied transcription access. Check the server API key and account access.',
+  key_forbidden:'The key is valid, but it is blocked by its Speech to Text permissions or IP allowlist.',
+  credits:'The ElevenLabs account needs available Speech to Text credits.',
   rate:'Please wait a few seconds before your next reading.',
   network:'The reading service could not be reached. Check your internet connection and try again.',
   unavailable:'ElevenLabs could not process this recording just now. Please try again.',
@@ -583,7 +585,7 @@ function renderReadingCoach(box,language,onBack){
  oauth_required:'إعداد مصادقة ElevenLabs على الخادم غير صحيح.',
  sa_invalid:'بيانات JSON لحساب الخدمة في Render غير صالحة. استبدلها بمحتوى ملف المفتاح الذي تم تنزيله.',
  token_failed:'فشلت مصادقة ElevenLabs. تحقق من مفتاح API على الخادم.',
- permission:'رفضت ElevenLabs الوصول إلى خدمة تحويل الصوت. تحقق من المفتاح وصلاحية الحساب.',rate:'انتظر بضع ثوانٍ قبل القراءة التالية.',network:'تعذر الاتصال بخدمة القراءة. تحقق من الإنترنت وحاول مرة أخرى.',unavailable:'تعذرت معالجة التسجيل بواسطة ElevenLabs الآن. حاول مرة أخرى.',audio:'كان التسجيل قصيراً جداً أو تعذر تجهيزه. أعد قراءة الجملة.',unknown:'تعذر تقييم القراءة. حاول مرة أخرى.'};
+ permission:'رفضت ElevenLabs الوصول إلى خدمة تحويل الصوت. تحقق من المفتاح وصلاحية الحساب.',key_forbidden:'المفتاح صالح لكن صلاحيات تحويل الصوت أو قائمة عناوين IP تمنع الطلب.',credits:'يلزم توفر رصيد كافٍ لتحويل الصوت في حساب ElevenLabs.',rate:'انتظر بضع ثوانٍ قبل القراءة التالية.',network:'تعذر الاتصال بخدمة القراءة. تحقق من الإنترنت وحاول مرة أخرى.',unavailable:'تعذرت معالجة التسجيل بواسطة ElevenLabs الآن. حاول مرة أخرى.',audio:'كان التسجيل قصيراً جداً أو تعذر تجهيزه. أعد قراءة الجملة.',unknown:'تعذر تقييم القراءة. حاول مرة أخرى.'};
   window.__voiceError=code;draw(messages[code]||messages.unknown);say(messages[code]||messages.unknown);
  };
  const dispose=()=>{discard=true;if(timer){clearTimeout(timer);timer=null}if(recorder&&recorder.state==='recording'){try{recorder.stop()}catch{}}recorder=null;stopTracks();listening=false;processing=false;if(window.speechSynthesis)window.speechSynthesis.cancel()};
@@ -597,7 +599,7 @@ function renderReadingCoach(box,language,onBack){
    const bytes=new Uint8Array(await blob.arrayBuffer());let binary='';for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));
    const response=await fetch('/api/voice/coach',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({audio:btoa(binary),mimeType:mime,expected:rows[round][0],language:en?'en':'ar'})});
    const data=await response.json().catch(()=>({}));
-   if(!response.ok){const codes={401:'sign_in',403:'sign_in',415:'unsupported',413:'audio',429:['VOICE_TRY_AGAIN_SOON','SPEECH_API_BUSY'].includes(data.code)?'rate':'unavailable',503:data.code==='SPEECH_API_KEY_INVALID'?'invalid_key':'not_configured',502:data.code==='SPEECH_REQUEST_REJECTED'?'audio':'unavailable'};showError(codes[response.status]||'unknown');return}
+   if(!response.ok){const codes={401:'sign_in',403:'sign_in',415:'unsupported',413:'audio',429:['VOICE_TRY_AGAIN_SOON','SPEECH_API_BUSY'].includes(data.code)?'rate':'unavailable',503:data.code==='SPEECH_API_KEY_INVALID'?'invalid_key':data.code==='SPEECH_API_KEY_FORBIDDEN'?'key_forbidden':data.code==='SPEECH_API_CREDITS_REQUIRED'?'credits':'not_configured',502:data.code==='SPEECH_REQUEST_REJECTED'?'audio':'unavailable'};showError(codes[response.status]||'unknown');return}
    heard=String(data.transcript||'').slice(0,180);hasResult=true;processing=false;window.__voiceError='';const ratio=readingAccuracy(rows[round][0],heard),feedback=heard?(ratio>=.78?(en?'Wonderful reading! You read the sentence clearly.':'قراءة رائعة! قرأت الجملة بوضوح.'):(en?'Good try. Listen to the model and repeat the sentence.':'محاولة جيدة. استمع إلى النموذج ثم أعد قراءة الجملة.')):(en?'I did not hear clear words. Move closer to the microphone and try again.':'لم أسمع كلمات واضحة. اقترب من الميكروفون وحاول مرة أخرى.');passed=ratio>=.78;draw(feedback);window.MathFeedback?.attempt(passed);
    if(passed){window.MathFeedback?.celebrate();if(!awarded.has(round)){awarded.add(round);state.xp=(state.xp||0)+5;state.coins=(state.coins||0)+2}persist();say(en?'Wonderful reading!':'قراءة رائعة!')}
    else{persist();say(rows[round][0],.82)}

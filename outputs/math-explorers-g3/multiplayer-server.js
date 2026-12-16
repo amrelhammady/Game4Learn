@@ -72,7 +72,20 @@ app.post('/api/voice/coach', express.json({limit:'2mb'}), async (req,res) => {
     });
     const result=await upstream.json().catch(()=>null);
     if(!upstream.ok) {
-      if(upstream.status===401||upstream.status===403) return res.status(503).json({code:'SPEECH_API_KEY_INVALID'});
+      const detail=result?.detail&&typeof result.detail==='object'?result.detail:{};
+      const providerCode=String(detail.status||detail.code||'unknown').slice(0,60);
+      if(upstream.status===401) {
+        console.warn('ElevenLabs authentication rejected',{httpStatus:401,providerCode});
+        return res.status(503).json({code:'SPEECH_API_KEY_INVALID'});
+      }
+      if(upstream.status===403) {
+        console.warn('ElevenLabs authorization rejected',{httpStatus:403,providerCode});
+        return res.status(503).json({code:'SPEECH_API_KEY_FORBIDDEN'});
+      }
+      if(upstream.status===402) {
+        console.warn('ElevenLabs quota rejected',{httpStatus:402,providerCode});
+        return res.status(503).json({code:'SPEECH_API_CREDITS_REQUIRED'});
+      }
       if(upstream.status===429) return res.status(429).json({code:'SPEECH_API_BUSY'});
       if(upstream.status===400) return res.status(502).json({code:'SPEECH_REQUEST_REJECTED'});
       console.warn('ElevenLabs transcription request failed',{httpStatus:upstream.status});
