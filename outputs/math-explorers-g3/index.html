@@ -748,19 +748,19 @@ function randomFrom(values){return values[Math.floor(Math.random()*values.length
 $("randomAvatar").onclick=()=>{
  const cards=Array.from($("avatarGrid").querySelectorAll(".avatar-card")),choice=randomFrom(cards);if(choice)choice.click();
  resetAvatarRender();state.avatarLook={...getAvatarLook(),hairStyle:randomFrom(["classic","short","braids","bun","covered"]),outfitStyle:randomFrom(["explorer","royal","nile","desert","galaxy"]),accessory:randomFrom(["ankh","crown","cap","glasses","bow","none"]),color:randomFrom(["teal","blue","coral","violet","gold"]),skinTone:randomFrom(["same","olive","caramel","brown","deep"]),hairTint:randomFrom(["black","brown","auburn","golden"]),eyes:randomFrom(["brown","hazel","blue","green"]),expression:randomFrom(["smile","joyful","excited","thoughtful"])};
- syncAvatarControls();persist();window.PuterLearning?.makeAvatar();
+ syncAvatarControls();window.PuterLearning?.makeAvatar();
 };
 $("avatarGrid").querySelectorAll(".avatar-card").forEach(b=>b.onclick=()=>{
- avatarChoice=b.dataset.avatar;state.avatar=b.dataset.avatar;state.avatarPortrait=b.dataset.portrait||"omar";resetAvatarRender();syncAvatarControls();persist();
+ avatarChoice=b.dataset.avatar;state.avatar=b.dataset.avatar;state.avatarPortrait=b.dataset.portrait||"omar";syncAvatarControls();window.PuterLearning?.makeAvatar();
 });
-$("avatarHairStyle").onchange=e=>{resetAvatarRender();state.avatarLook={...getAvatarLook(),hairStyle:e.target.value};syncAvatarControls();persist()};
-$("avatarOutfitStyle").onchange=e=>{resetAvatarRender();state.avatarLook={...getAvatarLook(),outfitStyle:e.target.value};syncAvatarControls();persist()};
-$("avatarAccessory").onchange=e=>{resetAvatarRender();state.avatarLook={...getAvatarLook(),accessory:e.target.value};syncAvatarControls();persist()};
-$("avatarColor").onchange=e=>{resetAvatarRender();state.avatarLook={...getAvatarLook(),color:e.target.value};syncAvatarControls();persist()};
-$("avatarSkin").onchange=e=>{resetAvatarRender();state.avatarLook={...getAvatarLook(),skinTone:e.target.value};syncAvatarControls();persist()};
-$("avatarHairColor").onchange=e=>{resetAvatarRender();state.avatarLook={...getAvatarLook(),hairTint:e.target.value};syncAvatarControls();persist()};
-$("avatarEyes").onchange=e=>{resetAvatarRender();state.avatarLook={...getAvatarLook(),eyes:e.target.value};syncAvatarControls();persist()};
-$("avatarExpression").onchange=e=>{resetAvatarRender();state.avatarLook={...getAvatarLook(),expression:e.target.value};syncAvatarControls();persist()};
+$("avatarHairStyle").onchange=e=>{state.avatarLook={...getAvatarLook(),hairStyle:e.target.value};window.PuterLearning?.makeAvatar()};
+$("avatarOutfitStyle").onchange=e=>{state.avatarLook={...getAvatarLook(),outfitStyle:e.target.value};window.PuterLearning?.makeAvatar()};
+$("avatarAccessory").onchange=e=>{state.avatarLook={...getAvatarLook(),accessory:e.target.value};window.PuterLearning?.makeAvatar()};
+$("avatarColor").onchange=e=>{state.avatarLook={...getAvatarLook(),color:e.target.value};window.PuterLearning?.makeAvatar()};
+$("avatarSkin").onchange=e=>{state.avatarLook={...getAvatarLook(),skinTone:e.target.value};window.PuterLearning?.makeAvatar()};
+$("avatarHairColor").onchange=e=>{state.avatarLook={...getAvatarLook(),hairTint:e.target.value};window.PuterLearning?.makeAvatar()};
+$("avatarEyes").onchange=e=>{state.avatarLook={...getAvatarLook(),eyes:e.target.value};window.PuterLearning?.makeAvatar()};
+$("avatarExpression").onchange=e=>{state.avatarLook={...getAvatarLook(),expression:e.target.value};window.PuterLearning?.makeAvatar()};
 
 $("applyAvatarLook").onclick=()=>window.PuterLearning?.makeAvatar();
 $("startAdventure").onclick=()=>{state.name=$("playerName").value.trim()||(state.lang==='ar'?'مستكشف':'Explorer');state.age=+$("playerAge").value;state.school=$("playerSchool").value;state.avatar=avatarChoice;state.avatarPortrait=document.querySelector(`.avatar-card[data-avatar="${avatarChoice}"]`)?.dataset.portrait||state.avatarPortrait||"omar";profileEditing=false;$("profileCancel").hidden=true;$("startAdventure").innerHTML='🚀 <span data-i18n="startAdventure">'+t('startAdventure')+'</span>';persist();renderMap();show("mapScreen")};
