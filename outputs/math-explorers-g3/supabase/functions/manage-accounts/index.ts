@@ -15,6 +15,69 @@ Deno.serve(async req=>{
   const {data:{user},error:authError}=await userClient.auth.getUser();if(authError||!user)return out({error:"Please sign in again"},401);
   const {data:caller,error:callerError}=await admin.from("profiles").select("role").eq("user_id",user.id).maybeSingle();if(callerError||!caller)return out({error:"Account has no role"},403);
   const body=await req.json(),action=String(body.action||"");
+  if(action==="inbox-contacts"){
+   let ids:string[]=[];
+   if(caller.role==="teacher"){
+    const {data:a,error:ae}=await admin.from("viewer_links").select("learner_id").eq("viewer_id",user.id);if(ae)throw ae;
+    const lids=(a||[]).map(x=>x.learner_id);
+    const {data:b,error:be}=lids.length?await admin.from("learners").select("owner_id").in("id",lids):{data:[],error:null};if(be)throw be;
+    const {data:c,error:ce}=await admin.from("teacher_parent_links").select("parent_id").eq("teacher_id",user.id);if(ce)throw ce;
+    ids=[...(b||[]).map(x=>x.owner_id),...(c||[]).map(x=>x.parent_id)];
+   }else if(caller.role==="student"||caller.role==="parent"){
+    let lids:string[]=[];
+    if(caller.role==="student"){const {data:a,error:ae}=await admin.from("learners").select("id").eq("owner_id",user.id);if(ae)throw ae;lids=(a||[]).map(x=>x.id)}
+    else{const {data:b,error:be}=await admin.from("viewer_links").select("learner_id").eq("viewer_id",user.id);if(be)throw be;lids=(b||[]).map(x=>x.learner_id)}
+    const {data:c,error:ce}=lids.length?await admin.from("viewer_links").select("viewer_id").in("learner_id",lids):{data:[],error:null};if(ce)throw ce;
+    const {data:d,error:de}=await admin.from("teacher_parent_links").select("teacher_id").eq("parent_id",user.id);if(de)throw de;
+    ids=[...(c||[]).map(x=>x.viewer_id),...(d||[]).map(x=>x.teacher_id)];
+   }else return out({contacts:[]});
+   const unique=[...new Set(ids)].filter(x=>x!==user.id);
+   const {data:contacts,error}=unique.length?await admin.from("profiles").select("user_id,nickname,role").in("user_id",unique):{data:[],error:null};if(error)throw error;
+   const permitted=(contacts||[]).filter(x=>caller.role==="teacher"?x.role==="student"||x.role==="parent":x.role==="teacher");return out({contacts:permitted});
+  }
+  if(action==="inbox-list"){
+   if(!["teacher","student","parent"].includes(caller.role))return out({messages:[]});
+   const {data,error}=await admin.from("inbox_messages").select("id,sender_id,recipient_id,kind,body,created_at,read_at").or("sender_id.eq."+user.id+",recipient_id.eq."+user.id).order("created_at",{ascending:false}).limit(250);if(error)throw error;
+   const other=[...new Set((data||[]).map(x=>x.sender_id===user.id?x.recipient_id:x.sender_id).filter(x=>x!==user.id))];
+   const {data:people,error:pe}=other.length?await admin.from("profiles").select("user_id,nickname,role").in("user_id",other):{data:[],error:null};if(pe)throw pe;
+   const names=new Map((people||[]).map(x=>[x.user_id,x]));return out({messages:(data||[]).map(x=>({...x,other:names.get(x.sender_id===user.id?x.recipient_id:x.sender_id)||null}))});
+  }
+  if(action==="inbox-read"){
+   const ids=Array.isArray(body.ids)?body.ids.filter((x:unknown)=>typeof x==="string").slice(0,250):[];
+   if(ids.length){const {error}=await admin.from("inbox_messages").update({read_at:new Date().toISOString()}).in("id",ids).eq("recipient_id",user.id).is("read_at",null);if(error)throw error}
+   return out({ok:true});
+  }
+  if(action==="inbox-send"||action==="inbox-announce"){
+   if(!["teacher","student","parent"].includes(caller.role))return out({error:"Messaging is unavailable for this account"},403);
+   const text=typeof body.message==="string"?body.message.trim().slice(0,1200):"";
+   if(!text)return out({error:"Write a message first"},400);
+   let recipients:string[]=[];
+   if(action==="inbox-announce"){
+    if(caller.role!=="teacher")return out({error:"Only teachers can send class announcements"},403);
+    const {data:links,error:le}=await admin.from("viewer_links").select("learner_id").eq("viewer_id",user.id);if(le)throw le;
+    const lids=(links||[]).map(x=>x.learner_id);
+    const {data:learners,error:ler}=lids.length?await admin.from("learners").select("owner_id").in("id",lids):{data:[],error:null};if(ler)throw ler;
+    recipients=[...new Set((learners||[]).map(x=>x.owner_id).filter(x=>x!==user.id))];
+    if(!recipients.length)return out({error:"There are no linked students to announce to"},400);
+   }else{
+    if(typeof body.recipient_id!=="string")return out({error:"Choose a contact"},400);
+    const {data:target,error:te}=await admin.from("profiles").select("user_id,role").eq("user_id",body.recipient_id).maybeSingle();if(te||!target)return out({error:"Contact not found"},404);
+    let allowed=false;
+    if(caller.role==="teacher"&&target.role==="student"){
+     const {data:ls,error:le}=await admin.from("learners").select("id").eq("owner_id",target.user_id);if(le)throw le;
+     const lids=(ls||[]).map(x=>x.id);const {data:vl,error:ve}=lids.length?await admin.from("viewer_links").select("learner_id").eq("viewer_id",user.id).in("learner_id",lids):{data:[],error:null};if(ve)throw ve;allowed=!!vl?.length;
+    }else if(caller.role==="student"&&target.role==="teacher"){
+     const {data:ls,error:le}=await admin.from("learners").select("id").eq("owner_id",user.id);if(le)throw le;
+     const lids=(ls||[]).map(x=>x.id);const {data:vl,error:ve}=lids.length?await admin.from("viewer_links").select("learner_id").eq("viewer_id",target.user_id).in("learner_id",lids):{data:[],error:null};if(ve)throw ve;allowed=!!vl?.length;
+    }else if(caller.role==="teacher"&&target.role==="parent"){const {data,error}=await admin.from("teacher_parent_links").select("parent_id").eq("teacher_id",user.id).eq("parent_id",target.user_id).maybeSingle();if(error)throw error;allowed=!!data}
+    else if(caller.role==="parent"&&target.role==="teacher"){const {data,error}=await admin.from("teacher_parent_links").select("parent_id").eq("teacher_id",target.user_id).eq("parent_id",user.id).maybeSingle();if(error)throw error;allowed=!!data}
+    if(!allowed)return out({error:"This contact is not linked to your account"},403);
+    recipients=[target.user_id];
+   }
+   const kind=action==="inbox-announce"?"announcement":"message";
+   const {error}=await admin.from("inbox_messages").insert(recipients.map(recipient_id=>({sender_id:user.id,recipient_id,kind,body:text})));if(error)throw error;
+   return out({ok:true,count:recipients.length});
+  }
   if(action==="roster"){
    if(caller.role==="admin"){
     const {data:rows,error}=await admin.from("profiles").select("user_id,role,nickname,login_id,grade").order("role").limit(500);if(error)throw error;
@@ -85,3 +148,4 @@ Deno.serve(async req=>{
   return out({role,nickname:displayName,email,login_id:loginId||undefined,grade:role==="student"?studentGrade:undefined,password:initialPassword});
  }catch(error){console.error("manage-accounts:",error instanceof Error?error.message:"unknown error");return out({error:"Account operation failed. Check permissions and try again."},500)}
 });
+
