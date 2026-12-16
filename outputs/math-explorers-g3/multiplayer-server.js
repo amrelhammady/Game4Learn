@@ -21,6 +21,72 @@ app.use(express.static(__dirname,{dotfiles:'deny'}));
 app.get('/health', (_req,res) => res.json({ ok:true, service:'Math Explorers multiplayer', rooms:rooms.size }));
 const supabaseUrl = process.env.SUPABASE_URL || '';
 const supabaseKey = process.env.SUPABASE_ANON_KEY || '';
+
+const artLastRequest = new Map();
+function decodeImageData(value) {
+  const match = /^data:(image\\/(?:png|jpeg|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(value||''));
+  if (!match) throw new Error('IMAGE_DATA_INVALID');
+  const bytes = Buffer.from(match[2], 'base64');
+  if (!bytes.length || bytes.length > 6*1024*1024) throw new Error('IMAGE_SIZE_INVALID');
+  return { bytes, mime: match[1] };
+}
+async function requireArtUser(req) {
+  const token=String(req.get('authorization')||'').replace(/^Bearer\\s+/i,'');
+  if(!token) throw Object.assign(new Error('SIGN_IN_REQUIRED'),{status:401});
+  const user=await supaGet('/auth/v1/user',token);
+  const profiles=await supaGet('/rest/v1/profiles?select=role&user_id=eq.'+encodeURIComponent(user.id),token);
+  if(!profiles[0] || !['student','parent','teacher','admin'].includes(profiles[0].role))
+    throw Object.assign(new Error('PROFILE_REQUIRED'),{status:403});
+  const now=Date.now(),last=artLastRequest.get(user.id)||0;
+  if(now-last<3500) throw Object.assign(new Error('TRY_AGAIN_SOON'),{status:429});
+  artLastRequest.set(user.id,now);
+  return user;
+}
+async function cloudflareAI(model, init) {
+  const account=process.env.CLOUDFLARE_ACCOUNT_ID, key=process.env.CLOUDFLARE_API_TOKEN;
+  if(!account||!key) throw Object.assign(new Error('CLOUDFLARE_AI_NOT_CONFIGURED'),{status:503});
+  const response=await fetch('https://api.cloudflare.com/client/v4/accounts/'+encodeURIComponent(account)+'/ai/run/'+model,{
+    ...init,headers:{Authorization:'Bearer '+key,...(init.headers||{})},signal:AbortSignal.timeout(90000)
+  });
+  if(!response.ok){const detail=await response.text().catch(()=> '');console.error('Cloudflare AI error',response.status,detail.slice(0,500));throw Object.assign(new Error('AI_PROVIDER_ERROR'),{status:response.status===429?429:502});}
+  return response;
+}
+app.post('/api/art/analyze',express.json({limit:'9mb'}),async(req,res)=>{
+  res.setHeader('Cache-Control','no-store');
+  try{
+    const user=await requireArtUser(req),{bytes,mime}=decodeImageData(req.body?.image);
+    const prompt=String(req.body?.prompt||'Describe this child's artwork kindly and specifically. Do not infer identity, emotions, ability, or intent. Return JSON with title, student, parent, teacher fields.').slice(0,1600);
+    const image='data:'+mime+';base64,'+bytes.toString('base64');
+    const upstream=await cloudflareAI('@cf/moondream/moondream3.1-9B-A2B',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({task:'query',image,question:prompt})
+    });
+    const payload=await upstream.json(),result=payload.result||payload;
+    res.json({ok:true,description:result.answer||result.description||result.response||result.text||JSON.stringify(result),userId:user.id});
+  }catch(e){res.status(e.status||500).json({code:e.message==='AI_PROVIDER_ERROR'?'AI_PROVIDER_ERROR':e.message||'ART_ANALYSIS_FAILED'});}
+});
+app.post('/api/art/enhance',express.json({limit:'9mb'}),async(req,res)=>{
+  res.setHeader('Cache-Control','no-store');
+  try{
+    await requireArtUser(req);
+    const {bytes,mime}=decodeImageData(req.body?.image);
+    const form=new FormData();
+    form.append('prompt',String(req.body?.prompt||"Carefully enhance this child's drawing as polished, joyful school artwork. Preserve the exact subject, composition, key shapes, and handmade character. Improve color harmony, clarity, texture and finish. Do not add text or new subjects.").slice(0,1200));
+    form.append('input_image_0',new Blob([bytes],{type:mime}),'artwork.'+(mime==='image/png'?'png':mime==='image/webp'?'webp':'jpg'));
+    form.append('width','900');form.append('height','560');form.append('guidance','4');
+    const upstream=await cloudflareAI('@cf/black-forest-labs/flux-2-klein-4b',{method:'POST',body:form});
+    const type=upstream.headers.get('content-type')||'';
+    if(type.includes('application/json')){
+      const payload=await upstream.json(),encoded=payload.result?.image||payload.image;
+      if(!encoded)throw new Error('AI_IMAGE_EMPTY');
+      return res.json({ok:true,image:'data:image/png;base64,'+String(encoded).replace(/^data:image\\/[^;]+;base64,/,'')});
+    }
+    const out=Buffer.from(await upstream.arrayBuffer());
+    if(!out.length||out.length>12*1024*1024)throw new Error('AI_IMAGE_EMPTY');
+    res.json({ok:true,image:'data:'+(type.startsWith('image/')?type:'image/png')+';base64,'+out.toString('base64')});
+  }catch(e){res.status(e.status||500).json({code:e.message||'ART_ENHANCE_FAILED'});}
+});
+
 async function supaGet(path, token) {
   if (!supabaseUrl || !supabaseKey || !token) throw new Error('PRESENCE_NOT_CONFIGURED');
   const response = await fetch(supabaseUrl + path, { headers:{ apikey:supabaseKey, Authorization:'Bearer '+token } , signal:AbortSignal.timeout(5000) });
