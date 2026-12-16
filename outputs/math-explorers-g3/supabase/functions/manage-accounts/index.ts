@@ -17,7 +17,7 @@ Deno.serve(async req=>{
   const body=await req.json(),action=String(body.action||"");
   if(action==="roster"){
    if(caller.role==="admin"){
-    const {data:rows,error}=await admin.from("profiles").select("user_id,role,nickname,login_id").order("role").limit(500);if(error)throw error;
+    const {data:rows,error}=await admin.from("profiles").select("user_id,role,nickname,login_id,grade").order("role").limit(500);if(error)throw error;
     const accounts=await Promise.all((rows||[]).map(async p=>{const {data}=await admin.auth.admin.getUserById(p.user_id);return {...p,email:data.user?.email||"",created_at:data.user?.created_at||null}}));
     return out({accounts});
    }
@@ -64,7 +64,9 @@ Deno.serve(async req=>{
   if(!["create-teacher","create-parent","create-student"].includes(action))return out({error:"Unknown account action"},400);
   const displayName=nick(body.nickname);if(displayName.length<2)return out({error:"Nickname must be at least 2 characters"},400);
   let loginId="",email=typeof body.email==="string"?body.email.trim().toLowerCase():"";
+  let studentGrade=3;
   if(action==="create-student"){
+   studentGrade=Number(body.grade);if(![1,2,3].includes(studentGrade))return out({error:"Choose Primary 1, Primary 2, or Primary 3"},400);
    if(typeof body.parent_id!=="string")return out({error:"Select a parent account"},400);
    loginId=displayName.normalize("NFKC").toLocaleLowerCase("en-US");
    const {data:duplicate,error}=await admin.from("profiles").select("user_id").eq("login_id",loginId).maybeSingle();if(error)throw error;if(duplicate)return out({error:"Student nickname already exists"},409);
@@ -74,12 +76,12 @@ Deno.serve(async req=>{
   const initialPassword=makePassword();
   const {data:created,error:createError}=await admin.auth.admin.createUser({email,password:initialPassword,email_confirm:true});if(createError||!created.user)return out({error:createError?.message||"Account creation failed"},400);
   const role=action==="create-teacher"?"teacher":action==="create-parent"?"parent":"student";
-  const {error:profileError}=await admin.from("profiles").insert({user_id:created.user.id,role,nickname:displayName,login_id:loginId||null});if(profileError){await admin.auth.admin.deleteUser(created.user.id);throw profileError}
+  const {error:profileError}=await admin.from("profiles").insert({user_id:created.user.id,role,nickname:displayName,login_id:loginId||null,...(role==="student"?{grade:studentGrade}:{})});if(profileError){await admin.auth.admin.deleteUser(created.user.id);throw profileError}
   if(role==="parent"){const {error}=await admin.from("teacher_parent_links").insert({teacher_id:user.id,parent_id:created.user.id});if(error){await admin.auth.admin.deleteUser(created.user.id);throw error}}
   if(role==="student"){
    const {data:learner,error}=await admin.from("learners").insert({owner_id:created.user.id,nickname:displayName}).select("id").single();if(error||!learner){await admin.auth.admin.deleteUser(created.user.id);throw error||new Error("Student record failed")}
    const {error:linkError}=await admin.from("viewer_links").insert([{learner_id:learner.id,viewer_id:user.id},{learner_id:learner.id,viewer_id:body.parent_id}]);if(linkError){await admin.auth.admin.deleteUser(created.user.id);throw linkError}
   }
-  return out({role,nickname:displayName,email,login_id:loginId||undefined,password:initialPassword});
+  return out({role,nickname:displayName,email,login_id:loginId||undefined,grade:role==="student"?studentGrade:undefined,password:initialPassword});
  }catch(error){console.error("manage-accounts:",error instanceof Error?error.message:"unknown error");return out({error:"Account operation failed. Check permissions and try again."},500)}
 });

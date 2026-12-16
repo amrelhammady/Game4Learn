@@ -41,3 +41,10 @@ Use fictional names and accounts only in this public pilot. This system has not 
 ## Voice reading service
 
 The English and Arabic voice-reading games send short recordings to ElevenLabs Scribe (`scribe_v2`) for transcription, then compare the transcript with the selected sentence. The app does not store recordings. Set `ELEVENLABS_API_KEY` as a server-side Render secret; never put it in browser code or commit it. The backend submits audio to ElevenLabs Speech to Text using multipart upload and the selected language (`en` or `ar`).
+
+
+## Primary 1 and Primary 2 curriculum pages
+
+Teachers select a student's Egyptian primary grade while creating the account. The profile grade routes sign-in to `grade1.html`, `grade2.html`, or the existing `index.html` for Primary 3. The Supabase migration `grade-curriculum-migration.sql` adds a checked grade column with default 3, so existing profiles resolve as Primary 3 without changing learner snapshots or progress. The migration has been applied to the connected Supabase project. The account Edge Function is `supabase/functions/manage-accounts/index.ts`.
+
+The grade pages use original practice activities based on the Ministry's published topic scope. See `CURRICULUM-SOURCES.md` for official book links and coverage.
