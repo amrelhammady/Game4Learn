@@ -676,8 +676,18 @@ function renderReadingCoach(box,language,onBack){
  draw();return dispose;
 }
 
+function renderArtGames(box){
+ const ar=state.lang==='ar',games=[{id:'mix',icon:'🎨',en:'Color Mix Lab',ar:'مختبر مزج الألوان',desc:'Mix colors and learn what they make.',arDesc:'اخلط الألوان واكتشف اللون الناتج.'},{id:'shape',icon:'🔺',en:'Shape Detective',ar:'محقق الأشكال',desc:'Find the shape named in each challenge.',arDesc:'ابحث عن الشكل المطلوب في كل تحدٍ.'},{id:'pattern',icon:'🧩',en:'Finish the Pattern',ar:'أكمل النمط',desc:'Spot the sequence and choose what comes next.',arDesc:'لاحظ ترتيب الأشكال واختر ما يأتي بعده.'}];
+ function menu(){box.innerHTML='<div class="math-levels-intro"><span class="map-kicker">'+(ar?'ألعاب الفن والإبداع':'ART & CREATIVITY GAMES')+'</span><h3>'+(ar?'هيا نلعب ونبدع!':'Play, make and imagine!')+'</h3><p>'+(ar?'ألعاب قصيرة للألوان والأشكال والأنماط.':'Quick games for colors, shapes and patterns.')+'</p></div><div class="curriculum-grid">'+games.map(g=>'<article class="curriculum-card"><span style="font-size:42px">'+g.icon+'</span><h3>'+(ar?g.ar:g.en)+'</h3><p>'+(ar?g.arDesc:g.desc)+'</p><button class="btn blue" data-art-game="'+g.id+'">'+(ar?'العب الآن':'Play now')+' ➜</button></article>').join('')+'</div>';box.querySelectorAll('[data-art-game]').forEach(b=>b.onclick=()=>play(b.dataset.artGame))}
+ function play(id){const back='<button class="btn ghost" id="artGameBack">← '+(ar?'كل ألعاب الفن':'All art games')+'</button>';let rounds=[];
+ if(id==='mix')rounds=[{q:ar?'أحمر + أصفر = ؟':'Red + yellow = ?',o:ar?['أخضر','برتقالي','بنفسجي']:['Green','Orange','Purple'],a:1},{q:ar?'أزرق + أصفر = ؟':'Blue + yellow = ?',o:ar?['أخضر','وردي','برتقالي']:['Green','Pink','Orange'],a:0},{q:ar?'أحمر + أزرق = ؟':'Red + blue = ?',o:ar?['برتقالي','بنفسجي','أخضر']:['Orange','Purple','Green'],a:1}];
+ else if(id==='shape')rounds=[{q:ar?'اختر الدائرة':'Choose the circle',o:['⭐','🔵','🔺'],a:1},{q:ar?'اختر المثلث':'Choose the triangle',o:['🟦','🔺','🟡'],a:1},{q:ar?'اختر المربع':'Choose the square',o:['🟩','🔵','⭐'],a:0}];
+ else rounds=[{q:'🔴 🟡 🔴 🟡 ?',o:['🔴','🟢','🔵'],a:0},{q:'⭐ ⭐ 🔺 ⭐ ⭐ ?',o:['🔺','⭐','🟡'],a:0},{q:'🟦 🟩 🟦 🟩 ?',o:['🟨','🟩','🟦'],a:2}];
+ let n=0,score=0;function round(){const r=rounds[n],title=games.find(g=>g.id===id);box.innerHTML=back+'<div class="curriculum-intro"><h3>'+title.icon+' '+(ar?title.ar:title.en)+'</h3><p style="font-size:24px">'+r.q+'</p><div class="answers">'+r.o.map((o,i)=>'<button class="btn blue" style="font-size:26px" data-art-answer="'+i+'">'+o+'</button>').join('')+'</div><p id="artGameFeedback" aria-live="polite"></p><small>'+(n+1)+' / 3</small></div>';box.querySelectorAll('[data-art-answer]').forEach(b=>b.onclick=()=>{if(+b.dataset.artAnswer===r.a)score++;box.querySelectorAll('[data-art-answer]').forEach(x=>x.disabled=true);box.querySelector('#artGameFeedback').textContent=ar?'أحسنت! ⭐':'Nice work! ⭐';setTimeout(()=>{n++;if(n<rounds.length)round();else{box.innerHTML=back+'<h3>🏆 '+(ar?'نتيجتك: ':'Your score: ')+score+'/3</h3>';box.querySelector('#artGameBack').onclick=menu}},550)});const b=box.querySelector('#artGameBack');if(b)b.onclick=menu}round()}
+ menu()
+}
 function renderOtherSubject(subject,section,box){
- if(subject==='art'){window.PuterLearning?.renderArtStudio(section,box);return}
+ if(subject==='art'){if(section==='games')renderArtGames(box);else window.PuterLearning?.renderArtStudio(section,box);return}
  const data=OTHER_SUBJECT_DATA[subject],ar=state.lang==='ar',pick=(row,a,b)=>row[ar?a:b],name=t(SUBJECTS.find(x=>x.id===subject).key);
  if(section==='curriculum'){
   box.innerHTML='<div class="curriculum-intro"><span class="curriculum-badge">📘 '+name+'</span><p>'+(ar?'منهج '+gradeLabel()+' • اختر وحدة للتعلم والتدرب.':gradeLabel()+' curriculum • explore these learning units.')+'</p></div><div class="curriculum-grid">'+data.units.map((u,i)=>'<article class="curriculum-card"><span>'+['🔎','📖','✨'][i]+'</span><h3>'+pick(u,2,0)+'</h3><p>'+pick(u,3,1)+'</p><small>'+(ar?'درس قصير • تدريب':'Short lesson • practice')+'</small></article>').join('')+'</div>';
@@ -753,16 +763,10 @@ $("randomAvatar").onclick=()=>{
 $("avatarGrid").querySelectorAll(".avatar-card").forEach(b=>b.onclick=()=>{
  avatarChoice=b.dataset.avatar;state.avatar=b.dataset.avatar;state.avatarPortrait=b.dataset.portrait||"omar";syncAvatarControls();window.PuterLearning?.makeAvatar();
 });
-$("avatarHairStyle").onchange=e=>{state.avatarLook={...getAvatarLook(),hairStyle:e.target.value};window.PuterLearning?.makeAvatar()};
-$("avatarOutfitStyle").onchange=e=>{state.avatarLook={...getAvatarLook(),outfitStyle:e.target.value};window.PuterLearning?.makeAvatar()};
-$("avatarAccessory").onchange=e=>{state.avatarLook={...getAvatarLook(),accessory:e.target.value};window.PuterLearning?.makeAvatar()};
-$("avatarColor").onchange=e=>{state.avatarLook={...getAvatarLook(),color:e.target.value};window.PuterLearning?.makeAvatar()};
-$("avatarSkin").onchange=e=>{state.avatarLook={...getAvatarLook(),skinTone:e.target.value};window.PuterLearning?.makeAvatar()};
-$("avatarHairColor").onchange=e=>{state.avatarLook={...getAvatarLook(),hairTint:e.target.value};window.PuterLearning?.makeAvatar()};
-$("avatarEyes").onchange=e=>{state.avatarLook={...getAvatarLook(),eyes:e.target.value};window.PuterLearning?.makeAvatar()};
-$("avatarExpression").onchange=e=>{state.avatarLook={...getAvatarLook(),expression:e.target.value};window.PuterLearning?.makeAvatar()};
-
-$("applyAvatarLook").onclick=()=>window.PuterLearning?.makeAvatar();
+function redrawExplorerAvatar(){const api=window.PuterLearning;if(api&&typeof api.makeAvatar==='function'){api.makeAvatar();return}const note=$("avatarAIStatus");if(note)note.textContent=state.lang==='ar'?'محرر الشخصية قيد التحميل، حاول مرة أخرى بعد لحظة.':'Avatar editor is loading. Please try again in a moment.'}
+const avatarControlKeys={avatarHairStyle:'hairStyle',avatarOutfitStyle:'outfitStyle',avatarAccessory:'accessory',avatarColor:'color',avatarSkin:'skinTone',avatarHairColor:'hairTint',avatarEyes:'eyes',avatarExpression:'expression'};
+Object.entries(avatarControlKeys).forEach(([id,key])=>{const el=$(id);if(!el)return;el.addEventListener('input',e=>{state.avatarLook={...getAvatarLook(),[key]:e.target.value};redrawExplorerAvatar()});el.addEventListener('change',e=>{state.avatarLook={...getAvatarLook(),[key]:e.target.value};redrawExplorerAvatar()})});
+$("applyAvatarLook").onclick=redrawExplorerAvatar;
 $("startAdventure").onclick=()=>{state.name=$("playerName").value.trim()||(state.lang==='ar'?'مستكشف':'Explorer');state.age=+$("playerAge").value;state.school=$("playerSchool").value;state.avatar=avatarChoice;state.avatarPortrait=document.querySelector(`.avatar-card[data-avatar="${avatarChoice}"]`)?.dataset.portrait||state.avatarPortrait||"omar";profileEditing=false;$("profileCancel").hidden=true;$("startAdventure").innerHTML='🚀 <span data-i18n="startAdventure">'+t('startAdventure')+'</span>';persist();renderMap();show("mapScreen")};
 function showProfileEditor(){
  state.name=state.name||'';$("playerName").value=state.name;$("playerAge").value=String(state.age||9);$("playerSchool").value=state.school||'';
