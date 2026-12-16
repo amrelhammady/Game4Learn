@@ -5,7 +5,7 @@ The new Primary 1 and Primary 2 pages use topic names and skill scope from Egypt
 ## Primary 1
 
 - Mathematics, Term 1: numbers to 10, position, addition, subtraction, comparing lengths, representing data, numbers greater than 10, reading the clock, operations with 3 numbers. [Official 2026/2027 student book](https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary1/Term1/StudentBook/Math_EN_P1_T1.pdf)
-- English, Term 1: school, colors and shapes, family and early counting. [Official 2026/2027 student book](https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary1/Term1/StudentBook/English_language_prim1_t1.pdf)
+- English, Term 1: school, colors and shapes, family, body and senses, farm, and animals. [Official 2026/2027 student book](https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary1/Term1/StudentBook/English_language_prim1_t1.pdf)
 - Arabic activities follow early primary literacy practice and family, animal, body and school themes; topic mapping is based on Ministry text books.
 
 ## Primary 2
