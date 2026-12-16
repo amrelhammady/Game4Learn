@@ -105,7 +105,7 @@ app.post('/api/art/enhance',express.json({limit:'9mb'}),async(req,res)=>{
     if(type.includes('application/json')){
       const payload=await upstream.json(),encoded=payload.result?.image||payload.image;
       if(!encoded)throw new Error('AI_IMAGE_EMPTY');
-      return res.json({ok:true,image:'data:image/png;base64,'+String(encoded).replace(/^data:image\/[^;]+;base64,'')});
+      return res.json({ok:true,image:'data:image/png;base64,'+String(encoded).replace(/^data:image\/[^;]+;base64,/,'')});
     }
     const out=Buffer.from(await upstream.arrayBuffer());
     if(!out.length||out.length>12*1024*1024)throw new Error('AI_IMAGE_EMPTY');
