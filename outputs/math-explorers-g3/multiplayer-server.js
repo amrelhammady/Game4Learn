@@ -42,6 +42,25 @@ async function requireArtUser(req) {
   artLastRequest.set(user.id,now);
   return user;
 }
+function extractModelText(value, depth=0) {
+  if (depth>6 || value==null) return '';
+  if (typeof value==='string') return value.trim();
+  if (Array.isArray(value)) {
+    for (const item of value) { const found=extractModelText(item,depth+1); if(found) return found; }
+    return '';
+  }
+  if (typeof value!=='object') return '';
+  for (const key of ['answer','caption','description','text','response','output','generated_text']) {
+    const candidate=value[key];
+    if(typeof candidate==='string' && candidate.trim()) return candidate.trim();
+  }
+  for (const key of ['result','data','content','message']) {
+    if(value[key] && typeof value[key]==='object') {
+      const found=extractModelText(value[key],depth+1); if(found) return found;
+    }
+  }
+  return '';
+}
 async function cloudflareAI(model, init) {
   const account=process.env.CLOUDFLARE_ACCOUNT_ID, key=process.env.CLOUDFLARE_API_TOKEN;
   if(!account||!key) throw Object.assign(new Error('CLOUDFLARE_AI_NOT_CONFIGURED'),{status:503});
@@ -63,15 +82,15 @@ app.post('/api/art/analyze',express.json({limit:'9mb'}),async(req,res)=>{
     });
     let payload=await (await request('query',prompt)).json();
     let result=payload?.result||payload;
-    let description=String(result?.answer||result?.description||result?.response||result?.text||result?.caption||'').trim();
+    let description=extractModelText(result);
     // Fallback to the model's dedicated caption task if query returns no usable text.
     if(!description){
       payload=await (await request('caption')).json();
       result=payload?.result||payload;
-      description=String(result?.caption||result?.description||result?.answer||result?.text||'').trim();
+      description=extractModelText(result);
     }
     if(!description){
-      console.error('Moondream returned an empty analysis response',JSON.stringify({success:payload?.success,errors:payload?.errors,resultKeys:Object.keys(result||{}),topKeys:Object.keys(payload||{})}));
+      console.error('Moondream returned an empty analysis response',JSON.stringify({success:payload?.success,errors:payload?.errors,resultKeys:Object.keys(result||{}),nestedResultKeys:Object.keys(result?.result||{}),topKeys:Object.keys(payload||{})}));
       throw Object.assign(new Error('AI_EMPTY_DESCRIPTION'),{status:502});
     }
     res.json({ok:true,description,userId:user.id});
