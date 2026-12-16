@@ -24,7 +24,7 @@ const supabaseKey = process.env.SUPABASE_ANON_KEY || '';
 
 const artLastRequest = new Map();
 function decodeImageData(value) {
-  const match = /^data:(image\\/(?:png|jpeg|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(value||''));
+  const match = /^data:(image\/(?:png|jpeg|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(value||''));
   if (!match) throw new Error('IMAGE_DATA_INVALID');
   const bytes = Buffer.from(match[2], 'base64');
   if (!bytes.length || bytes.length > 6*1024*1024) throw new Error('IMAGE_SIZE_INVALID');
