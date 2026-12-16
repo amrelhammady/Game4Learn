@@ -138,7 +138,11 @@ app.post('/api/art/enhance',express.json({limit:'9mb'}),async(req,res)=>{
 async function supaGet(path, token) {
   if (!supabaseUrl || !supabaseKey || !token) throw new Error('PRESENCE_NOT_CONFIGURED');
   const response = await fetch(supabaseUrl + path, { headers:{ apikey:supabaseKey, Authorization:'Bearer '+token } , signal:AbortSignal.timeout(5000) });
-  if (!response.ok) throw new Error('PRESENCE_AUTH_FAILED');
+  if (!response.ok) {
+    const status=response.status, detail=await response.text().catch(()=> '');
+    console.warn('Supabase art authorization rejected',{endpoint:path.startsWith('/auth/')?'auth':'profile',status,detail:detail.slice(0,240)});
+    throw Object.assign(new Error(status===401?'SIGN_IN_REQUIRED':status===403?'PROFILE_REQUIRED':'SUPABASE_AUTH_UNAVAILABLE'),{status:status===401?401:status===403?403:502});
+  }
   return response.json();
 }
 const VOICE_PASSAGES = {
