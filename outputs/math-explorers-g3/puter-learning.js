@@ -36,12 +36,14 @@ function makeAvatar(){
  if(b)b.disabled=false;
 }
 
-function artSessionToken(){try{return JSON.parse(sessionStorage.getItem('g4lSession')||'null')?.access_token||''}catch{return ''}}
+async function artSessionToken(force=false){if(typeof window.getQuestoryaAccessToken==='function')return window.getQuestoryaAccessToken(force);try{return JSON.parse(sessionStorage.getItem('g4lSession')||'null')?.access_token||''}catch{return ''}}
 async function artApi(path,image,prompt){
- const token=artSessionToken();if(!token)throw new Error(lang()?'سجّل الدخول أولاً.':'Please sign in first.');
- const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({image,prompt})});
+ let token=await artSessionToken();if(!token)throw new Error(lang()?'سجّل الدخول أولاً.':'Please sign in first.');
+ const send=()=>fetch(path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({image,prompt})});
+ let response=await send();
+ if(response.status===401&&typeof window.getQuestoryaAccessToken==='function'){token=await artSessionToken(true);if(token)response=await send()}
  const data=await response.json().catch(()=>({}));
- if(!response.ok){const detail=data.providerStatus?' (HTTP '+data.providerStatus+')':'';throw new Error(data.code==='CLOUDFLARE_AI_NOT_CONFIGURED'?'Cloudflare AI is not configured on the server.':data.code==='TRY_AGAIN_SOON'?'Please wait a moment before trying again.':data.code==='SIGN_IN_REQUIRED'?'Please sign in again.':data.code==='AI_EMPTY_DESCRIPTION'?'The image model returned no description. Please try again with a clearer, well-lit picture.':data.code==='AI_PROVIDER_ERROR'?'The image AI provider failed'+detail+'. Please try again shortly.':'The AI service could not complete this request'+detail+'.');}
+ if(!response.ok){const detail=data.providerStatus?' (HTTP '+data.providerStatus+')':'';throw new Error(data.code==='CLOUDFLARE_AI_NOT_CONFIGURED'?'Cloudflare AI is not configured on the server.':data.code==='TRY_AGAIN_SOON'?'Please wait a moment before trying again.':data.code==='SIGN_IN_REQUIRED'?'Your session expired. Please sign out and sign in again.':data.code==='PROFILE_REQUIRED'?'Your account profile is not ready for AI tools.':data.code==='AI_EMPTY_DESCRIPTION'?'The image model returned no description. Please try again with a clearer, well-lit picture.':data.code==='AI_PROVIDER_ERROR'?'The image AI provider failed'+detail+'. Please try again shortly.':'The AI service could not complete this request'+detail+'.');}
  return data;
 }
 
