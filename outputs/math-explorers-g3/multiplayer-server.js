@@ -55,54 +55,67 @@ app.post('/api/art/analyze',express.json({limit:'9mb'}),async(req,res)=>{
   res.setHeader('Cache-Control','no-store');
   try{
     const user=await requireArtUser(req),{bytes,mime}=decodeImageData(req.body?.image);
-    const prompt=String(req.body?.prompt||"Describe this child's artwork kindly and specifically. Do not infer identity, emotions, ability, or intent. Return JSON with title, student, parent, teacher fields.").slice(0,1600);
+    const prompt=String(req.body?.prompt||"Describe this child's artwork kindly and specifically.").slice(0,1600);
     const image='data:'+mime+';base64,'+bytes.toString('base64');
-    const upstream=await cloudflareAI('@cf/moondream/moondream3.1-9B-A2B',{
+    const request=async(task,question)=>cloudflareAI('@cf/moondream/moondream3.1-9B-A2B',{
       method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({task:'query',image,question:prompt,reasoning:false,temperature:0.2,max_tokens:700})
+      body:JSON.stringify({task,image,...(question?{question}:{}),...(task==='caption'?{caption_length:'long'}:{}),reasoning:false,temperature:0.2,max_tokens:700,stream:false})
     });
-    const payload=await upstream.json();
-    let result=payload.result||payload;
-    let description=String(result.answer||result.description||result.response||result.text||result.caption||'').trim();
-    // Moondream may return an empty query answer. Retry with its dedicated caption task.
+    let payload=await (await request('query',prompt)).json();
+    let result=payload?.result||payload;
+    let description=String(result?.answer||result?.description||result?.response||result?.text||result?.caption||'').trim();
+    // Fallback to the model's dedicated caption task if query returns no usable text.
     if(!description){
-      const captionResponse=await cloudflareAI('@cf/moondream/moondream3.1-9B-A2B',{
-        method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({task:'caption',image,caption_length:'long',max_tokens:700})
-      });
-      const captionPayload=await captionResponse.json();
-      result=captionPayload.result||captionPayload;
-      description=String(result.caption||result.description||result.answer||result.text||'').trim();
+      payload=await (await request('caption')).json();
+      result=payload?.result||payload;
+      description=String(result?.caption||result?.description||result?.answer||result?.text||'').trim();
     }
     if(!description){
-      console.error('Art analysis returned no text',JSON.stringify({keys:Object.keys(result||{}),finish_reason:result?.finish_reason||null}));
+      console.error('Moondream returned an empty analysis response',JSON.stringify({success:payload?.success,errors:payload?.errors,resultKeys:Object.keys(result||{}),topKeys:Object.keys(payload||{})}));
       throw Object.assign(new Error('AI_EMPTY_DESCRIPTION'),{status:502});
     }
     res.json({ok:true,description,userId:user.id});
-  }catch(e){res.status(e.status||500).json({code:e.message==='AI_PROVIDER_ERROR'?'AI_PROVIDER_ERROR':e.message||'ART_ANALYSIS_FAILED'});}
+  }catch(e){
+    const status=e.status||500;
+    console.error('Art analysis request failed',status,e.message);
+    res.status(status).json({code:e.message==='AI_PROVIDER_ERROR'?'AI_PROVIDER_ERROR':e.message||'ART_ANALYSIS_FAILED',providerStatus:e.providerStatus||null});
+  }
 });
 app.post('/api/art/enhance',express.json({limit:'9mb'}),async(req,res)=>{
   res.setHeader('Cache-Control','no-store');
   try{
     await requireArtUser(req);
     const {bytes,mime}=decodeImageData(req.body?.image);
+    const visualBrief=String(req.body?.prompt||'').trim().slice(0,1800);
+    const prompt=[
+      "Transform the supplied child's drawing into a beautiful, highly polished, vibrant storybook-quality illustration.",
+      "Use the uploaded image as the exact source and preserve its main subject, identity of objects, pose, composition, layout, and distinctive handmade idea.",
+      "Respect the visual description below as guidance about what the child intended to draw, but let the uploaded image remain the source of truth. Do not invent unrelated objects or change the subject.",
+      visualBrief ? "CHILD'S DRAWING DESCRIPTION: "+visualBrief : "",
+      "Improve the artwork substantially: refine rough contours into clean confident lines while retaining a charming hand-drawn character; enrich colors with harmonious vivid palettes, gentle dimensional shading, attractive highlights, subtle texture, depth, and carefully finished details.",
+      "Make it look like a professionally finished children's picture-book illustration, joyful and visually rich, with a clean balanced background and excellent lighting.",
+      "Keep all important elements in their original positions. Do not add text, letters, logos, watermarks, people, or extra subjects. No photorealistic replacement; this must still clearly be the child's original drawing, beautifully enhanced."
+    ].filter(Boolean).join(" ");
     const form=new FormData();
-    form.append('prompt',String(req.body?.prompt||"Carefully enhance this child's drawing as polished, joyful school artwork. Preserve the exact subject, composition, key shapes, and handmade character. Improve color harmony, clarity, texture and finish. Do not add text or new subjects.").slice(0,1200));
+    form.append('prompt',prompt);
     form.append('input_image_0',new Blob([bytes],{type:mime}),'artwork.'+(mime==='image/png'?'png':mime==='image/webp'?'webp':'jpg'));
-    form.append('width','900');form.append('height','560');form.append('guidance','4');
+    form.append('width','1024');form.append('height','768');form.append('guidance','5');
     const upstream=await cloudflareAI('@cf/black-forest-labs/flux-2-klein-4b',{method:'POST',body:form});
     const type=upstream.headers.get('content-type')||'';
     if(type.includes('application/json')){
       const payload=await upstream.json(),encoded=payload.result?.image||payload.image;
       if(!encoded)throw new Error('AI_IMAGE_EMPTY');
-      return res.json({ok:true,image:'data:image/png;base64,'+String(encoded).replace(/^data:image\/[^;]+;base64,/,'')});
+      return res.json({ok:true,image:'data:image/png;base64,'+String(encoded).replace(/^data:image\\/[^;]+;base64,/,'')});
     }
     const out=Buffer.from(await upstream.arrayBuffer());
     if(!out.length||out.length>12*1024*1024)throw new Error('AI_IMAGE_EMPTY');
     res.json({ok:true,image:'data:'+(type.startsWith('image/')?type:'image/png')+';base64,'+out.toString('base64')});
-  }catch(e){res.status(e.status||500).json({code:e.message||'ART_ENHANCE_FAILED'});}
+  }catch(e){
+    const status=e.status||500;
+    console.error('Art enhancement request failed',status,e.message);
+    res.status(status).json({code:e.message||'ART_ENHANCE_FAILED',providerStatus:e.providerStatus||null});
+  }
 });
-
 async function supaGet(path, token) {
   if (!supabaseUrl || !supabaseKey || !token) throw new Error('PRESENCE_NOT_CONFIGURED');
   const response = await fetch(supabaseUrl + path, { headers:{ apikey:supabaseKey, Authorization:'Bearer '+token } , signal:AbortSignal.timeout(5000) });
