@@ -681,6 +681,7 @@ function renderArtGames(box){
  let n=0,score=0;function round(){const r=rounds[n],title=games.find(g=>g.id===id);box.innerHTML=back+'<div class="curriculum-intro"><h3>'+title.icon+' '+(ar?title.ar:title.en)+'</h3><p style="font-size:24px">'+r.q+'</p><div class="answers">'+r.o.map((o,i)=>'<button class="btn blue" style="font-size:26px" data-art-answer="'+i+'">'+o+'</button>').join('')+'</div><p id="artGameFeedback" aria-live="polite"></p><small>'+(n+1)+' / 3</small></div>';box.querySelectorAll('[data-art-answer]').forEach(b=>b.onclick=()=>{if(+b.dataset.artAnswer===r.a)score++;box.querySelectorAll('[data-art-answer]').forEach(x=>x.disabled=true);box.querySelector('#artGameFeedback').textContent=ar?'أحسنت! ⭐':'Nice work! ⭐';setTimeout(()=>{n++;if(n<rounds.length)round();else{box.innerHTML=back+'<h3>🏆 '+(ar?'نتيجتك: ':'Your score: ')+score+'/3</h3>';box.querySelector('#artGameBack').onclick=menu}},550)});const b=box.querySelector('#artGameBack');if(b)b.onclick=menu}round()}
  menu()
 }
+window.renderArtGames=renderArtGames;
 function renderOtherSubject(subject,section,box){
  if(subject==='art'){renderArtGames(box);return}
  const data=OTHER_SUBJECT_DATA[subject],ar=state.lang==='ar',pick=(row,a,b)=>row[ar?a:b],name=t(SUBJECTS.find(x=>x.id===subject).key);
