@@ -186,8 +186,9 @@ async function supaGet(path, token) {
   const response = await fetch(supabaseUrl + path, { headers:{ apikey:supabaseKey, Authorization:'Bearer '+token } , signal:AbortSignal.timeout(5000) });
   if (!response.ok) {
     const status=response.status, detail=await response.text().catch(()=> '');
-    console.warn('Supabase art authorization rejected',{endpoint:path.startsWith('/auth/')?'auth':'profile',status,detail:detail.slice(0,240)});
-    throw Object.assign(new Error(status===401?'SIGN_IN_REQUIRED':status===403?'PROFILE_REQUIRED':'SUPABASE_AUTH_UNAVAILABLE'),{status:status===401?401:status===403?403:502});
+    const invalidToken=status===401 || /bad_jwt|no_authorization|token is expired|invalid JWT/i.test(detail);
+    console.warn('Supabase art authorization rejected',{endpoint:path.startsWith('/auth/')?'auth':'profile',status,invalidToken,detail:detail.slice(0,240)});
+    throw Object.assign(new Error(invalidToken?'SIGN_IN_REQUIRED':status===403?'PROFILE_REQUIRED':'SUPABASE_AUTH_UNAVAILABLE'),{status:invalidToken?401:status===403?403:502});
   }
   return response.json();
 }
