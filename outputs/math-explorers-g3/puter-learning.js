@@ -56,8 +56,65 @@ box.querySelector('#artAnalyze').onclick=async()=>{const b=box.querySelector('#a
 
 box.querySelector('#artEnhance').onclick=async()=>{const b=box.querySelector('#artEnhance'),out=box.querySelector('#artEnhanced');b.disabled=true;out.hidden=false;out.textContent=ar?'جارٍ تحسين الصورة مع الحفاظ على فكرتك…':'Enhancing your picture while preserving your idea…';try{const image=await safeImageData(currentImage(),500),latest=(state.artReports||[])[0],visualDescription=latest?[latest.title,latest.student].filter(Boolean).join('. '):'',enhancePrompt=(visualDescription?'AI ANALYSIS OF THE CHILD\'S DRAWING: '+visualDescription+'. ':'')+'Create a much more polished, vibrant storybook-quality illustration from this exact drawing. Preserve the same subject, key shapes, layout and child\'s original idea. Refine the lines, enrich the colors, add beautiful gentle shading, highlights, depth and tasteful texture. Keep the handmade character and do not invent unrelated objects or add any text.';const result=await artApi('/api/art/enhance',image,enhancePrompt);if(!result.image)throw Error('No enhanced image was returned.');out.innerHTML=`<h3>${ar?'الصورة المحسّنة':'Your enhanced picture'}</h3><img src="${result.image}" alt="${ar?'صورة فنية محسّنة':'AI-enhanced artwork'}"><a class="btn blue" download="questorya-art-enhanced.png" href="${result.image}">${ar?'احفظ الصورة':'Download picture'}</a>`}catch(e){out.textContent=e.message|| (ar?'تعذر تحسين الصورة.':'Image enhancement failed.')}finally{b.disabled=false}};}
 
-let mounted=false,lastLanguage='';
-function mountMapAssistant(){if(!document.getElementById('mapArt'))return;if(mounted&&lastLanguage===state.lang){updateCompanionImages();return}if(mounted){document.getElementById('mapCompanion')?.remove();document.getElementById('companionPanel')?.remove();mounted=false}mounted=true;lastLanguage=state.lang;const fab=document.createElement('button');fab.type='button';fab.className='map-companion';fab.id='mapCompanion';fab.setAttribute('aria-label',say('Chat with your explorer helper','تحدث مع المستكشف المساعد'));fab.innerHTML=`<img id="companionAvatar" src="${esc(avatarBase())}" alt=""><span>💬</span>`;const panel=document.createElement('section');panel.className='companion-panel';panel.id='companionPanel';panel.hidden=true;panel.innerHTML=`<header><img id="companionPanelAvatar" src="${esc(avatarBase())}" alt=""><div><b>${say('Explorer helper','مساعد المستكشف')}</b><small>${say('Ask for a learning hint','اطلب تلميحاً تعليمياً')}</small></div><button type="button" id="companionClose" aria-label="Close">✕</button></header><div class="companion-messages" id="companionMessages"><p class="companion-bubble">${say('Hi! What are you learning today? I can give you a hint.','مرحباً! ماذا تتعلم اليوم؟ يمكنني أن أقدم لك تلميحاً.')}</p></div><form id="companionForm"><input id="companionInput" maxlength="300" autocomplete="off" placeholder="${say('Ask a question…','اكتب سؤالك…')}" required><button class="btn green">➤</button></form><small class="companion-safety">${say('Learning helper · Don’t share personal information.','مساعد للتعلم · لا تشارك معلوماتك الشخصية.')}</small>`;document.body.append(fab,panel);fab.onclick=()=>{panel.hidden=!panel.hidden;updateCompanionImages();if(!panel.hidden)panel.querySelector('input').focus()};panel.querySelector('#companionClose').onclick=()=>panel.hidden=true;updateCompanionImages();panel.querySelector('form').onsubmit=async e=>{e.preventDefault();const input=panel.querySelector('#companionInput'),log=panel.querySelector('#companionMessages'),question=input.value.trim();if(!question)return;input.value='';const bubble=document.createElement('p');bubble.className='companion-bubble mine';bubble.textContent=question;log.append(bubble);const wait=document.createElement('p');wait.className='companion-bubble';wait.textContent=say('Thinking of a helpful hint…','أفكر في تلميح مفيد…');log.append(wait);log.scrollTop=log.scrollHeight;try{if(!window.puter?.ai?.chat)throw Error('AI is loading');const {grade}=studentData(),subjectName=state.lang==='ar'?({math:'الرياضيات',arabic:'اللغة العربية',english:'اللغة الإنجليزية',religion:'التربية الدينية',art:'الفن'}[state.subject]||'التعلم'):({math:'Math',arabic:'Arabic',english:'English',religion:'Religion',art:'Art'}[state.subject]||'learning');const r=await puter.ai.chat([{role:'system',content:`You are Questorya, a warm, concise learning helper for a Grade ${grade} child in Egypt. Current subject: ${subjectName}. Reply in ${lang()?'Egyptian Arabic':'simple English'}, with one short hint or guiding question. Encourage the student to think; do not simply do homework for them. Keep the conversation about school learning and creativity. Do not ask for or repeat personal data, contact details, or location. If asked about danger or distress, tell them to speak to a trusted adult immediately. If asked about unrelated adult topics, gently redirect to learning.`},{role:'user',content:question}],{model:'gemini-3.5-flash-lite'});wait.textContent=r.message?.content||say('Let’s try one small step together.','هيا نجرب خطوة صغيرة معاً.')}catch(err){wait.textContent=say('I could not connect right now. Please try again in a moment.','تعذر الاتصال الآن. حاول مرة أخرى بعد قليل.')}log.scrollTop=log.scrollHeight}}
-function updateCompanionImages(){if(!mounted)return;const src=avatarBase();['companionAvatar','companionPanelAvatar'].forEach(id=>{const n=document.getElementById(id);if(n)n.src=src})}
+
+let mounted=false,lastLanguage='',assistantHistory=[];
+function assistantSubject(){return state.subject||'math'}
+function renderAssistantMessages(log){
+ log.innerHTML='';
+ if(!assistantHistory.length){
+  const p=document.createElement('p');p.className='companion-bubble';p.textContent=say('Hi '+(state.name||'Explorer')+'! I’m Questy, your learning buddy. What shall we explore?','أهلاً '+(state.name||'يا بطل')+'! أنا كويستي، رفيقك في التعلّم. ماذا نكتشف اليوم؟');log.append(p);return;
+ }
+ assistantHistory.forEach(m=>{const p=document.createElement('p');p.className='companion-bubble'+(m.role==='user'?' mine':'');p.textContent=m.content;log.append(p)});
+ log.scrollTop=log.scrollHeight;
+}
+function updateAssistantName(){
+ const name=String(state.name||say('Explorer','مستكشف')).slice(0,24);
+ const plate=document.getElementById('companionNameplate'),title=document.getElementById('companionStudentName');
+ if(plate)plate.textContent=name;
+ if(title)title.textContent=say(name+'’s learning buddy','رفيق تعلّم '+name);
+}
+function mountMapAssistant(){
+ const map=document.getElementById('mapArt');if(!map)return;
+ const section=map.closest('.subject-map-section'),shell=map.closest('.map-shell');
+ if(mounted&&lastLanguage===state.lang&&document.getElementById('companionChatbox')){updateCompanionImages();updateAssistantName();return}
+ document.getElementById('mapCompanion')?.remove();
+ document.getElementById('companionPanel')?.remove();
+ document.getElementById('companionChatbox')?.remove();
+ mounted=true;lastLanguage=state.lang;
+ const dock=document.createElement('div');dock.className='map-assistant-dock';
+ dock.innerHTML=`<div class="map-assistant-speech" id="companionSpeech" role="status">${say('Hi! I’m Questy. Ask me anything about your lesson!','أهلاً! أنا كويستي. اسألني عن درسك!')}</div><button type="button" class="map-companion" id="mapCompanion" aria-label="${say('Focus the learning chat','افتح محادثة المساعد')}"><img id="companionAvatar" src="${esc(avatarBase())}" alt=""><span>✨</span></button><span class="map-companion-name" id="companionNameplate"></span>`;
+ map.append(dock);
+ const chat=document.createElement('section');chat.className='companion-chatbox';chat.id='companionChatbox';
+ chat.innerHTML=`<header class="companion-chat-head"><img id="companionPanelAvatar" src="${esc(avatarBase())}" alt=""><div><b>🤖 Questy · AI buddy</b><small id="companionStudentName"></small></div><span class="companion-online">${say('READY TO HELP','جاهز للمساعدة')}</span></header><div class="companion-messages" id="companionMessages" aria-live="polite" aria-label="${say('Chat messages','رسائل المحادثة')}"></div><form id="companionForm"><input id="companionInput" maxlength="300" autocomplete="off" placeholder="${say('Ask Questy a question…','اسأل كويستي سؤالاً…')}" aria-label="${say('Your question','سؤالك')}" required><button class="btn green" type="submit">${say('Send ➤','إرسال ➤')}</button></form><small class="companion-safety">${say('Learning helper · Please don’t share personal information.','مساعد للتعلم · من فضلك لا تشارك بياناتك الشخصية.')}</small>`;
+ (shell?.parentElement||section||map.parentElement).append(chat);
+ document.getElementById('mapCompanion').onclick=()=>{document.getElementById('companionInput')?.focus();document.getElementById('companionChatbox')?.scrollIntoView({behavior:'smooth',block:'nearest'})};
+ updateCompanionImages();updateAssistantName();
+ const log=chat.querySelector('#companionMessages');renderAssistantMessages(log);
+ chat.querySelector('#companionForm').onsubmit=async e=>{
+  e.preventDefault();
+  const input=chat.querySelector('#companionInput'),send=chat.querySelector('button[type="submit"]'),question=input.value.trim();
+  if(!question)return;
+  assistantHistory.push({role:'user',content:question});assistantHistory=assistantHistory.slice(-8);
+  renderAssistantMessages(log);input.value='';send.disabled=true;
+  const thinking=document.createElement('p');thinking.className='companion-bubble';thinking.textContent=say('Questy is thinking…','كويستي بيفكر…');log.append(thinking);log.scrollTop=log.scrollHeight;
+  const speech=document.getElementById('companionSpeech');if(speech)speech.textContent=say('Let me think of a helpful hint…','خليني أفكر في تلميح مفيد…');
+  try{
+   let token=await artSessionToken();
+   if(!token)throw Error(say('Please sign in again to chat.','من فضلك سجّل الدخول مرة أخرى للمحادثة.'));
+   const sendRequest=()=>fetch('/api/assistant/chat',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({grade:Math.max(1,Math.min(6,Number(state.grade)||3)),subject:assistantSubject(),lang:state.lang,messages:assistantHistory})});
+   let response=await sendRequest();
+   if(response.status===401&&typeof window.getQuestoryaAccessToken==='function'){token=await artSessionToken(true);if(token)response=await sendRequest()}
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok)throw Error(data.code==='CLOUDFLARE_AI_NOT_CONFIGURED'?say('The AI helper is not configured yet.','مساعد الذكاء الاصطناعي لم يتم إعداده بعد.'):data.code==='TRY_AGAIN_SOON'?say('Wait a moment, then send again.','انتظر لحظة ثم أرسل مرة أخرى.'):data.code==='STUDENT_ACCOUNT_REQUIRED'?say('Please sign in with your student account.','من فضلك سجّل الدخول بحساب الطالب.'):say('I could not connect. Please try again in a moment.','تعذر الاتصال. حاول مرة أخرى بعد قليل.'));
+   const answer=String(data.answer||'').trim();if(!answer)throw Error(say('I did not get an answer. Try again.','لم يصلني رد. حاول مرة أخرى.'));
+   assistantHistory.push({role:'assistant',content:answer});assistantHistory=assistantHistory.slice(-8);
+   renderAssistantMessages(log);if(speech)speech.textContent=answer;
+  }catch(err){
+   thinking.textContent=err.message||say('I could not connect right now.','تعذر الاتصال الآن.');
+   if(speech)speech.textContent=thinking.textContent;
+  }finally{send.disabled=false;input.focus();log.scrollTop=log.scrollHeight}
+ };
+}
+function updateCompanionImages(){if(!mounted)return;const src=avatarBase();['companionAvatar','companionPanelAvatar'].forEach(id=>{const n=document.getElementById(id);if(n)n.src=src});updateAssistantName()}
 window.PuterLearning={makeAvatar,renderArtStudio,mountMapAssistant,updateCompanionImages};if(document.getElementById('mapArt'))mountMapAssistant();
 })();
