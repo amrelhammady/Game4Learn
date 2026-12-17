@@ -13,20 +13,18 @@ function questyReadSession(){try{const shared=JSON.parse(localStorage.getItem('g
 function questyJwtExpiry(token){try{const p=String(token||'').split('.')[1];if(!p)return 0;const b=p.replace(/-/g,'+').replace(/_/g,'/');return Number(JSON.parse(atob(b+'='.repeat((4-b.length%4)%4))).exp)||0}catch{return 0}}
 function questySaveSession(s){if(!s?.access_token)return '';s.expires_at=questyJwtExpiry(s.access_token)||Number(s.expires_at)||Date.now()/1000+Number(s.expires_in||3600);const v=JSON.stringify(s);try{sessionStorage.setItem('g4lSession',v);localStorage.setItem('g4lSessionShared',v)}catch{}return s.access_token}
 async function questyGetFreshAccessToken(force=false){
- if(questyRefreshPromise)return questyRefreshPromise;
- questyRefreshPromise=(async()=>{
-  const run=async()=>{
-   const current=questyReadSession();if(!current?.refresh_token){if(current?.access_token&&questyJwtExpiry(current.access_token)>Date.now()/1000+30)return current.access_token;return ''}
-   if(!force&&current.access_token&&questyJwtExpiry(current.access_token)>Date.now()/1000+90)return current.access_token;
-   if(!questyAuthConfig){const c=await fetch('/api/config',{cache:'no-store'}).then(r=>r.json());if(!c?.url||!c?.key)throw Error('Login service is not configured.');questyAuthConfig=c}
-   const refreshWith=token=>fetch(questyAuthConfig.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:questyAuthConfig.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:token}),cache:'no-store'});
-   let response=await refreshWith(current.refresh_token),data=await response.json().catch(()=>null);
-   if(!response.ok||!data?.access_token){const latest=questyReadSession();if(latest?.refresh_token&&latest.user?.id===current.user?.id&&latest.refresh_token!==current.refresh_token){response=await refreshWith(latest.refresh_token);data=await response.json().catch(()=>null)}}
-   if(!response.ok||!data?.access_token){const latest=questyReadSession();if(latest?.access_token&&questyJwtExpiry(latest.access_token)>Date.now()/1000+30)return latest.access_token;throw Error('Your sign-in has expired. Please sign in again.')}
-   return questySaveSession(data)
-  };
-  try{return navigator.locks?.request?await navigator.locks.request('game4learn-supabase-refresh',run):await run()}finally{questyRefreshPromise=null}
- })();return questyRefreshPromise
+ // Use the single canonical session manager from cloud-profiles.js.
+ // It owns the active in-memory session and serializes refresh-token rotation
+ // across tabs. A second independent refresh implementation can race it and
+ // send a previously expired access token to the server.
+ if(typeof window.getQuestoryaAccessToken==='function'){
+  return await window.getQuestoryaAccessToken(force);
+ }
+ // Defensive fallback for pages where the account manager has not loaded.
+ const current=questyReadSession();
+ if(!current?.access_token)return '';
+ if(!force&&questyJwtExpiry(current.access_token)>Date.now()/1000+90)return current.access_token;
+ return '';
 }
 async function artSessionToken(force=false){return questyGetFreshAccessToken(force)}
 async function artApi(path,image,prompt){
