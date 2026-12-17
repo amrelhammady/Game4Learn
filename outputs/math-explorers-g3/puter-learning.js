@@ -7,7 +7,28 @@ function studentData(){return {grade:Math.max(1,Math.min(3,Number(state.grade)||
 function safeImageData(src,max=820,quality=.78){return new Promise((resolve,reject)=>{const img=new Image();img.crossOrigin='anonymous';img.onload=()=>{const scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',quality))};img.onerror=reject;img.src=src})}
 function avatarBase(){const byEmoji={'🧒🏻':'omar','👧🏻':'laila','👦🏽':'youssef','👩🏽‍🚀':'nour'};const portrait=['omar','laila','youssef','nour'].includes(state.avatarPortrait)?state.avatarPortrait:(byEmoji[state.avatar]||'omar');return window.questoryaAvatarSrc?.(portrait)||`assets/avatar-${portrait}.png`}
 function makeAvatar(){state.avatarImage='';updateCompanionImages();}
-async function artSessionToken(force=false){if(typeof window.getQuestoryaAccessToken==='function')return await window.getQuestoryaAccessToken(force);try{return JSON.parse(sessionStorage.getItem('g4lSession')||'null')?.access_token||''}catch{return ''}}
+// Questy chat reads the latest shared session for every send and refreshes it itself.
+let questyAuthConfig=null,questyRefreshPromise=null;
+function questyReadSession(){try{const shared=JSON.parse(localStorage.getItem('g4lSessionShared')||'null'),local=JSON.parse(sessionStorage.getItem('g4lSession')||'null');return shared?.refresh_token&&(!local?.user?.id||shared.user?.id===local.user.id)?shared:local}catch{return null}}
+function questyJwtExpiry(token){try{const p=String(token||'').split('.')[1];if(!p)return 0;const b=p.replace(/-/g,'+').replace(/_/g,'/');return Number(JSON.parse(atob(b+'='.repeat((4-b.length%4)%4))).exp)||0}catch{return 0}}
+function questySaveSession(s){if(!s?.access_token)return '';s.expires_at=questyJwtExpiry(s.access_token)||Number(s.expires_at)||Date.now()/1000+Number(s.expires_in||3600);const v=JSON.stringify(s);try{sessionStorage.setItem('g4lSession',v);localStorage.setItem('g4lSessionShared',v)}catch{}return s.access_token}
+async function questyGetFreshAccessToken(force=false){
+ if(questyRefreshPromise)return questyRefreshPromise;
+ questyRefreshPromise=(async()=>{
+  const run=async()=>{
+   const current=questyReadSession();if(!current?.refresh_token){if(current?.access_token&&questyJwtExpiry(current.access_token)>Date.now()/1000+30)return current.access_token;return ''}
+   if(!force&&current.access_token&&questyJwtExpiry(current.access_token)>Date.now()/1000+90)return current.access_token;
+   if(!questyAuthConfig){const c=await fetch('/api/config',{cache:'no-store'}).then(r=>r.json());if(!c?.url||!c?.key)throw Error('Login service is not configured.');questyAuthConfig=c}
+   const refreshWith=token=>fetch(questyAuthConfig.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:questyAuthConfig.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:token}),cache:'no-store'});
+   let response=await refreshWith(current.refresh_token),data=await response.json().catch(()=>null);
+   if(!response.ok||!data?.access_token){const latest=questyReadSession();if(latest?.refresh_token&&latest.user?.id===current.user?.id&&latest.refresh_token!==current.refresh_token){response=await refreshWith(latest.refresh_token);data=await response.json().catch(()=>null)}}
+   if(!response.ok||!data?.access_token){const latest=questyReadSession();if(latest?.access_token&&questyJwtExpiry(latest.access_token)>Date.now()/1000+30)return latest.access_token;throw Error('Your sign-in has expired. Please sign in again.')}
+   return questySaveSession(data)
+  };
+  try{return navigator.locks?.request?await navigator.locks.request('game4learn-supabase-refresh',run):await run()}finally{questyRefreshPromise=null}
+ })();return questyRefreshPromise
+}
+async function artSessionToken(force=false){return questyGetFreshAccessToken(force)}
 async function artApi(path,image,prompt){
  let token=await artSessionToken();if(!token)throw new Error(lang()?'سجّل الدخول أولاً.':'Please sign in first.');
  const send=()=>fetch(path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},credentials:'same-origin',cache:'no-store',body:JSON.stringify({image,prompt})});
@@ -70,12 +91,12 @@ function mountMapAssistant(){
   const thinking=document.createElement('p');thinking.className='companion-bubble';thinking.textContent=say('Questy is thinking…','كويستي بيفكر…');log.append(thinking);log.scrollTop=log.scrollHeight;
   const speech=document.getElementById('companionSpeech');if(speech)speech.textContent=say('Let me think of a helpful hint…','خليني أفكر في تلميح مفيد…');
   try{
-   // Refresh before each chat send so Questy never submits a cached/expired JWT.
-   let token=await artSessionToken();
-   if(!token)throw Error(say('Your student session has expired. Please sign in again.','انتهت جلسة الطالب. من فضلك سجّل الدخول مرة أخرى.'));
+   // Get the latest token immediately before sending; refresh and retry once on auth rejection.
+   let token=await questyGetFreshAccessToken(false);
+   if(!token)throw Error(say('Your student sign-in has expired. Please sign in again.','انتهت جلسة الطالب. من فضلك سجّل الدخول مرة أخرى.'));
    const sendRequest=()=>fetch('/api/assistant/chat',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},credentials:'same-origin',cache:'no-store',body:JSON.stringify({grade:Math.max(1,Math.min(6,Number(state.grade)||3)),subject:assistantSubject(),lang:state.lang,messages:assistantHistory})});
    let response=await sendRequest();
-   if((response.status===401||response.status===403)&&typeof window.getQuestoryaAccessToken==='function'){token=await artSessionToken(true);if(token)response=await sendRequest()}
+   if(response.status===401||response.status===403){token=await questyGetFreshAccessToken(true);if(token)response=await sendRequest()}
    const data=await response.json().catch(()=>({}));
    if(!response.ok)throw Error(data.code==='CLOUDFLARE_AI_NOT_CONFIGURED'?say('The AI helper is not configured yet.','مساعد الذكاء الاصطناعي لم يتم إعداده بعد.'):data.code==='TRY_AGAIN_SOON'?say('Wait a moment, then send again.','انتظر لحظة ثم أرسل مرة أخرى.'):data.code==='STUDENT_ACCOUNT_REQUIRED'?say('Please sign in with your student account.','من فضلك سجّل الدخول بحساب الطالب.'):data.code==='SIGN_IN_REQUIRED'?say('Your session expired. Please sign in again.','انتهت جلستك. من فضلك سجّل الدخول مرة أخرى.'):data.code==='PROFILE_REQUIRED'?say('Your student profile is not ready for Questy.','ملف الطالب غير جاهز لكويستي.'):data.code==='AI_PROVIDER_ERROR'?say('The AI provider is temporarily unavailable. Please try again.','خدمة الذكاء الاصطناعي غير متاحة مؤقتاً. حاول مرة أخرى.'):say('I could not connect. Please try again in a moment.','تعذر الاتصال. حاول مرة أخرى بعد قليل.'));
    const answer=String(data.answer||'').trim();if(!answer)throw Error(say('I did not get an answer. Try again.','لم يصلني رد. حاول مرة أخرى.'));
