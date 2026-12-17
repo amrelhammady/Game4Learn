@@ -5,7 +5,7 @@ const say=(en,ar)=>text(en,ar);
 function puterReady(){return !!window.puter?.ai?.chat&&!!window.puter?.ai?.txt2img}
 function studentData(){return {grade:Math.max(1,Math.min(3,Number(state.grade)||3)),lang:state.lang}}
 function safeImageData(src,max=820,quality=.78){return new Promise((resolve,reject)=>{const img=new Image();img.crossOrigin='anonymous';img.onload=()=>{const scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',quality))};img.onerror=reject;img.src=src})}
-function avatarBase(){return window.questoryaAvatarSrc?.(state.avatarPortrait)||`assets/avatar-${['omar','laila','youssef','nour'].includes(state.avatarPortrait)?state.avatarPortrait:'omar'}.png`}
+function avatarBase(){const byEmoji={'🧒🏻':'omar','👧🏻':'laila','👦🏽':'youssef','👩🏽‍🚀':'nour'};const portrait=['omar','laila','youssef','nour'].includes(state.avatarPortrait)?state.avatarPortrait:(byEmoji[state.avatar]||'omar');return window.questoryaAvatarSrc?.(portrait)||`assets/avatar-${portrait}.png`}
 function makeAvatar(){state.avatarImage='';updateCompanionImages();}
 async function artSessionToken(force=false){if(typeof window.getQuestoryaAccessToken==='function')return await window.getQuestoryaAccessToken(force);try{return JSON.parse(sessionStorage.getItem('g4lSession')||'null')?.access_token||''}catch{return ''}}
 async function artApi(path,image,prompt){
@@ -70,13 +70,14 @@ function mountMapAssistant(){
   const thinking=document.createElement('p');thinking.className='companion-bubble';thinking.textContent=say('Questy is thinking…','كويستي بيفكر…');log.append(thinking);log.scrollTop=log.scrollHeight;
   const speech=document.getElementById('companionSpeech');if(speech)speech.textContent=say('Let me think of a helpful hint…','خليني أفكر في تلميح مفيد…');
   try{
-   let token=await artSessionToken();
-   if(!token)throw Error(say('Please sign in again to chat.','من فضلك سجّل الدخول مرة أخرى للمحادثة.'));
+   // Refresh before each chat send so Questy never submits a cached/expired JWT.
+   let token=await artSessionToken(true);
+   if(!token)throw Error(say('Your student session has expired. Please sign in again.','انتهت جلسة الطالب. من فضلك سجّل الدخول مرة أخرى.'));
    const sendRequest=()=>fetch('/api/assistant/chat',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},credentials:'same-origin',cache:'no-store',body:JSON.stringify({grade:Math.max(1,Math.min(6,Number(state.grade)||3)),subject:assistantSubject(),lang:state.lang,messages:assistantHistory})});
    let response=await sendRequest();
    if((response.status===401||response.status===403)&&typeof window.getQuestoryaAccessToken==='function'){token=await artSessionToken(true);if(token)response=await sendRequest()}
    const data=await response.json().catch(()=>({}));
-   if(!response.ok)throw Error(data.code==='CLOUDFLARE_AI_NOT_CONFIGURED'?say('The AI helper is not configured yet.','مساعد الذكاء الاصطناعي لم يتم إعداده بعد.'):data.code==='TRY_AGAIN_SOON'?say('Wait a moment, then send again.','انتظر لحظة ثم أرسل مرة أخرى.'):data.code==='STUDENT_ACCOUNT_REQUIRED'?say('Please sign in with your student account.','من فضلك سجّل الدخول بحساب الطالب.'):say('I could not connect. Please try again in a moment.','تعذر الاتصال. حاول مرة أخرى بعد قليل.'));
+   if(!response.ok)throw Error(data.code==='CLOUDFLARE_AI_NOT_CONFIGURED'?say('The AI helper is not configured yet.','مساعد الذكاء الاصطناعي لم يتم إعداده بعد.'):data.code==='TRY_AGAIN_SOON'?say('Wait a moment, then send again.','انتظر لحظة ثم أرسل مرة أخرى.'):data.code==='STUDENT_ACCOUNT_REQUIRED'?say('Please sign in with your student account.','من فضلك سجّل الدخول بحساب الطالب.'):data.code==='SIGN_IN_REQUIRED'?say('Your session expired. Please sign in again.','انتهت جلستك. من فضلك سجّل الدخول مرة أخرى.'):data.code==='PROFILE_REQUIRED'?say('Your student profile is not ready for Questy.','ملف الطالب غير جاهز لكويستي.'):data.code==='AI_PROVIDER_ERROR'?say('The AI provider is temporarily unavailable. Please try again.','خدمة الذكاء الاصطناعي غير متاحة مؤقتاً. حاول مرة أخرى.'):say('I could not connect. Please try again in a moment.','تعذر الاتصال. حاول مرة أخرى بعد قليل.'));
    const answer=String(data.answer||'').trim();if(!answer)throw Error(say('I did not get an answer. Try again.','لم يصلني رد. حاول مرة أخرى.'));
    assistantHistory.push({role:'assistant',content:answer});assistantHistory=assistantHistory.slice(-8);
    renderAssistantMessages(log);if(speech)speech.textContent=answer;
@@ -86,6 +87,6 @@ function mountMapAssistant(){
   }finally{send.disabled=false;input.focus();log.scrollTop=log.scrollHeight}
  };
 }
-function updateCompanionImages(){if(!mounted)return;const src=avatarBase();['companionAvatar','companionPanelAvatar'].forEach(id=>{const n=document.getElementById(id);if(n)n.src=src});updateAssistantName()}
+function updateCompanionImages(){if(!mounted)return;const src=avatarBase();['companionAvatar','companionPanelAvatar'].forEach(id=>{const n=document.getElementById(id);if(n){n.src=src;n.classList.add('questorya-selected-3d-avatar');n.alt=(state.name||'Explorer')+' avatar'}});updateAssistantName()}
 window.PuterLearning={makeAvatar,renderArtStudio,mountMapAssistant,updateCompanionImages};if(document.getElementById('mapArt'))mountMapAssistant();
 })();
