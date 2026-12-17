@@ -29,21 +29,48 @@ function rejectExpiredSession(){
 async function refresh(force=false){
  if(refreshInFlight)return refreshInFlight;
  const perform=async()=>{
-  // Supabase rotates refresh tokens. Coordinate all open tabs to prevent token reuse.
-  const shared=readSession('shared');
-  if(!force&&shared?.refresh_token&&shared.user?.id===session?.user?.id){
-   const exp=Number(shared.expires_at)||0;
-   if(shared.access_token&&exp>Date.now()/1000+300){keep(shared);return shared.access_token}
-   session=shared;
+  // A tab may have waited while another tab rotated the one-time refresh token.
+  // Re-read shared storage only after acquiring the cross-tab lock.
+  const userId=session?.user?.id;
+  let shared=readSession('shared');
+  if(shared?.refresh_token&&shared.user?.id===userId){
+   const tokenChanged=shared.refresh_token!==session?.refresh_token;
+   const sharedExpiry=Number(shared.expires_at)||0;
+   if(tokenChanged){
+    keep(shared);
+    if(shared.access_token&&sharedExpiry>Date.now()/1000+45)return shared.access_token;
+   }else if(!force&&shared.access_token&&sharedExpiry>Date.now()/1000+300){
+    keep(shared);return shared.access_token;
+   }else session=shared;
   }
-  const current=session;
+  let current=session;
   if(!current?.refresh_token)return rejectExpiredSession();
-  const r=await fetch(config.url+'/auth/v1/token?grant_type=refresh_token',{
+  const requestRefresh=async(token)=>fetch(config.url+'/auth/v1/token?grant_type=refresh_token',{
    method:'POST',headers:{apikey:config.key,'Content-Type':'application/json'},
-   body:JSON.stringify({refresh_token:current.refresh_token}),cache:'no-store'
+   body:JSON.stringify({refresh_token:token}),cache:'no-store'
   });
-  const d=await r.json().catch(()=>null);
-  if(!r.ok||!d?.access_token)return rejectExpiredSession();
+  let r=await requestRefresh(current.refresh_token);
+  let d=await r.json().catch(()=>null);
+  if(!r.ok||!d?.access_token){
+   // If another tab completed a rotation while this request was in flight,
+   // adopt that newer pair rather than deleting a valid shared session.
+   shared=readSession('shared');
+   if(shared?.refresh_token&&shared.user?.id===userId&&shared.refresh_token!==current.refresh_token){
+    keep(shared);
+    if(shared.access_token&&(Number(shared.expires_at)||0)>Date.now()/1000+45)return shared.access_token;
+    current=shared;
+    r=await requestRefresh(current.refresh_token);
+    d=await r.json().catch(()=>null);
+   }
+  }
+  if(!r.ok||!d?.access_token){
+   shared=readSession('shared');
+   if(shared?.refresh_token&&shared.user?.id===userId&&shared.refresh_token!==current.refresh_token){
+    keep(shared);
+    if(shared.access_token)return shared.access_token;
+   }
+   return rejectExpiredSession();
+  }
   keep(d);
   if(presenceSocket?.connected)authPresence();
   return d.access_token;
