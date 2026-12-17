@@ -3,10 +3,22 @@
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const defaults={xp:0,coins:0,stars:0,score:0,attemptsTotal:0,attemptsCorrect:0,badges:[],curriculumProgress:{},artReports:[]};
 const capture=()=>{const stats=JSON.parse(JSON.stringify(Object.fromEntries(Object.keys(defaults).map(k=>[k,state[k]??defaults[k]]))));stats.artReports=(stats.artReports||[]).slice(0,6).map(r=>({title:String(r.title||'').slice(0,80),student:String(r.student||'').slice(0,300),parent:String(r.parent||'').slice(0,300),teacher:String(r.teacher||'').slice(0,300),createdAt:r.createdAt||''}));return {...stats,avatar:state.avatar||"🧒🏻",avatarPortrait:state.avatarPortrait||"omar",avatarLook:{}}};
+const SHARED_SESSION_KEY='g4lSessionShared';
 let config=null,session=null,profile=null,base=capture(),ready=false,sending=false,poll=null,busy=false,roster=[],presenceSocket=null,presenceTimer=null,presenceCache={},watchIds=[];
-try{session=JSON.parse(sessionStorage.getItem('g4lSession')||'null')}catch{}
+function readSession(key){try{return JSON.parse((key==='shared'?localStorage:sessionStorage).getItem(key==='shared'?SHARED_SESSION_KEY:'g4lSession')||'null')}catch{return null}}
+const localSession=readSession('local'),sharedSession=readSession('shared');
+session=sharedSession&&(!localSession||sharedSession.user?.id===localSession.user?.id)?sharedSession:localSession;
 function status(t){if($('accountStatus'))$('accountStatus').textContent=t}
-function keep(s){session=s;if(s){let tokenExpiry=0;try{const part=String(s.access_token||'').split('.')[1];if(part){const b64=part.replace(/-/g,'+').replace(/_/g,'/');const padded=b64+'='.repeat((4-b64.length%4)%4);tokenExpiry=Number(JSON.parse(atob(padded)).exp)||0}}catch{}const storedExpiry=Number(s.expires_at);s.expires_at=tokenExpiry>0?tokenExpiry:Number.isFinite(storedExpiry)&&storedExpiry>0?storedExpiry:Date.now()/1000+Number(s.expires_in||3600);sessionStorage.setItem('g4lSession',JSON.stringify(s))}else sessionStorage.removeItem('g4lSession')}
+function keep(s){
+ session=s;
+ if(s){
+  let tokenExpiry=0;
+  try{const part=String(s.access_token||'').split('.')[1];if(part){const b64=part.replace(/-/g,'+').replace(/_/g,'/');const padded=b64+'='.repeat((4-b64.length%4)%4);tokenExpiry=Number(JSON.parse(atob(padded)).exp)||0}}catch{}
+  const storedExpiry=Number(s.expires_at);
+  s.expires_at=tokenExpiry>0?tokenExpiry:Number.isFinite(storedExpiry)&&storedExpiry>0?storedExpiry:Date.now()/1000+Number(s.expires_in||3600);
+  const serialized=JSON.stringify(s);sessionStorage.setItem('g4lSession',serialized);localStorage.setItem(SHARED_SESSION_KEY,serialized);
+ }else{sessionStorage.removeItem('g4lSession');localStorage.removeItem(SHARED_SESSION_KEY)}
+}
 if(session)keep(session);
 let refreshInFlight=null;
 function rejectExpiredSession(){
@@ -16,9 +28,16 @@ function rejectExpiredSession(){
 }
 async function refresh(){
  if(refreshInFlight)return refreshInFlight;
- const current=session;
- if(!current?.refresh_token)return rejectExpiredSession();
- refreshInFlight=(async()=>{
+ const perform=async()=>{
+  // Supabase rotates refresh tokens. Coordinate all open tabs to prevent token reuse.
+  const shared=readSession('shared');
+  if(shared?.refresh_token&&shared.user?.id===session?.user?.id){
+   const exp=Number(shared.expires_at)||0;
+   if(shared.access_token&&exp>Date.now()/1000+300){keep(shared);return shared.access_token}
+   session=shared;
+  }
+  const current=session;
+  if(!current?.refresh_token)return rejectExpiredSession();
   const r=await fetch(config.url+'/auth/v1/token?grant_type=refresh_token',{
    method:'POST',headers:{apikey:config.key,'Content-Type':'application/json'},
    body:JSON.stringify({refresh_token:current.refresh_token}),cache:'no-store'
@@ -28,6 +47,10 @@ async function refresh(){
   keep(d);
   if(presenceSocket?.connected)authPresence();
   return d.access_token;
+ };
+ refreshInFlight=(async()=>{
+  if(navigator.locks?.request)return navigator.locks.request('game4learn-supabase-refresh',perform);
+  return perform();
  })();
  try{return await refreshInFlight}finally{refreshInFlight=null}
 }
