@@ -10,7 +10,7 @@ function makeAvatar(){state.avatarImage='';updateCompanionImages();}
 async function artSessionToken(force=false){if(typeof window.getQuestoryaAccessToken==='function')return await window.getQuestoryaAccessToken(force);try{return JSON.parse(sessionStorage.getItem('g4lSession')||'null')?.access_token||''}catch{return ''}}
 async function artApi(path,image,prompt){
  let token=await artSessionToken();if(!token)throw new Error(lang()?'سجّل الدخول أولاً.':'Please sign in first.');
- const send=()=>fetch(path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({image,prompt})});
+ const send=()=>fetch(path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},credentials:'same-origin',cache:'no-store',body:JSON.stringify({image,prompt})});
  let response=await send();
  if(response.status===401&&typeof window.getQuestoryaAccessToken==='function'){token=await artSessionToken(true);if(token)response=await send()}
  const data=await response.json().catch(()=>({}));
@@ -72,7 +72,7 @@ function mountMapAssistant(){
   try{
    let token=await artSessionToken();
    if(!token)throw Error(say('Please sign in again to chat.','من فضلك سجّل الدخول مرة أخرى للمحادثة.'));
-   const sendRequest=()=>fetch('/api/assistant/chat',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({grade:Math.max(1,Math.min(6,Number(state.grade)||3)),subject:assistantSubject(),lang:state.lang,messages:assistantHistory})});
+   const sendRequest=()=>fetch('/api/assistant/chat',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},credentials:'same-origin',cache:'no-store',body:JSON.stringify({grade:Math.max(1,Math.min(6,Number(state.grade)||3)),subject:assistantSubject(),lang:state.lang,messages:assistantHistory})});
    let response=await sendRequest();
    if((response.status===401||response.status===403)&&typeof window.getQuestoryaAccessToken==='function'){token=await artSessionToken(true);if(token)response=await sendRequest()}
    const data=await response.json().catch(()=>({}));
