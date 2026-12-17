@@ -26,12 +26,12 @@ function rejectExpiredSession(){
  window.dispatchEvent(new Event('g4l-session-expired'));
  throw Error('Session expired. Sign in again.');
 }
-async function refresh(){
+async function refresh(force=false){
  if(refreshInFlight)return refreshInFlight;
  const perform=async()=>{
   // Supabase rotates refresh tokens. Coordinate all open tabs to prevent token reuse.
   const shared=readSession('shared');
-  if(shared?.refresh_token&&shared.user?.id===session?.user?.id){
+  if(!force&&shared?.refresh_token&&shared.user?.id===session?.user?.id){
    const exp=Number(shared.expires_at)||0;
    if(shared.access_token&&exp>Date.now()/1000+300){keep(shared);return shared.access_token}
    session=shared;
@@ -56,7 +56,7 @@ async function refresh(){
 }
 window.getQuestoryaAccessToken=async(force=false)=>{
  if(!session?.access_token&&!session?.refresh_token)return '';
- if(force||!session?.access_token||!Number(session.expires_at)||Number(session.expires_at)<Date.now()/1000+300)await refresh();
+ if(force||!session?.access_token||!Number(session.expires_at)||Number(session.expires_at)<Date.now()/1000+300)await refresh(force);
  return session?.access_token||'';
 };
 async function api(path,method='GET',body,auth=true){if(auth&&session&&Number(session.expires_at)<Date.now()/1000+45)await refresh();const h={apikey:config.key,'Content-Type':'application/json'};if(auth&&session)h.Authorization='Bearer '+session.access_token;const r=await fetch(config.url+path,{method,headers:h,body:body===undefined?undefined:JSON.stringify(body)}),d=await r.json().catch(()=>null);if(!r.ok)throw Error(d?.msg||d?.message||d?.error||'Request failed ('+r.status+')');return d}
