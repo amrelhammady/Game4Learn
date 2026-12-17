@@ -90,7 +90,7 @@ function mountMapAssistant(){
   const speech=document.getElementById('companionSpeech');if(speech)speech.textContent=say('Let me think of a helpful hint…','خليني أفكر في تلميح مفيد…');
   try{
    // Get the latest token immediately before sending; refresh and retry once on auth rejection.
-   let token=await questyGetFreshAccessToken(false);
+   let token=await questyGetFreshAccessToken(true);
    if(!token)throw Error(say('Your student sign-in has expired. Please sign in again.','انتهت جلسة الطالب. من فضلك سجّل الدخول مرة أخرى.'));
    const sendRequest=()=>fetch('/api/assistant/chat',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},credentials:'same-origin',cache:'no-store',body:JSON.stringify({grade:Math.max(1,Math.min(6,Number(state.grade)||3)),subject:assistantSubject(),lang:state.lang,messages:assistantHistory})});
    let response=await sendRequest();
