@@ -73,7 +73,7 @@ async function cloudflareAI(model, init) {
 
 const assistantLastRequest = new Map();
 async function requireStudentAssistantUser(req) {
-  const token=String(req.get('authorization')||'').replace(/^Bearer\\s+/i,'');
+  const token=String(req.get('authorization')||'').replace(/^Bearer\s+/i,'');
   if(!token) throw Object.assign(new Error('SIGN_IN_REQUIRED'),{status:401});
   const user=await supaGet('/auth/v1/user',token);
   const profiles=await supaGet('/rest/v1/profiles?select=role&user_id=eq.'+encodeURIComponent(user.id),token);
