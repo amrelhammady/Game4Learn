@@ -103,7 +103,7 @@ function mountMapAssistant(){
    if(!token)throw Error(say('Please sign in again to chat.','من فضلك سجّل الدخول مرة أخرى للمحادثة.'));
    const sendRequest=()=>fetch('/api/assistant/chat',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({grade:Math.max(1,Math.min(6,Number(state.grade)||3)),subject:assistantSubject(),lang:state.lang,messages:assistantHistory})});
    let response=await sendRequest();
-   if(response.status===401&&typeof window.getQuestoryaAccessToken==='function'){token=await artSessionToken(true);if(token)response=await sendRequest()}
+   if((response.status===401||response.status===403)&&typeof window.getQuestoryaAccessToken==='function'){token=await artSessionToken(true);if(token)response=await sendRequest()}
    const data=await response.json().catch(()=>({}));
    if(!response.ok)throw Error(data.code==='CLOUDFLARE_AI_NOT_CONFIGURED'?say('The AI helper is not configured yet.','مساعد الذكاء الاصطناعي لم يتم إعداده بعد.'):data.code==='TRY_AGAIN_SOON'?say('Wait a moment, then send again.','انتظر لحظة ثم أرسل مرة أخرى.'):data.code==='STUDENT_ACCOUNT_REQUIRED'?say('Please sign in with your student account.','من فضلك سجّل الدخول بحساب الطالب.'):say('I could not connect. Please try again in a moment.','تعذر الاتصال. حاول مرة أخرى بعد قليل.'));
    const answer=String(data.answer||'').trim();if(!answer)throw Error(say('I did not get an answer. Try again.','لم يصلني رد. حاول مرة أخرى.'));
