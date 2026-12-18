@@ -54,7 +54,7 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
   <section class="card">
    <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Original articulated character</b><span class="pill">2D motion preview</span></div>
    <div id="avatarStage" aria-label="Questorya character animation preview"><canvas id="boneCanvas" aria-label="Omar skeletal animation" hidden></canvas><img id="characterArt" alt="Questorya character"><span class="stage-glow" aria-hidden="true"></span></div>
-   <p class="note" style="margin-top:10px">Omar is driven by the OpenBone skeletal rig: head, torso, shoulders, arms and legs animate on separate bones. The other original portraits remain intact while their rigs are prepared.</p>
+   <p class="note" style="margin-top:10px">Every hero now uses an articulated 2D rig: independently moving head, torso, shoulders, elbows, wrists, hips and legs. Each character keeps their original artwork and proportions.</p>
    <div class="avatar-gallery" id="avatarGallery" aria-label="All Questorya characters">
     <button class="avatar-tile active" type="button" data-character="omar"><img src="assets/avatar-omar.png?v=questorya-originals-20261218b" alt="Omar"><span>Omar</span></button>
     <button class="avatar-tile" type="button" data-character="laila"><img src="assets/avatar-laila.png?v=questorya-originals-20261218b" alt="Laila"><span>Laila</span></button>
@@ -65,7 +65,7 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
   <section class="card">
    <div class="controls">
     <b>Choose an animation</b>
-    <p class="note">Omar’s motions are played by the OpenBone skeleton. No speech or audio is used.</p>
+    <p class="note">Choose any hero, then play the same set of articulated motions. No speech or audio is used.</p>
     <div class="motion-grid" id="motionGrid">
      <button class="btn secondary" data-motion="idle">🌿 Idle / Breathe</button>
      <button class="btn secondary" data-motion="talk">💬 Talk / Gesture</button>
@@ -83,7 +83,7 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
      <button class="btn secondary" id="stopMotion">■ Stop / Reset</button>
     </div>
     <div class="status" id="status" role="status">Omar is ready.</div>
-    <p class="note">Bone animation is active for Omar. The remaining character artwork is preserved without fake whole-image movement.</p>
+    <p class="note">All four heroes move through their own articulated character rigs — not whole-image or sticker-like movement.</p>
    </div>
   </section>
  </div>
@@ -166,15 +166,17 @@ async function loadCharacter(name){
   try{await ensureRig();setStatus('Omar’s head, torso, arms and legs are animated on separate 2D pivots.');}
   catch(e){showBoneStage(false);art.src='assets/avatar-omar.png';setStatus('Rig error: '+e.message)}
  }else{
-  showBoneStage(false);art.src='assets/avatar-'+name+'.png?v=questorya-originals-20261218b';art.alt=names[name]+' — original Questorya character';
-  setStatus(names[name]+' original artwork selected. Their articulated rig is next in the rebuild.');
+  showBoneStage(false);
+  art.src='assets/avatar-'+name+'-rig.svg#motion-'+activeMotion;
+  art.alt=names[name]+' — articulated Questorya character';
+  setStatus(names[name]+' is ready — head, arms, elbows, wrists and legs move independently.');
  }
 }
 async function playMotion(motion){
  if(!motions.includes(motion))motion='idle';activeMotion=motion;startTime=performance.now();
  document.querySelectorAll('[data-motion]').forEach(b=>b.classList.toggle('active',b.dataset.motion===motion));
  if(selected==='omar'){try{await ensureRig();showBoneStage(true);setStatus('Playing '+labels[motion]+' — separate arms, legs, torso and head.')}catch(e){setStatus('Animation error: '+e.message)}}
- else setStatus(names[selected]+' selected; Omar’s articulated preview is available by selecting Omar.');
+ else {showBoneStage(false);art.src='assets/avatar-'+selected+'-rig.svg#motion-'+motion;setStatus('Playing '+labels[motion]+' — articulated '+names[selected]+' rig.');}
 }
 choice.addEventListener('change',()=>loadCharacter(choice.value));
 document.getElementById('avatarGallery').addEventListener('click',e=>{const t=e.target.closest('[data-character]');if(t)loadCharacter(t.dataset.character)});
