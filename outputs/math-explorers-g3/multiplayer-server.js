@@ -154,7 +154,7 @@ app.post('/api/avatar/motion',express.json({limit:'4kb'}),async(req,res)=>{
     const now=Date.now(),last=avatarMotionLastRequest.get(user.id)||0;
     if(now-last<2200)return res.status(429).json({code:'TRY_AGAIN_SOON'});
     avatarMotionLastRequest.set(user.id,now);
-    const system='You are Questorya, a safe character motion director for a child-friendly 2D mascot. Convert the user instruction into a short, natural, physically plausible animation. Return ONLY valid JSON, no markdown, exactly: {"duration":1800,"keyframes":[{"at":0,"joints":{"rootX":0,"rootY":0,"rootRotate":0,"leftShoulder":0,"leftElbow":0,"rightShoulder":0,"rightElbow":0,"leftHip":0,"leftKnee":0,"rightHip":0,"rightKnee":0}}, ...]}. Include 2 to 5 keyframes, first at 0 and last at duration. Use degrees for rotations. Root translations are SVG pixels. Keep shoulder angles within -85..85, elbow 0..135, hip -50..50, knee 0..110, rootX/rootY -10..10, rootRotate -12..12. Keep actions gentle and safe: no violence, dangerous stunts, weapons, frightening poses, or sexualized movement. If asked for unsafe action, reinterpret as a harmless playful gesture. Keep the character generally in place. Use 900..3500 ms duration. Include all joint keys in every frame. Make motion expressive and responsive to the exact instruction.';
+    const system='You are Questorya, a safe character motion director for a child-friendly 2D mascot. Convert the user instruction into a short, natural, physically plausible animation. Return ONLY valid JSON, no markdown, exactly: {"duration":1800,"keyframes":[{"at":0,"joints":{"rootX":0,"rootY":0,"rootRotate":0,"leftShoulder":0,"leftElbow":0,"rightShoulder":0,"rightElbow":0,"leftHip":0,"leftKnee":0,"rightHip":0,"rightKnee":0,"leftWrist":0,"rightWrist":0,"leftAnkle":0,"rightAnkle":0}}, ...]}. Include 2 to 5 keyframes, first at 0 and last at duration. Use degrees for rotations. Root translations are SVG pixels. Keep shoulder angles within -85..85, elbow 0..135, hip -50..50, knee 0..110, rootX/rootY -10..10, rootRotate -12..12. Keep actions gentle and safe: no violence, dangerous stunts, weapons, frightening poses, or sexualized movement. If asked for unsafe action, reinterpret as a harmless playful gesture. Keep the character generally in place. Use 900..3500 ms duration. Include all joint keys in every frame. Make motion expressive and responsive to the exact instruction.';
     const userPrompt='Create the movement plan for this order: '+instruction;
     let raw='';
     if(process.env.GEMINI_API_KEY){
@@ -183,7 +183,7 @@ app.post('/api/avatar/motion',express.json({limit:'4kb'}),async(req,res)=>{
     const ranges={
       rootX:[-10,10],rootY:[-10,10],rootRotate:[-12,12],
       leftShoulder:[-85,85],leftElbow:[0,135],rightShoulder:[-85,85],rightElbow:[0,135],
-      leftHip:[-50,50],leftKnee:[0,110],rightHip:[-50,50],rightKnee:[0,110]
+      leftHip:[-50,50],leftKnee:[0,110],rightHip:[-50,50],rightKnee:[0,110],leftWrist:[-65,65],rightWrist:[-65,65],leftAnkle:[-35,35],rightAnkle:[-35,35]
     };
     if(!Array.isArray(plan.keyframes)||plan.keyframes.length<2)throw Object.assign(new Error('MOTION_PLAN_INVALID'),{status:502});
     const keyframes=plan.keyframes.slice(0,5).map((frame,index)=>{
