@@ -127,7 +127,7 @@
   const response=await fetch(base,{cache:'force-cache',credentials:'same-origin'});
   if(!response.ok)throw new Error('Could not load the character rig.');
   let svg=await response.text();
-  svg=svg.replace(/(xlink:href|href)="([^"#]+\.(?:png|webp|jpg))"/gi,(all,attr,ref)=>attr+'="'+new URL(ref,base).href+'"');
+  svg=svg.replace(/(xlink:href|href)="([^"#]+\.(?:png|webp|jpg))"/gi,(all,attr,ref)=>attr+'="'+new URL(ref,new URL(base,location.href)).href+'"');
   svg=svg.replace('</svg>','<style id="questy-ai-joint-motion">'+aiKeyframesCss(plan)+'</style></svg>');
   const blob=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
   if(el.dataset.aiMotionBlob)URL.revokeObjectURL(el.dataset.aiMotionBlob);
