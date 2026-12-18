@@ -33,9 +33,11 @@
  const style=document.createElement('style');style.id='questorya-avatar-motion-styles';style.textContent=css;document.head.append(style);
  function apply(el,s){
   if(!el)return;
-  el.classList.remove(...Array.from(el.classList).filter(c=>c.startsWith('avatar-motion-')));
-  void el.offsetWidth;el.classList.add('avatar-motion-'+s);el.dataset.motion=s;
   let src=el.getAttribute('src')||'';
+  const isRig=/avatar-(?:omar|laila|youssef|nour)-rig\\.svg(?:[?#]|$)/.test(src)||/avatar-(?:omar|laila|youssef|nour)-rig\\.svg(?:[?#]|$)/.test(el.dataset.aiMotionBase||'');
+  el.classList.remove(...Array.from(el.classList).filter(c=>c.startsWith('avatar-motion-')));
+  if(!isRig){void el.offsetWidth;el.classList.add('avatar-motion-'+s);}
+  el.dataset.motion=s;
   if(el.dataset.aiMotionBase){
    const blob=el.dataset.aiMotionBlob,base=el.dataset.aiMotionBase;
    delete el.dataset.aiMotionBase;delete el.dataset.aiMotionBlob;
