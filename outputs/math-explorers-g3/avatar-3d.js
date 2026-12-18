@@ -72,7 +72,7 @@ function makeCharacter(id){
  return {root,rig};
 }
 function createView(img,id){
- const wrap=document.createElement('div');wrap.className='questy-3d-avatar';wrap.setAttribute('role','img');wrap.setAttribute('aria-label',id+' 3D animated character');
+ const wrap=document.createElement('div');wrap.className=(img.className?img.className+' ':'')+'questy-3d-avatar';if(img.getAttribute('style'))wrap.setAttribute('style',img.getAttribute('style'));wrap.setAttribute('role','img');wrap.setAttribute('aria-label',id+' 3D animated character');
  const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(Math.max(90,img.clientWidth||130),Math.max(110,img.clientHeight||160),false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  wrap.append(renderer.domElement);
  const scene=new THREE.Scene();scene.background=null;
