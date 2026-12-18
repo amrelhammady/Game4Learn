@@ -3,8 +3,8 @@
  <image id="portrait" x="0" y="0" width="400" height="600" preserveAspectRatio="none" xlink:href="avatar-youssef.png"/>
  <mask id="bodyMask" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="600">
   <rect width="400" height="600" fill="#fff"/>
-  <path d="M166 229 C151 218 137 205 124 191 C111 176 102 158 91 145 L78 132 Q73 125 79 119 Q85 113 92 119 Q93 108 102 109 Q110 103 117 113 Q126 112 132 123 Q144 137 151 157 L164 183 Q175 199 185 211Z" fill="#000"/>
-  <path d="M255 245 Q277 250 295 268 Q316 286 326 314 L334 335 Q335 346 324 350 Q313 353 305 340 L286 315 Q275 296 252 282 L238 270Z" fill="#000"/>
+  <path d="M150 236 Q130 235 115 247 L103 266 L88 284 Q83 294 92 302 Q101 309 110 299 L132 281 Q148 267 170 258 L174 242Z" fill="#000"/>
+  <path d="M248 237 Q266 239 281 255 L295 276 L308 293 Q316 302 309 312 Q302 321 292 313 L270 295 L252 278 L230 260Z" fill="#000"/>
   <path d="M151 386 Q174 387 185 398 L181 444 Q179 466 173 489 L151 494 Q137 491 132 478 L137 447 L133 411Z" fill="#000"/>
   <path d="M218 387 Q241 386 252 399 L258 437 L273 469 Q278 483 267 492 L245 494 Q232 488 228 474 L215 445 L210 413Z" fill="#000"/>
  </mask>
@@ -13,9 +13,9 @@
  <clipPath id="leftLeg"><path d="M151 386 Q174 387 185 398 L181 444 Q179 466 173 489 L151 494 Q137 491 132 478 L137 447 L133 411Z"/></clipPath>
  <clipPath id="rightLeg"><path d="M218 387 Q241 386 252 399 L258 437 L273 469 Q278 483 267 492 L245 494 Q232 488 228 474 L215 445 L210 413Z"/></clipPath>
  
- <clipPath id="upperArmLeft"><path d="M166 229 C151 218 137 205 124 191 L139 175 Q158 194 185 211Z"/></clipPath>
+ <clipPath id="upperArmLeft"><path d="M150 236 Q130 235 115 247 L103 266 L130 281 Q143 265 170 258 L174 242Z"/></clipPath>
  <clipPath id="foreArmLeft"><path d="M124 191 C111 176 102 158 91 145 L78 132 Q73 125 79 119 Q85 113 92 119 Q93 108 102 109 Q110 103 117 113 Q126 112 132 123 Q144 137 151 157 L164 183 Q175 199 185 211 L139 175Z"/></clipPath>
- <clipPath id="upperArmRight"><path d="M255 245 Q277 250 295 268 L280 292 Q262 272 238 270Z"/></clipPath>
+ <clipPath id="upperArmRight"><path d="M248 237 Q266 239 281 255 L264 279 Q251 264 230 260Z"/></clipPath>
  <clipPath id="foreArmRight"><path d="M295 268 Q316 286 326 314 L334 335 Q335 346 324 350 Q313 353 305 340 L286 315 Q275 296 252 282 L238 270 L280 292Z"/></clipPath>
  <clipPath id="upperLegLeft"><path d="M151 386 Q174 387 185 398 L181 444 L137 447 L133 411Z"/></clipPath>
  <clipPath id="lowerLegLeft"><path d="M181 444 L179 466 L173 489 L151 494 Q137 491 132 478 L137 447Z"/></clipPath>
@@ -23,10 +23,10 @@
  <clipPath id="lowerLegRight"><path d="M258 437 L273 469 Q278 483 267 492 L245 494 Q232 488 228 474 L215 445Z"/></clipPath>
 
 
- <clipPath id="foreArmLeft2"><path d="M124 191 C111 176 102 158 91 145 L132 123 Q144 137 151 157 L164 183 Q175 199 185 211 L139 175Z"/></clipPath>
- <clipPath id="handLeft"><path d="M91 145 L78 132 Q73 125 79 119 Q85 113 92 119 Q93 108 102 109 Q110 103 117 113 Q126 112 132 123Z"/></clipPath>
- <clipPath id="foreArmRight2"><path d="M295 268 Q316 286 326 314 L305 340 Q286 315 275 296 L252 282 L238 270 L280 292Z"/></clipPath>
- <clipPath id="handRight"><path d="M326 314 L334 335 Q335 346 324 350 Q313 353 305 340Z"/></clipPath>
+ <clipPath id="foreArmLeft2"><path d="M115 247 L103 266 L88 284 Q83 294 92 302 Q101 309 110 299 L132 281 L130 281Z"/></clipPath>
+ <clipPath id="handLeft"><path d="M103 266 L88 284 Q83 294 92 302 Q101 309 110 299 L132 281Z"/></clipPath>
+ <clipPath id="foreArmRight2"><path d="M281 255 L295 276 L308 293 L292 313 L270 295 L252 278 L264 279Z"/></clipPath>
+ <clipPath id="handRight"><path d="M295 276 L308 293 Q316 302 309 312 Q302 321 292 313 L280 301Z"/></clipPath>
  <clipPath id="lowerLegLeft2"><path d="M181 444 L179 466 L173 489 L151 494 L137 447Z"/></clipPath>
  <clipPath id="footLeft"><path d="M173 489 L151 494 Q137 491 132 478 L137 447Z"/></clipPath>
  <clipPath id="lowerLegRight2"><path d="M258 437 L273 469 L245 474 L215 445Z"/></clipPath>
@@ -46,18 +46,18 @@
 <g id="motion-sleep" visibility="hidden"/>
 <g id="skeleton">
  <use xlink:href="#portrait" mask="url(#bodyMask)"/>
- <g id="joint-left-shoulder" style="transform-box:view-box;transform-origin:166px 229px">
+ <g id="joint-left-shoulder" style="transform-box:view-box;transform-origin:150px 236px">
   <use xlink:href="#portrait" clip-path="url(#upperArmLeft)"/>
-  <g id="joint-left-elbow" style="transform-box:view-box;transform-origin:124px 191px">
+  <g id="joint-left-elbow" style="transform-box:view-box;transform-origin:115px 247px">
    <use xlink:href="#portrait" clip-path="url(#foreArmLeft2)"/>
-   <g id="joint-left-wrist" style="transform-box:view-box;transform-origin:111px 135px"><use xlink:href="#portrait" clip-path="url(#handLeft)"/></g>
+   <g id="joint-left-wrist" style="transform-box:view-box;transform-origin:103px 286px"><use xlink:href="#portrait" clip-path="url(#handLeft)"/></g>
   </g>
  </g>
- <g id="joint-right-shoulder" style="transform-box:view-box;transform-origin:255px 245px">
+ <g id="joint-right-shoulder" style="transform-box:view-box;transform-origin:248px 237px">
   <use xlink:href="#portrait" clip-path="url(#upperArmRight)"/>
-  <g id="joint-right-elbow" style="transform-box:view-box;transform-origin:295px 268px">
+  <g id="joint-right-elbow" style="transform-box:view-box;transform-origin:281px 255px">
    <use xlink:href="#portrait" clip-path="url(#foreArmRight2)"/>
-   <g id="joint-right-wrist" style="transform-box:view-box;transform-origin:326px 335px"><use xlink:href="#portrait" clip-path="url(#handRight)"/></g>
+   <g id="joint-right-wrist" style="transform-box:view-box;transform-origin:295px 294px"><use xlink:href="#portrait" clip-path="url(#handRight)"/></g>
   </g>
  </g>
  <g id="joint-left-hip" style="transform-box:view-box;transform-origin:151px 386px">
