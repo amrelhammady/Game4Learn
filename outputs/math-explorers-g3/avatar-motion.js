@@ -1,4 +1,4 @@
-/* Questorya motion director: synchronized, distinct poses for the map and chat avatars. */
+/* Questorya motion director: whole-avatar fallback plus SVG bone-state control. */
 (()=>{'use strict';
  const IDS=['homeAvatar','companionAvatar','companionPanelAvatar'];
  const states=['idle','talk','wave','dance','happy','think','celebrate','sad','explain','sleep'];
@@ -28,8 +28,18 @@
  @media(prefers-reduced-motion:reduce){#homeAvatar[class*="avatar-motion-"],#companionAvatar[class*="avatar-motion-"],#companionPanelAvatar[class*="avatar-motion-"]{animation:none!important;transition:none!important}}
  `;
  const style=document.createElement('style');style.id='questorya-avatar-motion-styles';style.textContent=css;document.head.append(style);
+ function apply(el,s){
+  if(!el)return;
+  el.classList.remove(...Array.from(el.classList).filter(c=>c.startsWith('avatar-motion-')));
+  void el.offsetWidth;el.classList.add('avatar-motion-'+s);el.dataset.motion=s;
+  const src=el.getAttribute('src')||'';
+  if(src.includes('avatar-omar-rig.svg')){
+   const clean=src.split('#')[0];const target=clean+'#motion-'+s;
+   if(src!==target)el.setAttribute('src',target);
+  }
+ }
  function set(s){if(!states.includes(s))s='idle';current=s;
-  IDS.forEach(id=>{const el=document.getElementById(id);if(!el)return;el.classList.remove(...Array.from(el.classList).filter(c=>c.startsWith('avatar-motion-')));void el.offsetWidth;el.classList.add('avatar-motion-'+s);el.dataset.motion=s;});
+  IDS.forEach(id=>apply(document.getElementById(id),s));
   document.querySelectorAll('[data-questy-motion]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.questyMotion===s)));
  }
  function play(s,d=2600){clearTimeout(timer);set(s);if(d>0)timer=setTimeout(()=>set('idle'),d)}
