@@ -81,11 +81,11 @@
  #skeleton{transform-box:view-box;transform-origin:200px 310px;will-change:transform}
  #joint-left-shoulder,#joint-right-shoulder,#joint-left-hip,#joint-right-hip{transform-box:view-box;will-change:transform;backface-visibility:hidden}
  /* IDLE: slow breathing, tiny counter-sway and relaxed balance. */
- #motion-idle:target~#skeleton{animation:idleRoot 3.2s cubic-bezier(.45,0,.55,1) infinite}
- #motion-idle:target~#skeleton #joint-left-shoulder{animation:idleArmL 3.2s ease-in-out infinite}
- #motion-idle:target~#skeleton #joint-right-shoulder{animation:idleArmR 3.2s ease-in-out infinite}
- #motion-idle:target~#skeleton #joint-left-hip{animation:idleLegL 3.2s ease-in-out infinite}
- #motion-idle:target~#skeleton #joint-right-hip{animation:idleLegR 3.2s ease-in-out infinite}
+ #motion-idle:target~#skeleton{animation:idleRoot 3.6s cubic-bezier(.42,0,.58,1) infinite}
+ #motion-idle:target~#skeleton #joint-left-shoulder{animation:idleArmL 3.6s ease-in-out infinite}
+ #motion-idle:target~#skeleton #joint-right-shoulder{animation:idleArmR 3.6s ease-in-out infinite}
+ #motion-idle:target~#skeleton #joint-left-hip{animation:idleLegL 3.6s ease-in-out infinite}
+ #motion-idle:target~#skeleton #joint-right-hip{animation:idleLegR 3.6s ease-in-out infinite}
  /* TALK: small rhythmic body pulses with alternating explanatory hand beats. */
  #motion-talk:target~#skeleton{animation:talkRoot .52s ease-in-out infinite}
  #motion-talk:target~#skeleton #joint-left-shoulder{animation:talkArmL .78s ease-in-out infinite}
@@ -140,11 +140,11 @@
  #motion-sleep:target~#skeleton #joint-right-shoulder{animation:sleepArmR 4s ease-in-out infinite}
  #motion-sleep:target~#skeleton #joint-left-hip{animation:sleepLegL 4s ease-in-out infinite}
  #motion-sleep:target~#skeleton #joint-right-hip{animation:sleepLegR 4s ease-in-out infinite}
- @keyframes idleRoot{0%,100%{transform:translateY(0) rotate(0) scale(1,1)}50%{transform:translateY(-5px) rotate(.4deg) scale(1.006,1.012)}}
- @keyframes idleArmL{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(2.5deg)}}
- @keyframes idleArmR{0%,100%{transform:rotate(1deg)}50%{transform:rotate(-2deg)}}
- @keyframes idleLegL{0%,100%{transform:rotate(0)}50%{transform:rotate(1deg)}}
- @keyframes idleLegR{0%,100%{transform:rotate(0)}50%{transform:rotate(-1deg)}}
+ @keyframes idleRoot{0%,100%{transform:translateY(0) scale(1,1)}35%{transform:translateY(-.6px) scale(1.004,1.008)}55%{transform:translateY(-.9px) scale(1.006,1.012)}78%{transform:translateY(-.4px) scale(1.003,1.006)}}
+ @keyframes idleArmL{0%,100%{transform:rotate(-1deg)}28%{transform:rotate(-4deg)}52%{transform:rotate(-5.5deg)}76%{transform:rotate(-2.5deg)}}
+ @keyframes idleArmR{0%,100%{transform:rotate(1deg)}28%{transform:rotate(4deg)}52%{transform:rotate(5.5deg)}76%{transform:rotate(2.5deg)}}
+ @keyframes idleLegL{0%,100%{transform:rotate(0)}45%{transform:rotate(1.8deg)}72%{transform:rotate(.6deg)}}
+ @keyframes idleLegR{0%,100%{transform:rotate(0)}45%{transform:rotate(-1.8deg)}72%{transform:rotate(-.6deg)}}
  @keyframes talkRoot{0%,100%{transform:translateY(0) scale(1,1)}45%{transform:translateY(-2px) scale(1.012,.992)}}
  @keyframes talkArmL{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(-11deg) translateY(-2px)}}
  @keyframes talkArmR{0%,100%{transform:rotate(2deg)}50%{transform:rotate(12deg) translateY(-2px)}}
@@ -222,8 +222,8 @@
 #motion-explain:target~#skeleton #joint-left-wrist,#motion-explain:target~#skeleton #joint-right-wrist{animation:detailExplainWrist 1.05s ease-in-out infinite}
 #motion-sleep:target~#skeleton #joint-left-elbow,#motion-sleep:target~#skeleton #joint-right-elbow{animation:detailSleepElbow 3.4s ease-in-out infinite}
 #motion-sleep:target~#skeleton #joint-left-knee,#motion-sleep:target~#skeleton #joint-right-knee{animation:detailSleepKnee 3.4s ease-in-out infinite}
-@keyframes detailIdleElbow{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg)}}
-@keyframes detailIdleKnee{0%,100%{transform:rotate(0)}50%{transform:rotate(-1deg)}}
+ @keyframes detailIdleElbow{0%,100%{transform:rotate(0)}32%{transform:rotate(3deg)}55%{transform:rotate(4deg)}78%{transform:rotate(1deg)}}
+ @keyframes detailIdleKnee{0%,100%{transform:rotate(0)}45%{transform:rotate(-2.5deg)}72%{transform:rotate(-.7deg)}}
 @keyframes detailTalkElbowL{0%,100%{transform:rotate(0)}35%{transform:rotate(-12deg)}70%{transform:rotate(-4deg)}}
 @keyframes detailTalkElbowR{0%,100%{transform:rotate(0)}35%{transform:rotate(15deg)}70%{transform:rotate(5deg)}}
 @keyframes detailTalkWrist{0%,100%{transform:rotate(0)}50%{transform:rotate(7deg)}}
@@ -252,4 +252,17 @@
 @keyframes detailSleepKnee{0%,100%{transform:rotate(0)}50%{transform:rotate(1deg)}}
 @media(prefers-reduced-motion:reduce){#skeleton,#skeleton *{animation:none!important}}
 
-</style></svg>
+
+ #motion-idle:target~#skeleton #joint-left-elbow{animation:detailIdleElbow 3.6s ease-in-out infinite}
+ #motion-idle:target~#skeleton #joint-right-elbow{animation:detailIdleElbow 3.6s ease-in-out -.18s infinite}
+ #motion-idle:target~#skeleton #joint-left-wrist{animation:idleWristL 3.6s ease-in-out infinite}
+ #motion-idle:target~#skeleton #joint-right-wrist{animation:idleWristR 3.6s ease-in-out -.15s infinite}
+ #motion-idle:target~#skeleton #joint-left-knee{animation:detailIdleKnee 3.6s ease-in-out infinite}
+ #motion-idle:target~#skeleton #joint-right-knee{animation:detailIdleKnee 3.6s ease-in-out -.2s infinite}
+ #motion-idle:target~#skeleton #joint-left-ankle{animation:idleAnkleL 3.6s ease-in-out infinite}
+ #motion-idle:target~#skeleton #joint-right-ankle{animation:idleAnkleR 3.6s ease-in-out -.16s infinite}
+ @keyframes idleWristL{0%,100%{transform:rotate(0)}48%{transform:rotate(2.8deg)}72%{transform:rotate(.7deg)}}
+ @keyframes idleWristR{0%,100%{transform:rotate(0)}48%{transform:rotate(-2.8deg)}72%{transform:rotate(-.7deg)}}
+ @keyframes idleAnkleL{0%,100%{transform:rotate(0)}48%{transform:rotate(-1.2deg)}72%{transform:rotate(-.3deg)}}
+ @keyframes idleAnkleR{0%,100%{transform:rotate(0)}48%{transform:rotate(1.2deg)}72%{transform:rotate(.3deg)}}
+ </style></svg>
