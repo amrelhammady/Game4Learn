@@ -5,22 +5,22 @@
  */
 (function(){
   "use strict";
-  const image=()=>document.getElementById("homeAvatar");
+  const images=()=>["homeAvatar","companionAvatar","companionPanelAvatar"].map(id=>document.getElementById(id)).filter(Boolean);
   const states=new Set(["idle","talk","wave","dance","happy","think","celebrate","sad","explain","sleep"]);
   let timer=null, current="idle";
   const style=document.createElement("style");
   style.id="questorya-avatar-motion-styles";
   style.textContent=`
-    #homeAvatar{transform-origin:50% 88%;will-change:transform;transition:filter .18s ease}
-    #homeAvatar.avatar-motion-idle{animation:qAvatarIdle 2.8s ease-in-out infinite}
-    #homeAvatar.avatar-motion-talk{animation:qAvatarTalk .42s ease-in-out infinite}
-    #homeAvatar.avatar-motion-wave{animation:qAvatarWave .72s ease-in-out 2}
-    #homeAvatar.avatar-motion-dance{animation:qAvatarDance .62s ease-in-out infinite}
-    #homeAvatar.avatar-motion-happy,#homeAvatar.avatar-motion-celebrate{animation:qAvatarCelebrate .48s ease-in-out 3}
-    #homeAvatar.avatar-motion-think{animation:qAvatarThink 1.1s ease-in-out infinite}
-    #homeAvatar.avatar-motion-sad{animation:qAvatarSad 1.4s ease-in-out infinite}
-    #homeAvatar.avatar-motion-explain{animation:qAvatarExplain .9s ease-in-out infinite}
-    #homeAvatar.avatar-motion-sleep{animation:qAvatarSleep 3s ease-in-out infinite}
+    #homeAvatar,#companionAvatar,#companionPanelAvatar{transform-origin:50% 88%;will-change:transform;transition:filter .18s ease}
+    #homeAvatar,#companionAvatar,#companionPanelAvatar.avatar-motion-idle{animation:qAvatarIdle 2.8s ease-in-out infinite}
+    #homeAvatar,#companionAvatar,#companionPanelAvatar.avatar-motion-talk{animation:qAvatarTalk .42s ease-in-out infinite}
+    #homeAvatar,#companionAvatar,#companionPanelAvatar.avatar-motion-wave{animation:qAvatarWave .72s ease-in-out 2}
+    #homeAvatar,#companionAvatar,#companionPanelAvatar.avatar-motion-dance{animation:qAvatarDance .62s ease-in-out infinite}
+    #homeAvatar,#companionAvatar,#companionPanelAvatar.avatar-motion-happy,#homeAvatar,#companionAvatar,#companionPanelAvatar.avatar-motion-celebrate{animation:qAvatarCelebrate .48s ease-in-out 3}
+    #homeAvatar,#companionAvatar,#companionPanelAvatar.avatar-motion-think{animation:qAvatarThink 1.1s ease-in-out infinite}
+    #homeAvatar,#companionAvatar,#companionPanelAvatar.avatar-motion-sad{animation:qAvatarSad 1.4s ease-in-out infinite}
+    #homeAvatar,#companionAvatar,#companionPanelAvatar.avatar-motion-explain{animation:qAvatarExplain .9s ease-in-out infinite}
+    #homeAvatar,#companionAvatar,#companionPanelAvatar.avatar-motion-sleep{animation:qAvatarSleep 3s ease-in-out infinite}
     @keyframes qAvatarIdle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-.6deg)}}
     @keyframes qAvatarTalk{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.018,.985)}}
     @keyframes qAvatarWave{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-5deg) translateY(-3px)}55%{transform:rotate(4deg) translateY(-4px)}80%{transform:rotate(-3deg)}}
@@ -30,17 +30,14 @@
     @keyframes qAvatarSad{0%,100%{transform:translateY(1px) rotate(0)}50%{transform:translateY(4px) rotate(-1deg)}}
     @keyframes qAvatarExplain{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(2deg)}}
     @keyframes qAvatarSleep{0%,100%{transform:translateY(0) rotate(0);filter:brightness(1)}50%{transform:translateY(3px) rotate(1deg);filter:brightness(.96)}}
-    @media(prefers-reduced-motion:reduce){#homeAvatar[class*="avatar-motion-"]{animation:none!important;transition:none!important}}
+    @media(prefers-reduced-motion:reduce){#homeAvatar,#companionAvatar,#companionPanelAvatar[class*="avatar-motion-"]{animation:none!important;transition:none!important}}
   `;
   document.head.appendChild(style);
   function set(state){
-    const el=image(); if(!el)return;
+    const els=images(); if(!els.length)return;
     if(!states.has(state))state="idle";
     current=state;
-    el.classList.remove(...Array.from(el.classList).filter(c=>c.startsWith("avatar-motion-")));
-    void el.offsetWidth;
-    el.classList.add("avatar-motion-"+state);
-    el.dataset.motion=state;
+    els.forEach(el=>{el.classList.remove(...Array.from(el.classList).filter(c=>c.startsWith("avatar-motion-")));void el.offsetWidth;el.classList.add("avatar-motion-"+state);el.dataset.motion=state;});
   }
   function play(state,duration){
     clearTimeout(timer);set(state);
