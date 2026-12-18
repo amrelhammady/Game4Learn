@@ -31,70 +31,120 @@
  <g id="bone-left-leg" clip-path="url(#leftLeg)" style="transform-box:view-box;transform-origin:165px 397px"><use xlink:href="#portrait"/></g>
  <g id="bone-right-leg" clip-path="url(#rightLeg)" style="transform-box:view-box;transform-origin:235px 398px"><use xlink:href="#portrait"/></g>
 </g>
+
 <style>
- #skeleton{transform-box:view-box;transform-origin:200px 310px}
- #bone-left-arm,#bone-right-arm,#bone-left-leg,#bone-right-leg{transform-box:view-box;will-change:transform}
- #motion-idle:target~#skeleton{animation:bodyIdle 2.8s ease-in-out infinite}
- #motion-idle:target~#skeleton #bone-left-arm{animation:armIdle 2.8s ease-in-out infinite}
- #motion-idle:target~#skeleton #bone-right-arm{animation:armIdleR 2.8s ease-in-out infinite}
- #motion-talk:target~#skeleton{animation:bodyTalk .34s ease-in-out infinite}
- #motion-talk:target~#skeleton #bone-left-arm,#motion-talk:target~#skeleton #bone-right-arm{animation:armTalk .34s ease-in-out infinite}
- #motion-wave:target~#skeleton #bone-left-arm{animation:armWave .48s ease-in-out 5}
- #motion-wave:target~#skeleton #bone-right-arm{animation:armCounter .48s ease-in-out 5}
- #motion-dance:target~#skeleton{animation:bodyDance .55s ease-in-out infinite}
- #motion-dance:target~#skeleton #bone-left-arm{animation:armDanceL .55s ease-in-out infinite}
- #motion-dance:target~#skeleton #bone-right-arm{animation:armDanceR .55s ease-in-out infinite}
- #motion-dance:target~#skeleton #bone-left-leg{animation:legDanceL .55s ease-in-out infinite}
- #motion-dance:target~#skeleton #bone-right-leg{animation:legDanceR .55s ease-in-out infinite}
- #motion-happy:target~#skeleton{animation:bodyHappy .62s ease-in-out 3}
- #motion-happy:target~#skeleton #bone-left-arm{animation:armHappyL .62s ease-in-out 3}
- #motion-happy:target~#skeleton #bone-right-arm{animation:armHappyR .62s ease-in-out 3}
- #motion-happy:target~#skeleton #bone-left-leg{animation:legHappy .62s ease-in-out 3}
- #motion-happy:target~#skeleton #bone-right-leg{animation:legHappy .62s ease-in-out 3 reverse}
- #motion-think:target~#skeleton{animation:bodyThink 1.15s ease-in-out infinite}
- #motion-think:target~#skeleton #bone-left-arm{animation:armThinkL 1.15s ease-in-out infinite}
- #motion-think:target~#skeleton #bone-right-arm{animation:armThinkR 1.15s ease-in-out infinite}
- #motion-celebrate:target~#skeleton{animation:bodyCelebrate .42s ease-in-out 5}
- #motion-celebrate:target~#skeleton #bone-left-arm{animation:armCelebrateL .42s ease-in-out 5}
- #motion-celebrate:target~#skeleton #bone-right-arm{animation:armCelebrateR .42s ease-in-out 5}
- #motion-celebrate:target~#skeleton #bone-left-leg{animation:legCelebrate .42s ease-in-out 5}
- #motion-celebrate:target~#skeleton #bone-right-leg{animation:legCelebrate .42s ease-in-out 5 reverse}
- #motion-sad:target~#skeleton{animation:bodySad 1.8s ease-in-out infinite}
- #motion-sad:target~#skeleton #bone-left-arm,#motion-sad:target~#skeleton #bone-right-arm{animation:armSad 1.8s ease-in-out infinite}
- #motion-explain:target~#skeleton #bone-right-arm{animation:armExplain .72s ease-in-out infinite}
- #motion-explain:target~#skeleton #bone-left-arm{animation:armExplainL .72s ease-in-out infinite}
- #motion-explain:target~#skeleton{animation:bodyExplain .72s ease-in-out infinite}
- #motion-sleep:target~#skeleton{animation:bodySleep 2.8s ease-in-out infinite}
- #motion-sleep:target~#skeleton #bone-left-arm,#motion-sleep:target~#skeleton #bone-right-arm{animation:armSleep 2.8s ease-in-out infinite}
- @keyframes bodyIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
- @keyframes bodyTalk{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-3px) scaleY(.99)}}
- @keyframes bodyDance{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
- @keyframes bodyHappy{0%,100%{transform:translateY(0)}35%{transform:translateY(-10px) rotate(-2deg)}70%{transform:translateY(-3px) rotate(2deg)}}
- @keyframes bodyThink{0%,100%{transform:rotate(0)}50%{transform:rotate(1.5deg)}}
- @keyframes bodyCelebrate{0%,100%{transform:translateY(0)}25%,70%{transform:translateY(-13px) rotate(-2deg)}50%{transform:translateY(-2px) rotate(2deg)}}
- @keyframes bodySad{0%,100%{transform:translateY(1px)}50%{transform:translateY(5px) rotate(-1deg)}}
- @keyframes bodyExplain{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
- @keyframes bodySleep{0%,100%{transform:translateY(2px)}50%{transform:translateY(6px) rotate(1deg)}}
- @keyframes armIdle{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}
- @keyframes armIdleR{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg)}}
- @keyframes armTalk{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}
- @keyframes armWave{0%,100%{transform:rotate(0)}25%{transform:rotate(-18deg)}50%{transform:rotate(8deg)}75%{transform:rotate(-14deg)}}
- @keyframes armCounter{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
- @keyframes armDanceL{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(16deg)}}
- @keyframes armDanceR{0%,100%{transform:rotate(15deg)}50%{transform:rotate(-15deg)}}
- @keyframes legDanceL{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(8deg)}}
- @keyframes legDanceR{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-7deg)}}
- @keyframes armHappyL{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-22deg)}}
- @keyframes armHappyR{0%,100%{transform:rotate(8deg)}50%{transform:rotate(22deg)}}
- @keyframes legHappy{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
- @keyframes armThinkL{0%,100%{transform:rotate(0)}50%{transform:rotate(10deg)}}
- @keyframes armThinkR{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg)}}
- @keyframes armCelebrateL{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-42deg)}}
- @keyframes armCelebrateR{0%,100%{transform:rotate(8deg)}50%{transform:rotate(42deg)}}
- @keyframes legCelebrate{0%,100%{transform:rotate(0)}50%{transform:rotate(10deg)}}
- @keyframes armSad{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
- @keyframes armExplain{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
- @keyframes armExplainL{0%,100%{transform:rotate(0)}50%{transform:rotate(6deg)}}
- @keyframes armSleep{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}
+ /* Soft, overlapping full-body motion: root, both arms and both legs each have their own pose. */
+ #skeleton{transform-box:view-box;transform-origin:200px 310px;will-change:transform}
+ #bone-left-arm,#bone-right-arm,#bone-left-leg,#bone-right-leg{transform-box:view-box;will-change:transform;backface-visibility:hidden}
+ /* IDLE: slow breathing, tiny counter-sway and relaxed balance. */
+ #motion-idle:target~#skeleton{animation:idleRoot 3.2s cubic-bezier(.45,0,.55,1) infinite}
+ #motion-idle:target~#skeleton #bone-left-arm{animation:idleArmL 3.2s ease-in-out infinite}
+ #motion-idle:target~#skeleton #bone-right-arm{animation:idleArmR 3.2s ease-in-out infinite}
+ #motion-idle:target~#skeleton #bone-left-leg{animation:idleLegL 3.2s ease-in-out infinite}
+ #motion-idle:target~#skeleton #bone-right-leg{animation:idleLegR 3.2s ease-in-out infinite}
+ /* TALK: small rhythmic body pulses with alternating explanatory hand beats. */
+ #motion-talk:target~#skeleton{animation:talkRoot .52s ease-in-out infinite}
+ #motion-talk:target~#skeleton #bone-left-arm{animation:talkArmL .78s ease-in-out infinite}
+ #motion-talk:target~#skeleton #bone-right-arm{animation:talkArmR .78s ease-in-out .18s infinite}
+ #motion-talk:target~#skeleton #bone-left-leg{animation:talkLegL 1.04s ease-in-out infinite}
+ #motion-talk:target~#skeleton #bone-right-leg{animation:talkLegR 1.04s ease-in-out infinite}
+ /* WAVE: clear raised-arm greeting, wrist-side swish and a friendly body lean. */
+ #motion-wave:target~#skeleton{animation:waveRoot 2.15s cubic-bezier(.2,.8,.2,1) 1}
+ #motion-wave:target~#skeleton #bone-left-arm{animation:waveArmL .48s cubic-bezier(.35,0,.25,1) 6}
+ #motion-wave:target~#skeleton #bone-right-arm{animation:waveArmR 1.1s ease-in-out 1}
+ #motion-wave:target~#skeleton #bone-left-leg{animation:waveLegL 1.1s ease-in-out 1}
+ #motion-wave:target~#skeleton #bone-right-leg{animation:waveLegR 1.1s ease-in-out 1}
+ /* DANCE: alternating steps, opposite arm swings, hip bounce and directional sway. */
+ #motion-dance:target~#skeleton{animation:danceRoot .72s cubic-bezier(.36,.05,.64,.95) infinite}
+ #motion-dance:target~#skeleton #bone-left-arm{animation:danceArmL .72s ease-in-out infinite}
+ #motion-dance:target~#skeleton #bone-right-arm{animation:danceArmR .72s ease-in-out infinite}
+ #motion-dance:target~#skeleton #bone-left-leg{animation:danceLegL .72s ease-in-out infinite}
+ #motion-dance:target~#skeleton #bone-right-leg{animation:danceLegR .72s ease-in-out infinite}
+ /* HAPPY: springy two-beat hops with open arms and alternating foot lifts. */
+ #motion-happy:target~#skeleton{animation:happyRoot .9s cubic-bezier(.2,.75,.25,1) 3}
+ #motion-happy:target~#skeleton #bone-left-arm{animation:happyArmL .9s ease-in-out 3}
+ #motion-happy:target~#skeleton #bone-right-arm{animation:happyArmR .9s ease-in-out 3}
+ #motion-happy:target~#skeleton #bone-left-leg{animation:happyLegL .9s ease-in-out 3}
+ #motion-happy:target~#skeleton #bone-right-leg{animation:happyLegR .9s ease-in-out 3}
+ /* THINK: thoughtful lean and hand movement, with a slow weight shift. */
+ #motion-think:target~#skeleton{animation:thinkRoot 2.1s ease-in-out infinite}
+ #motion-think:target~#skeleton #bone-left-arm{animation:thinkArmL 2.1s ease-in-out infinite}
+ #motion-think:target~#skeleton #bone-right-arm{animation:thinkArmR 2.1s ease-in-out infinite}
+ #motion-think:target~#skeleton #bone-left-leg{animation:thinkLegL 2.1s ease-in-out infinite}
+ #motion-think:target~#skeleton #bone-right-leg{animation:thinkLegR 2.1s ease-in-out infinite}
+ /* CELEBRATE: anticipation, high jump, raised arms, then a soft landing. */
+ #motion-celebrate:target~#skeleton{animation:celebrateRoot .82s cubic-bezier(.18,.75,.28,1) 3}
+ #motion-celebrate:target~#skeleton #bone-left-arm{animation:celebrateArmL .82s ease-in-out 3}
+ #motion-celebrate:target~#skeleton #bone-right-arm{animation:celebrateArmR .82s ease-in-out 3}
+ #motion-celebrate:target~#skeleton #bone-left-leg{animation:celebrateLegL .82s ease-in-out 3}
+ #motion-celebrate:target~#skeleton #bone-right-leg{animation:celebrateLegR .82s ease-in-out 3}
+ /* SAD: gentle slouch and low-energy movement. */
+ #motion-sad:target~#skeleton{animation:sadRoot 2.4s ease-in-out infinite}
+ #motion-sad:target~#skeleton #bone-left-arm{animation:sadArmL 2.4s ease-in-out infinite}
+ #motion-sad:target~#skeleton #bone-right-arm{animation:sadArmR 2.4s ease-in-out infinite}
+ #motion-sad:target~#skeleton #bone-left-leg{animation:sadLegL 2.4s ease-in-out infinite}
+ #motion-sad:target~#skeleton #bone-right-leg{animation:sadLegR 2.4s ease-in-out infinite}
+ /* EXPLAIN: alternate clear gestures with subtle torso follow-through and planted feet. */
+ #motion-explain:target~#skeleton{animation:explainRoot 1.35s ease-in-out infinite}
+ #motion-explain:target~#skeleton #bone-left-arm{animation:explainArmL 1.35s ease-in-out infinite}
+ #motion-explain:target~#skeleton #bone-right-arm{animation:explainArmR 1.35s ease-in-out infinite}
+ #motion-explain:target~#skeleton #bone-left-leg{animation:explainLegL 1.35s ease-in-out infinite}
+ #motion-explain:target~#skeleton #bone-right-leg{animation:explainLegR 1.35s ease-in-out infinite}
+ /* SLEEP: slow breathing, arms loose and a gentle side-to-side sway. */
+ #motion-sleep:target~#skeleton{animation:sleepRoot 4s ease-in-out infinite}
+ #motion-sleep:target~#skeleton #bone-left-arm{animation:sleepArmL 4s ease-in-out infinite}
+ #motion-sleep:target~#skeleton #bone-right-arm{animation:sleepArmR 4s ease-in-out infinite}
+ #motion-sleep:target~#skeleton #bone-left-leg{animation:sleepLegL 4s ease-in-out infinite}
+ #motion-sleep:target~#skeleton #bone-right-leg{animation:sleepLegR 4s ease-in-out infinite}
+ @keyframes idleRoot{0%,100%{transform:translateY(0) rotate(0) scale(1,1)}50%{transform:translateY(-5px) rotate(.4deg) scale(1.006,1.012)}}
+ @keyframes idleArmL{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(2.5deg)}}
+ @keyframes idleArmR{0%,100%{transform:rotate(1deg)}50%{transform:rotate(-2deg)}}
+ @keyframes idleLegL{0%,100%{transform:rotate(0)}50%{transform:rotate(1deg)}}
+ @keyframes idleLegR{0%,100%{transform:rotate(0)}50%{transform:rotate(-1deg)}}
+ @keyframes talkRoot{0%,100%{transform:translateY(0) scale(1,1)}45%{transform:translateY(-2px) scale(1.012,.992)}}
+ @keyframes talkArmL{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(-11deg) translateY(-2px)}}
+ @keyframes talkArmR{0%,100%{transform:rotate(2deg)}50%{transform:rotate(12deg) translateY(-2px)}}
+ @keyframes talkLegL{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg)}}
+ @keyframes talkLegR{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}
+ @keyframes waveRoot{0%,100%{transform:translateY(0) rotate(0)}18%{transform:translateY(-3px) rotate(-3deg)}38%{transform:translateY(-1px) rotate(-1deg)}}
+ @keyframes waveArmL{0%,100%{transform:rotate(-4deg)}20%{transform:rotate(-38deg) translateY(-2px)}40%{transform:rotate(-18deg)}60%{transform:rotate(-42deg) translateY(-2px)}80%{transform:rotate(-17deg)}}
+ @keyframes waveArmR{0%,100%{transform:rotate(0)}45%{transform:rotate(7deg)}}
+ @keyframes waveLegL{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}
+ @keyframes waveLegR{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}
+ @keyframes danceRoot{0%,100%{transform:translate(0,0) rotate(-3deg) scale(1,1)}25%{transform:translate(-4px,-8px) rotate(3deg) scale(1.025,.975)}50%{transform:translate(3px,0) rotate(-3deg) scale(.985,1.02)}75%{transform:translate(4px,-7px) rotate(4deg) scale(1.02,.98)}}
+ @keyframes danceArmL{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(24deg) translateY(-3px)}}
+ @keyframes danceArmR{0%,100%{transform:rotate(18deg)}50%{transform:rotate(-25deg) translateY(-3px)}}
+ @keyframes danceLegL{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(13deg) translateY(-2px)}}
+ @keyframes danceLegR{0%,100%{transform:rotate(11deg)}50%{transform:rotate(-13deg) translateY(-2px)}}
+ @keyframes happyRoot{0%,100%{transform:translateY(0) scale(1,1)}18%{transform:translateY(3px) scale(1.035,.94)}42%{transform:translateY(-15px) scale(.98,1.055)}68%{transform:translateY(-3px) scale(1.015,.99)}}
+ @keyframes happyArmL{0%,100%{transform:rotate(-8deg)}42%{transform:rotate(-34deg) translateY(-3px)}68%{transform:rotate(-18deg)}}
+ @keyframes happyArmR{0%,100%{transform:rotate(8deg)}42%{transform:rotate(34deg) translateY(-3px)}68%{transform:rotate(18deg)}}
+ @keyframes happyLegL{0%,100%{transform:rotate(0)}42%{transform:rotate(-9deg)}68%{transform:rotate(4deg)}}
+ @keyframes happyLegR{0%,100%{transform:rotate(0)}42%{transform:rotate(9deg)}68%{transform:rotate(-4deg)}}
+ @keyframes thinkRoot{0%,100%{transform:translate(0,0) rotate(0)}35%{transform:translate(3px,0) rotate(2deg)}68%{transform:translate(1px,1px) rotate(1deg)}}
+ @keyframes thinkArmL{0%,100%{transform:rotate(0)}35%{transform:rotate(-13deg)}68%{transform:rotate(-7deg)}}
+ @keyframes thinkArmR{0%,100%{transform:rotate(0)}35%{transform:rotate(17deg) translateY(-2px)}68%{transform:rotate(10deg)}}
+ @keyframes thinkLegL{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg)}}
+ @keyframes thinkLegR{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}
+ @keyframes celebrateRoot{0%,100%{transform:translateY(0) scale(1,1)}16%{transform:translateY(4px) scale(1.05,.92)}42%{transform:translateY(-20px) scale(.97,1.08)}66%{transform:translateY(-5px) scale(1.025,.98)}82%{transform:translateY(0) scale(1,1)}}
+ @keyframes celebrateArmL{0%,100%{transform:rotate(-5deg)}16%,66%{transform:rotate(-48deg)}42%{transform:rotate(-58deg) translateY(-3px)}}
+ @keyframes celebrateArmR{0%,100%{transform:rotate(5deg)}16%,66%{transform:rotate(48deg)}42%{transform:rotate(58deg) translateY(-3px)}}
+ @keyframes celebrateLegL{0%,100%{transform:rotate(0)}42%{transform:rotate(-13deg)}66%{transform:rotate(5deg)}}
+ @keyframes celebrateLegR{0%,100%{transform:rotate(0)}42%{transform:rotate(13deg)}66%{transform:rotate(-5deg)}}
+ @keyframes sadRoot{0%,100%{transform:translateY(2px) rotate(1deg) scale(1,.99)}50%{transform:translateY(6px) rotate(-1deg) scale(.99,.985)}}
+ @keyframes sadArmL{0%,100%{transform:rotate(5deg)}50%{transform:rotate(10deg)}}
+ @keyframes sadArmR{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(-10deg)}}
+ @keyframes sadLegL{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg)}}
+ @keyframes sadLegR{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}
+ @keyframes explainRoot{0%,100%{transform:translateY(0) rotate(-1deg)}45%{transform:translateY(-2px) rotate(1deg)}}
+ @keyframes explainArmL{0%,100%{transform:rotate(0)}25%{transform:rotate(-18deg)}55%{transform:rotate(-4deg)}}
+ @keyframes explainArmR{0%,100%{transform:rotate(0)}25%{transform:rotate(13deg)}55%{transform:rotate(22deg)}80%{transform:rotate(3deg)}}
+ @keyframes explainLegL{0%,100%{transform:rotate(0)}50%{transform:rotate(1deg)}}
+ @keyframes explainLegR{0%,100%{transform:rotate(0)}50%{transform:rotate(-1deg)}}
+ @keyframes sleepRoot{0%,100%{transform:translateY(2px) rotate(-.5deg) scale(1,1)}50%{transform:translateY(6px) rotate(.5deg) scale(1.008,.992)}}
+ @keyframes sleepArmL{0%,100%{transform:rotate(2deg)}50%{transform:rotate(5deg)}}
+ @keyframes sleepArmR{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(-5deg)}}
+ @keyframes sleepLegL{0%,100%{transform:rotate(0)}50%{transform:rotate(1deg)}}
+ @keyframes sleepLegR{0%,100%{transform:rotate(0)}50%{transform:rotate(-1deg)}}
  @media(prefers-reduced-motion:reduce){#skeleton,#skeleton *{animation:none!important}}
 </style></svg>
