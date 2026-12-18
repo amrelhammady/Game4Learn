@@ -12,7 +12,7 @@ h1{font-size:clamp(26px,4vw,38px);margin:24px 0 6px}.intro{margin:0 0 20px;color
 .card{background:#fffdf8;border:2px solid white;border-radius:22px;padding:18px;box-shadow:0 12px 30px #18365318}
 #avatarStage{height:430px;min-height:330px;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#ffffff 0,#edf5ed 58%,#d8e7e4 100%);position:relative}
 #avatarStage{display:flex;align-items:center;justify-content:center}
-#characterArt{height:100%;width:100%;object-fit:contain;display:block;position:relative;z-index:1;transition:transform .18s ease}#boneCanvas{width:100%;height:100%;display:block;position:relative;z-index:1}#boneCanvas[hidden]{display:none}
+#characterArt{height:100%;width:100%;object-fit:contain;display:block;position:relative;z-index:1;transition:transform .18s ease}#boneCanvas{width:100%;height:100%;display:block;position:relative;z-index:1}#boneCanvas[hidden]{display:none}#svgRig{width:100%;height:100%;display:flex;align-items:center;justify-content:center}#svgRig[hidden]{display:none}#svgRig svg{display:block;width:100%;height:100%;max-width:100%;max-height:100%;}
 #boneCanvas{width:100%;height:100%;display:block;position:relative;z-index:1}
 
 #characterArt.motion-idle{animation:motionIdle 1.8s ease-in-out infinite}
@@ -53,7 +53,7 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
  <div class="layout">
   <section class="card">
    <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Original articulated character</b><span class="pill">2D motion preview</span></div>
-   <div id="avatarStage" aria-label="Questorya character animation preview"><canvas id="boneCanvas" aria-label="Omar skeletal animation" hidden></canvas><img id="characterArt" alt="Questorya character"><span class="stage-glow" aria-hidden="true"></span></div>
+   <div id="avatarStage" aria-label="Questorya character animation preview"><canvas id="boneCanvas" aria-label="Omar skeletal animation" hidden></canvas><div id="svgRig" hidden aria-label="Articulated character animation"></div><img id="characterArt" alt="Questorya character"><span class="stage-glow" aria-hidden="true"></span></div>
    <p class="note" style="margin-top:10px">Every hero now uses an articulated 2D rig: independently moving head, torso, shoulders, elbows, wrists, hips and legs. Each character keeps their original artwork and proportions.</p>
    <div class="avatar-gallery" id="avatarGallery" aria-label="All Questorya characters">
     <button class="avatar-tile active" type="button" data-character="omar"><img src="assets/avatar-omar.png?v=questorya-originals-20261218b" alt="Omar"><span>Omar</span></button>
@@ -115,17 +115,33 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
 <script>
 const art=document.getElementById('characterArt');
 const canvas=document.getElementById('boneCanvas');
+const svgRig=document.getElementById('svgRig');
+const svgRigCache={};
 const stage=document.getElementById('avatarStage');
 const status=document.getElementById('status');
 const choice=document.getElementById('avatarChoice');
 const ctx=canvas.getContext('2d');
 let activeMotion='idle', selected='omar', raf=0, startTime=performance.now(), sprites={}, rigReady=false;
 const names={omar:'Omar',laila:'Laila',youssef:'Youssef',nour:'Nour'};
-const motions=['idle','wave','dance','happy','celebrate','think','explain','sad','sleep','saidi','belly','disco','hiphop','robot','silly','victorydance','ballet','jump','clap','highfive','kiss','laugh','shocked','shrug','point','walk','run','know','correct','wrong','encourage'];
-const labels={idle:'breathing',wave:'waving hello',dance:'dancing',happy:'hopping happily',celebrate:'celebrating',think:'thinking',explain:'explaining',sad:'a gentle sad pose',sleep:'sleeping',saidi:'egyptian saidi',belly:'belly dance',disco:'disco dance',hiphop:'hip-hop',robot:'robot dance',silly:'silly dance',victorydance:'victory dance',ballet:'ballet',jump:'jump',clap:'clap',highfive:'high five',kiss:'blow a kiss',laugh:'laugh',shocked:'shocked',shrug:'shrug',point:'point at screen',walk:'walk in place',run:'run in place',know:'i know!',correct:'correct answer',wrong:'wrong answer',encourage:'encouragement'};
+const motions=['idle','talk','wave','dance','happy','celebrate','think','explain','sad','sleep','saidi','belly','disco','hiphop','robot','silly','victorydance','ballet','jump','clap','highfive','kiss','laugh','shocked','shrug','point','walk','run','know','correct','wrong','encourage'];
+const labels={idle:'breathing',talk:'talking and gesturing',wave:'waving hello',dance:'dancing',happy:'hopping happily',celebrate:'celebrating',think:'thinking',explain:'explaining',sad:'a gentle sad pose',sleep:'sleeping',saidi:'egyptian saidi',belly:'belly dance',disco:'disco dance',hiphop:'hip-hop',robot:'robot dance',silly:'silly dance',victorydance:'victory dance',ballet:'ballet',jump:'jump',clap:'clap',highfive:'high five',kiss:'blow a kiss',laugh:'laugh',shocked:'shocked',shrug:'shrug',point:'point at screen',walk:'walk in place',run:'run in place',know:'i know!',correct:'correct answer',wrong:'wrong answer',encourage:'encouragement'};
 const spriteIds=['img_leg_left','img_leg_right','img_upper_arm_left','img_upper_arm_right','img_forearm_left','img_forearm_right','img_torso','img_head'];
 function setStatus(s){status.textContent=s}
-function showBoneStage(show){canvas.hidden=!show;art.style.display=show?'none':'block'}
+function showBoneStage(show){canvas.hidden=!show;svgRig.hidden=true;svgRig.replaceChildren();art.style.display=show?'none':'block'}
+async function showSvgMotion(name,motion){
+ if(!svgRigCache[name]){
+  const response=await fetch('assets/avatar-'+name+'-rig.svg?v=rig-inline-20261218a',{cache:'no-store'});
+  if(!response.ok)throw new Error(names[name]+' rig failed to load ('+response.status+').');
+  svgRigCache[name]=await response.text();
+ }
+ const doc=new DOMParser().parseFromString(svgRigCache[name],'image/svg+xml');
+ const root=doc.documentElement;
+ if(root.localName!=='svg'||doc.querySelector('parsererror'))throw new Error(names[name]+' rig SVG is invalid.');
+ root.setAttribute('class','motion-'+motion);
+ root.setAttribute('width','100%');root.setAttribute('height','100%');root.setAttribute('preserveAspectRatio','xMidYMid meet');
+ svgRig.replaceChildren(document.importNode(root,true));
+ canvas.hidden=true;art.style.display='none';svgRig.hidden=false;
+}
 function loadImage(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src})}
 async function ensureRig(){
  if(rigReady)return;
@@ -158,6 +174,7 @@ function renderFrame(now){
  let bob=0,tilt=0,la=0,ra=0,lf=0,rf=0,ll=0,rl=0,head=0;
  switch(activeMotion){
  case'idle':bob=2*s(t*2.4);la=-.04*s(t*1.8);ra=.04*s(t*1.8);head=.012*s(t*1.4);break;
+ case'talk':bob=2*s(t*4);ra=-.25+.35*s(t*4);rf=-.12+.2*s(t*4);la=.12*s(t*3);head=.018*s(t*5);break;
  case'wave':bob=2*s(t*3);ra=-.95+.18*s(t*7);rf=-.35+.28*s(t*7);la=.12;break;
  case'dance':bob=9*Math.abs(s(t*5));tilt=.11*s(t*5);la=.38*s(t*5);ra=-.38*s(t*5);lf=.18*s(t*5);rf=-.18*s(t*5);ll=.12*s(t*5);rl=-.12*s(t*5);break;
  case'happy':bob=15*Math.max(0,s(t*5));la=-.35;ra=.35;ll=-.08;rl=.08;break;
@@ -209,17 +226,15 @@ async function loadCharacter(name){
   try{await ensureRig();setStatus('Omar’s head, torso, arms and legs are animated on separate 2D pivots.');}
   catch(e){showBoneStage(false);art.src='assets/avatar-omar.png';setStatus('Rig error: '+e.message)}
  }else{
-  showBoneStage(false);
-  art.src='assets/avatar-'+name+'-rig.svg#motion-'+activeMotion;
-  art.alt=names[name]+' — articulated Questorya character';
-  setStatus(names[name]+' is ready — head, arms, elbows, wrists and legs move independently.');
+  try{await showSvgMotion(name,activeMotion);setStatus(names[name]+' is ready — independently articulated head, torso, upper arms, forearms, hands, thighs, lower legs and feet.');}
+  catch(e){showBoneStage(false);art.src='assets/avatar-'+name+'.png';setStatus('Rig error: '+e.message);}
  }
 }
 async function playMotion(motion){
  if(!motions.includes(motion))motion='idle';activeMotion=motion;startTime=performance.now();
  document.querySelectorAll('[data-motion]').forEach(b=>b.classList.toggle('active',b.dataset.motion===motion));
  if(selected==='omar'){try{await ensureRig();showBoneStage(true);setStatus('Playing '+labels[motion]+' — separate arms, legs, torso and head.')}catch(e){setStatus('Animation error: '+e.message)}}
- else {showBoneStage(false);art.src='assets/avatar-'+selected+'-rig.svg#motion-'+motion;setStatus('Playing '+labels[motion]+' — articulated '+names[selected]+' rig.');}
+ else {try{await showSvgMotion(selected,motion);setStatus('Playing '+labels[motion]+' — articulated '+names[selected]+' rig.')}catch(e){setStatus('Animation error: '+e.message)}}
 }
 choice.addEventListener('change',()=>loadCharacter(choice.value));
 document.getElementById('avatarGallery').addEventListener('click',e=>{const t=e.target.closest('[data-character]');if(t)loadCharacter(t.dataset.character)});
