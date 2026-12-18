@@ -139,6 +139,67 @@ app.post('/api/assistant/chat',express.json({limit:'24kb'}),async(req,res)=>{
     res.status(status).json({code:e.message||'ASSISTANT_FAILED'});
   }
 });
+
+const avatarMotionLastRequest = new Map();
+function clampMotionNumber(value,min,max,fallback=0){
+  const n=Number(value);
+  return Number.isFinite(n)?Math.max(min,Math.min(max,n)):fallback;
+}
+app.post('/api/avatar/motion',express.json({limit:'4kb'}),async(req,res)=>{
+  res.setHeader('Cache-Control','no-store');
+  try{
+    const user=await requireStudentAssistantUser(req);
+    const instruction=String(req.body?.instruction||'').replace(/[\\u0000-\\u001f]/g,' ').trim().slice(0,360);
+    if(!instruction)return res.status(400).json({code:'MOTION_INSTRUCTION_REQUIRED'});
+    const now=Date.now(),last=avatarMotionLastRequest.get(user.id)||0;
+    if(now-last<2200)return res.status(429).json({code:'TRY_AGAIN_SOON'});
+    avatarMotionLastRequest.set(user.id,now);
+    const system='You are Questorya, a safe character motion director for a child-friendly 2D mascot. Convert the user instruction into a short, natural, physically plausible animation. Return ONLY valid JSON, no markdown, exactly: {"duration":1800,"keyframes":[{"at":0,"joints":{"rootX":0,"rootY":0,"rootRotate":0,"leftShoulder":0,"leftElbow":0,"rightShoulder":0,"rightElbow":0,"leftHip":0,"leftKnee":0,"rightHip":0,"rightKnee":0}}, ...]}. Include 2 to 5 keyframes, first at 0 and last at duration. Use degrees for rotations. Root translations are SVG pixels. Keep shoulder angles within -85..85, elbow 0..135, hip -50..50, knee 0..110, rootX/rootY -10..10, rootRotate -12..12. Keep actions gentle and safe: no violence, dangerous stunts, weapons, frightening poses, or sexualized movement. If asked for unsafe action, reinterpret as a harmless playful gesture. Keep the character generally in place. Use 900..3500 ms duration. Include all joint keys in every frame. Make motion expressive and responsive to the exact instruction.';
+    const userPrompt='Create the movement plan for this order: '+instruction;
+    let raw='';
+    if(process.env.GEMINI_API_KEY){
+      const model=process.env.GEMINI_MODEL||'gemini-3.5-flash-lite';
+      const upstream=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{
+        method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':process.env.GEMINI_API_KEY},
+        body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:[{role:'user',parts:[{text:userPrompt}]}],generationConfig:{maxOutputTokens:420,temperature:0.25,responseMimeType:'application/json'}}),
+        signal:AbortSignal.timeout(30000)
+      });
+      if(!upstream.ok){const detail=await upstream.text().catch(()=> '');console.error('Gemini avatar motion error',upstream.status,detail.slice(0,350));throw Object.assign(new Error('AI_PROVIDER_ERROR'),{status:upstream.status===429?429:502});}
+      const payload=await upstream.json();raw=(payload?.candidates||[]).map(x=>(x.content?.parts||[]).map(p=>p.text||'').join('')).join('').trim();
+    }else{
+      const payload=await (await cloudflareAI('@cf/google/gemma-4-26b-a4b-it',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({messages:[{role:'system',content:system},{role:'user',content:userPrompt}],max_tokens:420,temperature:0.25,stream:false})
+      })).json();
+      raw=extractModelText(payload?.result||payload);
+    }
+    let plan;
+    try{plan=JSON.parse(raw)}catch{
+      const start=raw.indexOf('{'),end=raw.lastIndexOf('}');
+      if(start<0||end<=start)throw Object.assign(new Error('MOTION_PLAN_INVALID'),{status:502});
+      plan=JSON.parse(raw.slice(start,end+1));
+    }
+    const duration=Math.round(clampMotionNumber(plan.duration,900,3500,1800));
+    const ranges={
+      rootX:[-10,10],rootY:[-10,10],rootRotate:[-12,12],
+      leftShoulder:[-85,85],leftElbow:[0,135],rightShoulder:[-85,85],rightElbow:[0,135],
+      leftHip:[-50,50],leftKnee:[0,110],rightHip:[-50,50],rightKnee:[0,110]
+    };
+    if(!Array.isArray(plan.keyframes)||plan.keyframes.length<2)throw Object.assign(new Error('MOTION_PLAN_INVALID'),{status:502});
+    const keyframes=plan.keyframes.slice(0,5).map((frame,index)=>{
+      const joints={};
+      for(const [key,range] of Object.entries(ranges))joints[key]=clampMotionNumber(frame?.joints?.[key],range[0],range[1],0);
+      return {at:Math.round(clampMotionNumber(frame?.at,0,duration,index===0?0:duration)),joints};
+    }).sort((a,b)=>a.at-b.at);
+    keyframes[0].at=0;keyframes[keyframes.length-1].at=duration;
+    res.json({ok:true,duration,keyframes});
+  }catch(e){
+    const status=e.status||500;
+    console.error('Avatar motion request failed',status,e.message);
+    res.status(status).json({code:e.message||'AVATAR_MOTION_FAILED'});
+  }
+});
+
 app.post('/api/art/analyze',express.json({limit:'9mb'}),async(req,res)=>{
   res.setHeader('Cache-Control','no-store');
   try{
