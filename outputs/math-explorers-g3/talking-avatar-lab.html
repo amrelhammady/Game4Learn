@@ -97,7 +97,7 @@ choice.addEventListener('change',()=>loadCharacter(choice.value));
 document.getElementById('avatarGallery').addEventListener('click',event=>{const tile=event.target.closest('[data-character]');if(tile)loadCharacter(tile.dataset.character);});
 document.querySelectorAll('.avatar-tile img').forEach(img=>img.addEventListener('error',()=>{const name=img.alt.toLowerCase();img.src='assets/avatar-'+name+'-rig.svg#motion-idle';},{once:true}));
 document.getElementById('motionGrid').addEventListener('click',event=>{const button=event.target.closest('[data-motion]');if(button)playMotion(button.dataset.motion);});
-document.getElementById('randomMotion').addEventListener('click',()=>playMotion(motions[Math.floor(Math.random()*motions.length-1)+1]));
+document.getElementById('randomMotion').addEventListener('click',()=>playMotion(motions[Math.floor(Math.random()*motions.length)]));
 document.getElementById('stopMotion').addEventListener('click',()=>{clearTimeout(resetTimer);playMotion('idle');});
 loadCharacter(choice.value);
 </script>
