@@ -27,7 +27,9 @@
  @keyframes qSleep{0%,100%{transform:translateY(2px) rotate(0) scale(1);filter:brightness(.88)}50%{transform:translateY(7px) rotate(2deg) scale(.97);filter:brightness(.78)}}
  @media(prefers-reduced-motion:reduce){#homeAvatar[class*="avatar-motion-"],#companionAvatar[class*="avatar-motion-"],#companionPanelAvatar[class*="avatar-motion-"]{animation:none!important;transition:none!important}}
  `;
- css += "\n #homeAvatar[src*='-rig.svg'][class*='avatar-motion-'],#companionAvatar[src*='-rig.svg'][class*='avatar-motion-'],#companionPanelAvatar[src*='-rig.svg'][class*='avatar-motion-']{animation:none!important;filter:none!important}";
+ // Keep the whole character visibly animated as well as its SVG joints.
+ // The static portrait is the SVG's source artwork; disabling the outer motion
+ // made it appear as though the original picture was covering the animation.
  const style=document.createElement('style');style.id='questorya-avatar-motion-styles';style.textContent=css;document.head.append(style);
  function apply(el,s){
   if(!el)return;
