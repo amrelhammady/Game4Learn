@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Questorya · Talking Avatar Lab</title>
+<title>Questorya · Character Animation Lab</title>
 <style>
 :root{color-scheme:light;--navy:#183653;--gold:#f6bd4b;--paper:#fffaf0;--teal:#38a99b}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#d8eeee,#fff1d3);font:16px/1.5 system-ui,sans-serif;color:var(--navy);min-height:100vh}
@@ -17,22 +17,22 @@ h1{font-size:clamp(26px,4vw,38px);margin:24px 0 6px}.intro{margin:0 0 20px;color
 #mouth:after{content:"";position:absolute;left:25%;right:25%;bottom:1px;height:2px;border-radius:50%;background:#ef9a9c;opacity:.8}
 #avatarStage.speaking #mouth{opacity:.96;box-shadow:0 0 4px #5b241f55}
 #avatarStage .stage-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,#fff9 0,transparent 60%);pointer-events:none}
-.avatar-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.avatar-tile{border:2px solid #dce8df;border-radius:14px;background:#fff;padding:7px 5px;color:var(--navy);font-weight:900;cursor:pointer}.avatar-tile.active{border-color:#e9a72e;background:#fff1c8;box-shadow:0 0 0 2px #f4c65a55}.avatar-tile img{display:block;width:100%;height:104px;object-fit:contain}.avatar-tile span{display:block;font-size:13px}.controls{display:grid;gap:12px}.field{display:grid;gap:5px;font-weight:800}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:2px solid #d9e4df;border-radius:12px;font:inherit;color:var(--navy);background:white}
+.avatar-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.avatar-tile{border:2px solid #dce8df;border-radius:14px;background:#fff;padding:7px 5px;color:var(--navy);font-weight:900;cursor:pointer}.avatar-tile.active{border-color:#e9a72e;background:#fff1c8;box-shadow:0 0 0 2px #f4c65a55}.avatar-tile img{display:block;width:100%;height:104px;object-fit:contain}.avatar-tile span{display:block;font-size:13px}.controls{display:grid;gap:12px}.motion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.motion-grid .btn{min-height:48px;padding:9px 10px;font-size:14px}.motion-grid .btn.active{outline:3px solid #f2c65a;background:linear-gradient(#ffe08b,#f6bd4b);color:#563912}.field{display:grid;gap:5px;font-weight:800}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:2px solid #d9e4df;border-radius:12px;font:inherit;color:var(--navy);background:white}
 textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:900;background:linear-gradient(#ffe08b,#f6bd4b);color:#563912;cursor:pointer}.btn.secondary{background:#e5f1f2;color:#24485b}.btn:disabled{opacity:.5;cursor:wait}
 .note{font-size:13px;color:#607487;margin:0}.status{min-height:24px;font-weight:800;color:#247568}.pill{display:inline-flex;background:#e8f6ef;color:#28634f;border-radius:30px;padding:4px 10px;font-size:12px;font-weight:900}
-@media(max-width:760px){.layout{grid-template-columns:1fr}#avatarStage{height:390px}.avatar-tile img{height:82px}}
+@media(max-width:760px){.layout{grid-template-columns:1fr}#avatarStage{height:390px}.avatar-tile img{height:82px}.motion-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <main>
- <div class="top"><div class="brand">🇪🇬 Questorya <span>Talking Avatar Lab</span></div><a class="back" href="index.html">← Back to Questorya</a></div>
- <h1>Meet your Questorya characters</h1>
- <p class="intro">This lab uses the original Questorya character artwork with face-aligned speech animation.</p>
+ <div class="top"><div class="brand">🇪🇬 Questorya <span>Character Animation Lab</span></div><a class="back" href="index.html">← Back to Questorya</a></div>
+ <h1>Bring your Questorya heroes to life</h1>
+ <p class="intro">Choose an original character, then try full-body articulated animations. These motions run locally in your browser.</p>
  <div class="layout">
   <section class="card">
-   <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Original Questorya character</b><span class="pill">Runs in your browser</span></div>
-   <div id="avatarStage" aria-label="Questorya original character preview"><img id="characterArt" alt="Omar, Questorya character"><span id="mouth" aria-hidden="true"></span><span class="stage-glow" aria-hidden="true"></span></div>
-   <p class="note" style="margin-top:10px">These are the original Questorya character portraits: Omar, Laila, Youssef and Nour. Select any character below.</p>
+   <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Original articulated character</b><span class="pill">No API key · No GPU · Free</span></div>
+   <div id="avatarStage" aria-label="Animated Questorya character preview"><img id="characterArt" alt="Omar, Questorya character"><span class="stage-glow" aria-hidden="true"></span></div>
+   <p class="note" style="margin-top:10px">Original artwork is preserved and animated through separate body, arm, hand and leg joints. Select a hero below.</p>
    <div class="avatar-gallery" id="avatarGallery" aria-label="All Questorya characters">
     <button class="avatar-tile active" type="button" data-character="omar"><img src="assets/avatar-omar.png?v=questorya-originals-20261218b" alt="Omar"><span>Omar</span></button>
     <button class="avatar-tile" type="button" data-character="laila"><img src="assets/avatar-laila.png?v=questorya-originals-20261218b" alt="Laila"><span>Laila</span></button>
@@ -42,25 +42,26 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
   </section>
   <section class="card">
    <div class="controls">
-    <label class="field">Choose a test character
-     <select id="avatarChoice"><option value="omar" selected>Omar</option><option value="laila">Laila</option><option value="youssef">Youssef</option><option value="nour">Nour</option></select>
-    </label>
-    <label class="field">Text for the avatar to say
-     <textarea id="speechText">Hello! I'm Questy. Welcome to our learning adventure. Let's solve a fun math challenge together!</textarea>
-    </label>
-    <label class="field">Speech language
-     <select id="speechLanguage"><option value="en">English</option><option value="ar-EG">Arabic (Egyptian)</option><option value="ar-SA">Arabic (Modern Standard)</option></select>
-    </label>
-    <label class="field">Voice
-     <select id="voiceChoice"><option value="ara">Ara · warm</option><option value="eve">Eve · energetic</option><option value="rex">Rex · confident</option><option value="sal">Sal · balanced</option><option value="leo">Leo · authoritative</option></select>
-    </label>
-    <p class="note">Uses multilingual speech generation with text normalization. For names or unusual words, type the pronunciation you want spoken. No Puter login.</p>
-    <div class="row">
-     <button class="btn" id="speakBtn" disabled>▶ Speak & animate</button>
-     <button class="btn secondary" id="stopBtn" disabled>■ Stop</button>
+    <b>Choose an animation</b>
+    <p class="note">Each character has independent idle, greeting, dance, thinking and celebration movements.</p>
+    <div class="motion-grid" id="motionGrid">
+     <button class="btn secondary" data-motion="idle">🌿 Idle / Breathe</button>
+     <button class="btn secondary" data-motion="talk">💬 Talk / Gesture</button>
+     <button class="btn secondary" data-motion="wave">👋 Wave hello</button>
+     <button class="btn secondary" data-motion="dance">💃 Dance</button>
+     <button class="btn secondary" data-motion="happy">😄 Happy hop</button>
+     <button class="btn secondary" data-motion="celebrate">🎉 Celebrate</button>
+     <button class="btn secondary" data-motion="think">🤔 Think</button>
+     <button class="btn secondary" data-motion="explain">👉 Explain</button>
+     <button class="btn secondary" data-motion="sad">🥺 Sad</button>
+     <button class="btn secondary" data-motion="sleep">😴 Sleep</button>
     </div>
-    <div class="status" id="status" role="status">Loading original Questorya character…</div>
-    <p class="note">No microphone is used. Your text is sent to the Questorya TEST server for speech generation; audio playback and mouth animation run in your browser.</p>
+    <div class="row">
+     <button class="btn" id="randomMotion">✨ Surprise me</button>
+     <button class="btn secondary" id="stopMotion">■ Stop / Reset</button>
+    </div>
+    <div class="status" id="status" role="status">Omar is ready.</div>
+    <p class="note">Animations use the original Questorya illustrations, separated into articulated SVG body parts. Nothing is uploaded; motion runs on this device.</p>
    </div>
   </section>
  </div>
@@ -68,114 +69,36 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
 <script>
 const stage=document.getElementById('avatarStage');
 const art=document.getElementById('characterArt');
-const mouth=document.getElementById('mouth');
 const status=document.getElementById('status');
-const speakBtn=document.getElementById('speakBtn');
-const stopBtn=document.getElementById('stopBtn');
 const choice=document.getElementById('avatarChoice');
-let audio=null,audioContext=null,analyser=null,source=null,raf=0,busy=false,objectUrl=null;
-const setStatus=t=>status.textContent=t;
-const avatarFiles={omar:'avatar-omar.png',laila:'avatar-laila.png',youssef:'avatar-youssef.png',nour:'avatar-nour.png'};
-const avatarRigFiles={omar:'avatar-omar-rig.svg',laila:'avatar-laila-rig.svg',youssef:'avatar-youssef-rig.svg',nour:'avatar-nour-rig.svg'};
-function characterSrc(name,motion='idle'){return 'assets/'+(avatarFiles[name]||avatarFiles.omar);}
-function showRigFallback(){const name=choice.value||'omar';if(art.dataset.fallback!=='rig'){art.dataset.fallback='rig';art.src='assets/'+(avatarRigFiles[name]||avatarRigFiles.omar)+'#motion-idle';setStatus('Showing the original character artwork as a fallback.');}}
+const motions=['idle','talk','wave','dance','happy','celebrate','think','explain','sad','sleep'];
+let activeMotion='idle',resetTimer=0;
+const names={omar:'Omar',laila:'Laila',youssef:'Youssef',nour:'Nour'};
+function setStatus(message){status.textContent=message;}
 function loadCharacter(name){
- stopSpeech();
- art.dataset.fallback='redesign';
- art.src=characterSrc(name);
- art.alt=name.charAt(0).toUpperCase()+name.slice(1)+' — original Questorya character';
- // Omar's mouth sits just right of the portrait center. Nudge the overlay right
- // by a small amount while keeping it at the same face-height position.
- mouth.style.left=(name==='omar'?'51.5%':'50%');
- mouth.style.top=(name==='omar'?'32.5%':'32.5%');
- document.querySelectorAll('.avatar-tile').forEach(tile=>tile.classList.toggle('active',tile.dataset.character===name));
+ if(!names[name])name='omar';
  choice.value=name;
- mouth.style.setProperty('--mouth-open','.18');
- setStatus(name.charAt(0).toUpperCase()+name.slice(1)+' is ready.');
+ art.onerror=()=>{art.onerror=null;art.src='assets/avatar-'+name+'.png';setStatus('Showing the original portrait while its rig reloads.');};
+ art.src='assets/avatar-'+name+'-rig.svg#motion-'+activeMotion;
+ art.alt=names[name]+' — original Questorya animated character';
+ document.querySelectorAll('.avatar-tile').forEach(tile=>tile.classList.toggle('active',tile.dataset.character===name));
+ setStatus(names[name]+' is ready. Choose a movement.');
+}
+function playMotion(motion){
+ if(!motions.includes(motion))motion='idle';
+ activeMotion=motion;clearTimeout(resetTimer);
+ loadCharacter(choice.value);
+ document.querySelectorAll('[data-motion]').forEach(button=>button.classList.toggle('active',button.dataset.motion===motion));
+ const labels={idle:'breathing and balancing',talk:'talking with hand gestures',wave:'waving hello',dance:'dancing',happy:'doing a happy hop',celebrate:'celebrating',think:'thinking',explain:'explaining with gestures',sad:'looking sad',sleep:'sleeping'};
+ setStatus(names[choice.value]+' is '+labels[motion]+'.');
+ if(['wave','happy','celebrate'].includes(motion))resetTimer=setTimeout(()=>playMotion('idle'),2600);
 }
 choice.addEventListener('change',()=>loadCharacter(choice.value));
 document.getElementById('avatarGallery').addEventListener('click',event=>{const tile=event.target.closest('[data-character]');if(tile)loadCharacter(tile.dataset.character);});
-document.querySelectorAll('.avatar-tile img').forEach(img=>{img.addEventListener('error',()=>{const name=img.alt.toLowerCase();img.src='assets/avatar-'+name+'-rig.svg#motion-idle';},{once:true});});
-art.addEventListener('error',()=>{if(art.dataset.fallback==='redesign')showRigFallback();else setStatus('Could not load the character artwork. Refresh the page and try again.');});
-function animateMouth(){
- if(!analyser)return;
- const data=new Uint8Array(analyser.fftSize);
- analyser.getByteTimeDomainData(data);
- let sum=0;
- for(let i=0;i<data.length;i++){const v=(data[i]-128)/128;sum+=v*v;}
- const rms=Math.sqrt(sum/data.length);
- const open=Math.max(.12,Math.min(1.35,(rms-.018)*15));
- mouth.style.transform='translate(-50%,-50%) scaleY('+open+')';
- raf=requestAnimationFrame(animateMouth);
-}
-function speakWithBrowser(text,language){
- if(!('speechSynthesis' in window))throw new Error('This browser has no speech engine. Enable audio or try Chrome/Edge.');
- window.speechSynthesis.cancel();
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang=language==='ar-EG'?'ar-EG':language==='ar-SA'?'ar-SA':'en-US';
- utterance.rate=0.94;utterance.pitch=1.02;
- const voices=window.speechSynthesis.getVoices();
- const matching=voices.find(v=>v.lang.toLowerCase()===utterance.lang.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(utterance.lang.slice(0,2).toLowerCase()));
- if(matching)utterance.voice=matching;
- let started=false;
- const finish=()=>{if(!busy)return;stopSpeech();setStatus('Finished speaking with your browser voice.');};
- utterance.onstart=()=>{started=true;art.dataset.fallback='redesign';art.src=characterSrc(choice.value);stage.classList.add('speaking');setStatus('Speaking with your browser voice.');animateBrowserMouth();};
- utterance.onerror=(event)=>{stopSpeech();setStatus('Browser speech failed: '+(event.error||'unknown error')+'. Check your device audio and try again.');};
- utterance.onend=finish;
- window.speechSynthesis.speak(utterance);
- if(!started)setStatus('Starting your browser voice…');
-}
-function animateBrowserMouth(){
- if(!busy)return;
- const open=.18+Math.abs(Math.sin(performance.now()/95))*.78;
- mouth.style.transform='translate(-50%,-50%) scaleY('+open+')';
- raf=requestAnimationFrame(animateBrowserMouth);
-}
-function stopSpeech(){
- if('speechSynthesis' in window)window.speechSynthesis.cancel();
- if(raf)cancelAnimationFrame(raf);raf=0;
- if(audio){audio.pause();audio.src='';audio=null;}
- if(source){try{source.disconnect();}catch{}source=null;}
- if(audioContext){audioContext.close().catch(()=>{});audioContext=null;}
- analyser=null;
- if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}
- stage.classList.remove('speaking');
- art.dataset.fallback='redesign';art.src=characterSrc(choice.value);
- mouth.style.transform='translate(-50%,-50%) scaleY(.08)';
- busy=false;speakBtn.disabled=false;stopBtn.disabled=true;
-}
-speakBtn.addEventListener('click',async()=>{
- if(busy)return;
- const text=document.getElementById('speechText').value.trim();
- if(!text){setStatus('Enter the exact text you want spoken.');return;}
- busy=true;speakBtn.disabled=true;stopBtn.disabled=false;setStatus('Preparing clear speech…');
- try{
-  const response=await fetch('/api/avatar/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,language:document.getElementById('speechLanguage').value,voice:document.getElementById('voiceChoice').value})});
-  if(!response.ok){let code='TTS_FAILED';try{code=(await response.json()).code||code;}catch{}throw new Error(code==='TTS_NOT_CONFIGURED'?'Speech service is not configured on TEST.':code==='TTS_RATE_LIMIT'?'Please wait a moment before trying again.':'Speech generation failed ('+code+').');}
-  const blob=await response.blob();
-  if(!blob.size)throw new Error('The speech service returned empty audio.');
-  objectUrl=URL.createObjectURL(blob);
-  audio=new Audio(objectUrl);audio.preload='auto';
-  audioContext=new (window.AudioContext||window.webkitAudioContext)();
-  await audioContext.resume();
-  source=audioContext.createMediaElementSource(audio);
-  analyser=audioContext.createAnalyser();analyser.fftSize=256;analyser.smoothingTimeConstant=.72;
-  source.connect(analyser);analyser.connect(audioContext.destination);
-  art.dataset.fallback='redesign';art.src=characterSrc(choice.value);
-  stage.classList.add('speaking');
-  audio.onended=()=>{stopSpeech();setStatus('Finished speaking.');};
-  audio.onerror=()=>{stopSpeech();setStatus('Audio playback failed.');};
-  await audio.play();
-  setStatus('Speaking — mouth animation is following the audio.');
-  animateMouth();
- }catch(e){
-  if(!busy)return;
-  try{speakWithBrowser(text,document.getElementById('speechLanguage').value);}
-  catch(fallbackError){stopSpeech();setStatus((e?.message||'Cloud speech unavailable.')+' Browser fallback: '+(fallbackError?.message||'unavailable'));}
- }
-});
-stopBtn.addEventListener('click',()=>{stopSpeech();setStatus('Stopped.');});
+document.querySelectorAll('.avatar-tile img').forEach(img=>img.addEventListener('error',()=>{const name=img.alt.toLowerCase();img.src='assets/avatar-'+name+'-rig.svg#motion-idle';},{once:true}));
+document.getElementById('motionGrid').addEventListener('click',event=>{const button=event.target.closest('[data-motion]');if(button)playMotion(button.dataset.motion);});
+document.getElementById('randomMotion').addEventListener('click',()=>playMotion(motions[Math.floor(Math.random()*motions.length-1)+1]));
+document.getElementById('stopMotion').addEventListener('click',()=>{clearTimeout(resetTimer);playMotion('idle');});
 loadCharacter(choice.value);
-window.addEventListener('pagehide',stopSpeech);
 </script>
 </body></html>
