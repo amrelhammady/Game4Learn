@@ -146,17 +146,19 @@ function renderFrame(now){
  case'sad':bob=2;tilt=-.045;head=.06;la=.16;ra=-.16;break;
  case'sleep':bob=4*s(t*1.3);tilt=.035;head=.08;la=.18;ra=-.18;break;
  }
- // Rear limbs first; pivots sit at hips and shoulders.
- drawPart('img_leg_left',244,605,110,260,55,12,ll);
- drawPart('img_leg_right',346,605,113,260,56,12,rl);
- drawPart('img_upper_arm_left',166,378,170,200,132,24,la);
- drawPart('img_upper_arm_right',364,378,170,200,38,24,ra);
- // Torso and head are kept centered and move as one connected body group.
- ctx.save();ctx.translate(350,540+bob);ctx.rotate(tilt);ctx.drawImage(sprites.img_torso,-89,-140,178,260);ctx.restore();
- // Forearms pivot at elbows and overlap the sleeve ends.
- drawPart('img_forearm_left',158,500,159,260,126,24,la*.35+lf);
- drawPart('img_forearm_right',383,500,169,260,38,24,ra*.35+rf);
- ctx.save();ctx.translate(350,326+bob);ctx.rotate(head);ctx.drawImage(sprites.img_head,-116,-130,232,260);ctx.restore();
+ // Assemble at the source artwork's native proportions (700 × 900 artboard).
+ // Rear legs and upper sleeves sit behind the tunic; hands/forearms sit in front.
+ drawPart('img_leg_left',245,620,87,205,43,10,ll);
+ drawPart('img_leg_right',368,620,89,205,44,10,rl);
+ drawPart('img_upper_arm_left',166,378+bob,170,200,145,24,la);
+ drawPart('img_upper_arm_right',364,378+bob,170,200,25,24,ra);
+ // Torso is rendered at the exact extracted-part dimensions, not stretched.
+ ctx.save();ctx.translate(350,482+bob);ctx.rotate(tilt);ctx.drawImage(sprites.img_torso,-70,-102.5,140,205);ctx.restore();
+ // Forearms attach at the elbow line and overlap the sleeve ends.
+ drawPart('img_forearm_left',166,500+bob,125,205,100,20,la*.35+lf);
+ drawPart('img_forearm_right',409,500+bob,133,205,33,20,ra*.35+rf);
+ // Head keeps its original 180 × 202 proportions and sits directly on the neck.
+ ctx.save();ctx.translate(350,315+bob);ctx.rotate(head);ctx.drawImage(sprites.img_head,-90,-101,180,202);ctx.restore();
 }
 async function loadCharacter(name){
  if(!names[name])name='omar';selected=name;choice.value=name;
