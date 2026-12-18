@@ -119,24 +119,27 @@ async function ensureOmarRig(){
    set('torso_b',{x:0,y:100});
    set('neck',{x:0,y:110});
    set('head_b',{x:0,y:70});
-   set('shoulder_l',{x:-110,y:70});set('upper_l',{x:0,y:0});set('fore_l',{x:0,y:-70});
-   set('shoulder_r',{x:110,y:70});set('upper_r',{x:0,y:0});set('fore_r',{x:0,y:-70});
-   set('thigh_l',{x:-50,y:0});set('thigh_r',{x:50,y:0});
+   // Shoulder pivots sit at the actual sleeve seams, not outside the torso.
+   set('shoulder_l',{x:-84,y:72});set('upper_l',{x:0,y:0});set('fore_l',{x:0,y:-100});
+   set('shoulder_r',{x:84,y:72});set('upper_r',{x:0,y:0});set('fore_r',{x:0,y:-100});
+   set('thigh_l',{x:-48,y:0});set('thigh_r',{x:48,y:0});
    const placements={
-    slot_leg_left:{leg_left:[0,-115]},slot_leg_right:{leg_right:[0,-115]},
-    slot_upper_arm_left:{upper_arm_left:[0,-20]},slot_upper_arm_right:{upper_arm_right:[0,-20]},
-    slot_forearm_left:{forearm_left:[-15,-70]},slot_forearm_right:{forearm_right:[15,-70]},
-    slot_torso:{torso:[0,0]},slot_head:{head_neutral:[0,15]}
+    slot_leg_left:{leg_left:[0,-120]},slot_leg_right:{leg_right:[0,-120]},
+    slot_upper_arm_left:{upper_arm_left:[0,-98]},slot_upper_arm_right:{upper_arm_right:[0,-98]},
+    slot_forearm_left:{forearm_left:[0,-130]},slot_forearm_right:{forearm_right:[0,-130]},
+    slot_torso:{torso:[0,50]},slot_head:{head_neutral:[0,130]}
    };
    for(const skin of doc.skeleton.skins)for(const [slot,attachments] of Object.entries(placements))
      for(const [name,xy] of Object.entries(attachments)){
        const attachment=skin.attachments?.[slot]?.[name];
        if(attachment){attachment.x=xy[0];attachment.y=xy[1];}
      }
-   const player=new Player({canvas,src:doc,animation:'idle',fit:'contain',background:null,audio:false,scripts:'none'});
+   const player=new Player({canvas,src:doc,animation:'idle',autoplay:true,fit:'contain',background:null,audio:false,scripts:'none'});
    await player.ready;
+   player.playAnimation('idle',true);
+   player.play();
    bonePlayer=player;
-   setStatus('Omar’s real bone rig is live. Try Wave, Dance or Celebrate.');
+   setStatus('Omar’s skeletal player loaded. Select Wave or Dance to test the joints.');
    return player;
  })().catch(error=>{playerPromise=null;throw error;});
  return playerPromise;
@@ -162,7 +165,7 @@ async function playMotion(motion){
  activeMotion=motion;
  document.querySelectorAll('[data-motion]').forEach(button=>button.classList.toggle('active',button.dataset.motion===motion));
  if(choice.value==='omar'){
-   try{const player=await ensureOmarRig();player.playAnimation(motion,true);setStatus('Omar is '+labels[motion]+' — bone animation.');}
+   try{const player=await ensureOmarRig();player.playAnimation(motion,true);player.play();setStatus('Playing '+labels[motion]+' on Omar’s arm/body bones.');}
    catch(error){setStatus('Animation error: '+error.message);}
  }else setStatus(names[choice.value]+' is selected. Bone rig pending; original artwork is kept still.');
 }
