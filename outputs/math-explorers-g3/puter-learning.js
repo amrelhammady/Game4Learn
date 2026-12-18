@@ -75,10 +75,41 @@ function mountMapAssistant(){
  dock.innerHTML=`<div class="map-assistant-speech" id="companionSpeech" role="status">${say('Hi! I’m Questy. Ask me anything about your lesson!','أهلاً! أنا كويستي. اسألني عن درسك!')}</div><button type="button" class="map-companion" id="mapCompanion" aria-label="${say('Focus the learning chat','افتح محادثة المساعد')}"><img id="companionAvatar" src="${esc(avatarBase())}" alt=""><span>✨</span></button><span class="map-companion-name" id="companionNameplate"></span>`;
  map.append(dock);
  const chat=document.createElement('section');chat.className='companion-chatbox';chat.id='companionChatbox';
- chat.innerHTML=`<header class="companion-chat-head"><img id="companionPanelAvatar" src="${esc(avatarBase())}" alt=""><div><b>🤖 Questy · AI buddy</b><small id="companionStudentName"></small></div><span class="companion-online">${say('READY TO HELP','جاهز للمساعدة')}</span></header><div class="companion-messages" id="companionMessages" aria-live="polite" aria-label="${say('Chat messages','رسائل المحادثة')}"></div><form id="companionForm"><input id="companionInput" maxlength="300" autocomplete="off" placeholder="${say('Ask Questy a question…','اسأل كويستي سؤالاً…')}" aria-label="${say('Your question','سؤالك')}" required><button class="btn green" type="submit">${say('Send ➤','إرسال ➤')}</button></form><small class="companion-safety">${say('Learning helper · Please don’t share personal information.','مساعد للتعلم · من فضلك لا تشارك بياناتك الشخصية.')}</small>`;
+ chat.innerHTML=`<header class="companion-chat-head"><img id="companionPanelAvatar" src="${esc(avatarBase())}" alt=""><div><b>🤖 Questy · AI buddy</b><small id="companionStudentName"></small></div><span class="companion-online">${say('READY TO HELP','جاهز للمساعدة')}</span></header><div class="companion-messages" id="companionMessages" aria-live="polite" aria-label="${say('Chat messages','رسائل المحادثة')}"></div><form id="companionForm"><input id="companionInput" maxlength="300" autocomplete="off" placeholder="${say('Ask Questy a question…','اسأل كويستي سؤالاً…')}" aria-label="${say('Your question','سؤالك')}" required><button class="btn green" type="submit">${say('Send ➤','إرسال ➤')}</button></form><div class="questy-animation-controls" role="group" aria-label="${say('Questy animations','حركات كويستي')}">
+  <div class="questy-animation-title">${say('Make Questy move','خلّي كويستي يتحرك')}</div>
+  <div class="questy-animation-buttons">
+   <button type="button" data-questy-motion="idle" aria-pressed="false">🌿 ${say('Idle','هادئ')}</button>
+   <button type="button" data-questy-motion="talk" aria-pressed="false">💬 ${say('Talk','يتكلم')}</button>
+   <button type="button" data-questy-motion="wave" aria-pressed="false">👋 ${say('Wave','يلوّح')}</button>
+   <button type="button" data-questy-motion="dance" aria-pressed="false">🕺 ${say('Dance','يرقص')}</button>
+   <button type="button" data-questy-motion="happy" aria-pressed="false">😄 ${say('Happy','سعيد')}</button>
+   <button type="button" data-questy-motion="think" aria-pressed="false">🤔 ${say('Think','يفكر')}</button>
+   <button type="button" data-questy-motion="celebrate" aria-pressed="false">🎉 ${say('Celebrate','يحتفل')}</button>
+   <button type="button" data-questy-motion="explain" aria-pressed="false">🧑‍🏫 ${say('Explain','يشرح')}</button>
+   <button type="button" data-questy-motion="sleep" aria-pressed="false">😴 ${say('Sleep','ينام')}</button>
+  </div>
+ </div><small class="companion-safety">${say('Learning helper · Please don’t share personal information.','مساعد للتعلم · من فضلك لا تشارك بياناتك الشخصية.')}</small>`;
  (shell?.parentElement||section||map.parentElement).append(chat);
  document.getElementById('mapCompanion').onclick=()=>{document.getElementById('companionInput')?.focus();document.getElementById('companionChatbox')?.scrollIntoView({behavior:'smooth',block:'nearest'})};
  updateCompanionImages();updateAssistantName();
+ const motionStyle=document.getElementById('questy-animation-control-style');
+ if(!motionStyle){const st=document.createElement('style');st.id='questy-animation-control-style';st.textContent=`
+ .questy-animation-controls{padding:11px 13px 9px;background:linear-gradient(135deg,#f1f8ff,#fff7e6);border-top:1px solid #dbe7e9}
+ .questy-animation-title{font-size:13px;font-weight:1000;color:#31546a;margin:0 0 8px}
+ .questy-animation-buttons{display:flex;flex-wrap:wrap;gap:7px}
+ .questy-animation-buttons button{border:2px solid #d8e5e8;border-radius:22px;padding:6px 11px;background:#fff;color:#294b63;font-size:12px;font-weight:900;box-shadow:0 2px 0 #c6d5d9;transition:transform .15s,border-color .15s,background .15s}
+ .questy-animation-buttons button:hover{transform:translateY(-2px);border-color:#e7b64f}
+ .questy-animation-buttons button[aria-pressed=true]{background:#ffedb9;border-color:#e5a832;box-shadow:0 2px 0 #bd8529}
+ .questy-animation-buttons button:focus-visible{outline:3px solid #268db4;outline-offset:2px}
+ @media(max-width:560px){.questy-animation-buttons button{flex:1 1 calc(33.333% - 7px);padding:8px 5px}}
+ `;document.head.append(st)}
+ chat.querySelectorAll('[data-questy-motion]').forEach(btn=>btn.addEventListener('click',()=>{
+  const motion=btn.dataset.questyMotion;
+  chat.querySelectorAll('[data-questy-motion]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+  if(motion==='idle')window.QuestoryaAvatarMotion?.stop();
+  else window.QuestoryaAvatarMotion?.play(motion,2600);
+  if(motion!=='idle')setTimeout(()=>btn.setAttribute('aria-pressed','false'),2700);
+ }));
  const log=chat.querySelector('#companionMessages');renderAssistantMessages(log);
  chat.querySelector('#companionForm').onsubmit=async e=>{
   e.preventDefault();
