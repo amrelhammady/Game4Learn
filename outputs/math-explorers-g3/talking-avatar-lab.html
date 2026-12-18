@@ -13,6 +13,8 @@ h1{font-size:clamp(26px,4vw,38px);margin:24px 0 6px}.intro{margin:0 0 20px;color
 #avatarStage{height:430px;min-height:330px;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#ffffff 0,#edf5ed 58%,#d8e7e4 100%);position:relative}
 #avatarStage{display:flex;align-items:center;justify-content:center}
 #characterArt{height:100%;width:100%;object-fit:contain;display:block;position:relative;z-index:1;transition:transform .18s ease}#boneCanvas{width:100%;height:100%;display:block;position:relative;z-index:1}#boneCanvas[hidden]{display:none}
+#boneCanvas{width:100%;height:100%;display:block;position:relative;z-index:1}
+
 #characterArt.motion-idle{animation:motionIdle 1.8s ease-in-out infinite}
 #characterArt.motion-talk{animation:motionTalk .55s ease-in-out infinite}
 #characterArt.motion-wave{animation:motionWave .85s ease-in-out infinite}
@@ -95,67 +97,92 @@ const canvas=document.getElementById('boneCanvas');
 const stage=document.getElementById('avatarStage');
 const status=document.getElementById('status');
 const choice=document.getElementById('avatarChoice');
-let activeMotion='idle',bonePlayer=null,playerPromise=null;
+const ctx=canvas.getContext('2d');
+let activeMotion='idle', selected='omar', raf=0, startTime=performance.now(), sprites={}, rigReady=false;
 const names={omar:'Omar',laila:'Laila',youssef:'Youssef',nour:'Nour'};
 const motions=['idle','wave','dance','happy','celebrate','think','explain','sad','sleep'];
-const labels={idle:'idle breathing',wave:'waving',dance:'dancing',happy:'hopping happily',celebrate:'celebrating',think:'thinking',explain:'explaining',sad:'a gentle sad pose',sleep:'sleeping'};
-function setStatus(message){status.textContent=message;}
-function showBoneStage(show){canvas.hidden=!show;art.style.display=show?'none':'block';}
-async function ensureOmarRig(){
- if(bonePlayer)return bonePlayer;
- if(playerPromise)return playerPromise;
- playerPromise=(async()=>{
-   setStatus('Loading Omar’s articulated OpenBone rig…');
-   const [{Player},response]=await Promise.all([
-     import('https://esm.sh/@openbone/player?bundle'),
-     fetch('assets/questorya-omar-layered.obone',{cache:'no-store'})
-   ]);
-   if(!response.ok)throw new Error('Rig file could not be loaded ('+response.status+').');
-   const doc=await response.json();
-   // Keep the authored skeleton transforms and attachment pivots intact.
-   // The previous runtime offsets pulled the limbs away from the torso and hips.
-   const player=new Player({canvas,src:doc,animation:'idle',autoplay:true,fit:'contain',renderer:'canvas',background:null,audio:false,scripts:'none'});
-   await player.ready;
-   player.speed=1;
-   player.playAnimation('idle',true);
-   player.play();
-   bonePlayer=player;
-   setStatus('Omar’s skeletal player loaded. Select Wave or Dance to test the joints.');
-   return player;
- })().catch(error=>{playerPromise=null;throw error;});
- return playerPromise;
+const labels={idle:'breathing',wave:'waving hello',dance:'dancing',happy:'hopping happily',celebrate:'celebrating',think:'thinking',explain:'explaining',sad:'a gentle sad pose',sleep:'sleeping'};
+const spriteIds=['img_leg_left','img_leg_right','img_upper_arm_left','img_upper_arm_right','img_forearm_left','img_forearm_right','img_torso','img_head'];
+function setStatus(s){status.textContent=s}
+function showBoneStage(show){canvas.hidden=!show;art.style.display=show?'none':'block'}
+function loadImage(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src})}
+async function ensureRig(){
+ if(rigReady)return;
+ setStatus('Building Omar’s articulated 2D rig…');
+ const response=await fetch('assets/questorya-omar-layered.obone?v=articulated-canvas-1',{cache:'no-store'});
+ if(!response.ok)throw new Error('Character rig asset failed to load ('+response.status+').');
+ const doc=await response.json();
+ const sources=Object.fromEntries(doc.images.map(x=>[x.id,x.src]));
+ const loaded=await Promise.all(spriteIds.map(async id=>[id,await loadImage(sources[id])]));
+ sprites=Object.fromEntries(loaded);
+ rigReady=true;
+ resizeCanvas();
+ if(!raf)raf=requestAnimationFrame(renderFrame);
+}
+function resizeCanvas(){
+ const r=stage.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.max(1,Math.round(r.width*dpr));canvas.height=Math.max(1,Math.round(r.height*dpr));
+}
+new ResizeObserver(resizeCanvas).observe(stage);
+function drawPart(id,x,y,w,h,pivotX,pivotY,angle){
+ const im=sprites[id];if(!im)return;
+ ctx.save();ctx.translate(x+pivotX,y+pivotY);ctx.rotate(angle);ctx.drawImage(im,-pivotX,-pivotY,w,h);ctx.restore();
+}
+function renderFrame(now){
+ raf=requestAnimationFrame(renderFrame);
+ if(!rigReady||canvas.hidden)return;
+ const dpr=Math.min(devicePixelRatio||1,2),w=canvas.width/dpr,h=canvas.height/dpr;
+ ctx.setTransform(canvas.width/700,0,0,canvas.height/900,0,0);ctx.clearRect(0,0,700,900);
+ const t=(now-startTime)/1000, s=Math.sin;
+ let bob=0,tilt=0,la=0,ra=0,lf=0,rf=0,ll=0,rl=0,head=0;
+ switch(activeMotion){
+ case'idle':bob=2*s(t*2.4);la=-.04*s(t*1.8);ra=.04*s(t*1.8);head=.012*s(t*1.4);break;
+ case'wave':bob=2*s(t*3);ra=-.95+.18*s(t*7);rf=-.35+.28*s(t*7);la=.12;break;
+ case'dance':bob=9*Math.abs(s(t*5));tilt=.11*s(t*5);la=.38*s(t*5);ra=-.38*s(t*5);lf=.18*s(t*5);rf=-.18*s(t*5);ll=.12*s(t*5);rl=-.12*s(t*5);break;
+ case'happy':bob=15*Math.max(0,s(t*5));la=-.35;ra=.35;ll=-.08;rl=.08;break;
+ case'celebrate':bob=8*Math.abs(s(t*5));la=-1.15+.12*s(t*6);ra=1.15-.12*s(t*6);lf=-.35;rf=.35;break;
+ case'think':head=.08;ra=-.5;rf=-.7+.08*s(t*2);la=.12;break;
+ case'explain':ra=-.25+.48*s(t*4);rf=-.15+.18*s(t*4);la=.12*s(t*3);break;
+ case'sad':bob=2;tilt=-.045;head=.06;la=.16;ra=-.16;break;
+ case'sleep':bob=4*s(t*1.3);tilt=.035;head=.08;la=.18;ra=-.18;break;
+ }
+ // Rear limbs first; pivots sit at hips and shoulders.
+ drawPart('img_leg_left',244,605,110,260,55,12,ll);
+ drawPart('img_leg_right',346,605,113,260,56,12,rl);
+ drawPart('img_upper_arm_left',166,378,170,200,132,24,la);
+ drawPart('img_upper_arm_right',364,378,38,24,ra);
+ // Torso and head are kept centered and move as one connected body group.
+ ctx.save();ctx.translate(350,540+bob);ctx.rotate(tilt);ctx.drawImage(sprites.img_torso,-89,-140,178,260);
+ // Forearms pivot at elbows and overlap the sleeve ends.
+ drawPart('img_forearm_left',158,500,159,260,126,24,la*.35+lf);
+ drawPart('img_forearm_right',383,500,169,260,38,24,ra*.35+rf);
+ ctx.restore();
+ ctx.save();ctx.translate(350,326+bob);ctx.rotate(head);ctx.drawImage(sprites.img_head,-116,-130,232,260);ctx.restore();
 }
 async function loadCharacter(name){
- if(!names[name])name='omar';
- choice.value=name;
- document.querySelectorAll('.avatar-tile').forEach(tile=>tile.classList.toggle('active',tile.dataset.character===name));
+ if(!names[name])name='omar';selected=name;choice.value=name;
+ document.querySelectorAll('.avatar-tile').forEach(t=>t.classList.toggle('active',t.dataset.character===name));
  if(name==='omar'){
-   showBoneStage(true);
-   try{const player=await ensureOmarRig();player.playAnimation(activeMotion||'idle',true);setStatus('Omar is '+labels[activeMotion||'idle']+' — individual bones are moving.');}
-   catch(error){showBoneStage(false);art.src='assets/avatar-omar.png';art.alt='Omar — original Questorya character';setStatus('Rig load error: '+error.message);}
+  showBoneStage(true);
+  try{await ensureRig();setStatus('Omar’s head, torso, arms and legs are animated on separate 2D pivots.');}
+  catch(e){showBoneStage(false);art.src='assets/avatar-omar.png';setStatus('Rig error: '+e.message)}
  }else{
-   if(bonePlayer){bonePlayer.dispose();bonePlayer=null;playerPromise=null;}
-   showBoneStage(false);
-   art.src='assets/avatar-'+name+'.png?v=questorya-originals-20261218b';
-   art.alt=names[name]+' — original Questorya character';
-   setStatus(names[name]+' original artwork selected. Skeletal rig is being prepared; no fake whole-image motion is applied.');
+  showBoneStage(false);art.src='assets/avatar-'+name+'.png?v=questorya-originals-20261218b';art.alt=names[name]+' — original Questorya character';
+  setStatus(names[name]+' original artwork selected. Their articulated rig is next in the rebuild.');
  }
 }
 async function playMotion(motion){
- if(!motions.includes(motion))motion='idle';
- activeMotion=motion;
- document.querySelectorAll('[data-motion]').forEach(button=>button.classList.toggle('active',button.dataset.motion===motion));
- if(choice.value==='omar'){
-   try{const player=await ensureOmarRig();player.playAnimation(motion,true);player.play();setStatus('Playing '+labels[motion]+' on Omar’s arm/body bones.');}
-   catch(error){setStatus('Animation error: '+error.message);}
- }else setStatus(names[choice.value]+' is selected. Bone rig pending; original artwork is kept still.');
+ if(!motions.includes(motion))motion='idle';activeMotion=motion;startTime=performance.now();
+ document.querySelectorAll('[data-motion]').forEach(b=>b.classList.toggle('active',b.dataset.motion===motion));
+ if(selected==='omar'){try{await ensureRig();showBoneStage(true);setStatus('Playing '+labels[motion]+' — separate arms, legs, torso and head.')}catch(e){setStatus('Animation error: '+e.message)}}
+ else setStatus(names[selected]+' selected; Omar’s articulated preview is available by selecting Omar.');
 }
 choice.addEventListener('change',()=>loadCharacter(choice.value));
-document.getElementById('avatarGallery').addEventListener('click',event=>{const tile=event.target.closest('[data-character]');if(tile)loadCharacter(tile.dataset.character);});
-document.getElementById('motionGrid').addEventListener('click',event=>{const button=event.target.closest('[data-motion]');if(button)playMotion(button.dataset.motion);});
+document.getElementById('avatarGallery').addEventListener('click',e=>{const t=e.target.closest('[data-character]');if(t)loadCharacter(t.dataset.character)});
+document.getElementById('motionGrid').addEventListener('click',e=>{const b=e.target.closest('[data-motion]');if(b)playMotion(b.dataset.motion)});
 document.getElementById('randomMotion').addEventListener('click',()=>playMotion(motions[Math.floor(Math.random()*motions.length)]));
-document.getElementById('stopMotion').addEventListener('click',()=>{activeMotion='idle';if(bonePlayer)bonePlayer.playAnimation('idle',true);document.querySelectorAll('[data-motion]').forEach(button=>button.classList.remove('active'));setStatus(names[choice.value]+' reset to idle.');});
+document.getElementById('stopMotion').addEventListener('click',()=>playMotion('idle'));
 document.querySelector('[data-motion="talk"]')?.remove();
-loadCharacter(choice.value);
+loadCharacter('omar');
 </script>
 </body></html>
