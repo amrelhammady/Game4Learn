@@ -11,27 +11,28 @@ h1{font-size:clamp(26px,4vw,38px);margin:24px 0 6px}.intro{margin:0 0 20px;color
 .layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:18px}
 .card{background:#fffdf8;border:2px solid white;border-radius:22px;padding:18px;box-shadow:0 12px 30px #18365318}
 #avatarStage{height:430px;min-height:330px;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#ffffff 0,#edf5ed 58%,#d8e7e4 100%);position:relative}
-#avatarStage canvas{display:block;width:100%;height:100%}
+#avatarStage{display:flex;align-items:center;justify-content:center}
+#characterArt{height:100%;width:100%;object-fit:contain;display:block;position:relative;z-index:1}
+#mouth{position:absolute;z-index:2;left:50%;top:29%;width:17px;height:8px;border-radius:50% 50% 55% 55%;background:#5b241f;border:1px solid #3f1715;transform:translate(-50%,-50%) scaleY(.18);transform-origin:center;opacity:.9;pointer-events:none}
+#mouth:after{content:"";position:absolute;left:25%;right:25%;bottom:1px;height:2px;border-radius:50%;background:#ef9a9c;opacity:.8}
+#avatarStage.speaking #mouth{box-shadow:0 0 4px #5b241f55}
+#avatarStage .stage-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,#fff9 0,transparent 60%);pointer-events:none}
 .controls{display:grid;gap:12px}.field{display:grid;gap:5px;font-weight:800}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:2px solid #d9e4df;border-radius:12px;font:inherit;color:var(--navy);background:white}
 textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:900;background:linear-gradient(#ffe08b,#f6bd4b);color:#563912;cursor:pointer}.btn.secondary{background:#e5f1f2;color:#24485b}.btn:disabled{opacity:.5;cursor:wait}
 .note{font-size:13px;color:#607487;margin:0}.status{min-height:24px;font-weight:800;color:#247568}.pill{display:inline-flex;background:#e8f6ef;color:#28634f;border-radius:30px;padding:4px 10px;font-size:12px;font-weight:900}
 @media(max-width:760px){.layout{grid-template-columns:1fr}#avatarStage{height:390px}}
 </style>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/","@interviewflowai/talking-avatar":"https://cdn.jsdelivr.net/npm/@interviewflowai/talking-avatar@0.3.0/dist/index.js"}}
-</script>
-
 </head>
 <body>
 <main>
  <div class="top"><div class="brand">🇪🇬 Questorya <span>Talking Avatar Lab</span></div><a class="back" href="index.html">← Back to Questorya</a></div>
  <h1>Try the open-source talking avatar</h1>
- <p class="intro">This is an isolated experiment using the free MIT Talking Avatar SDK. It tests real audio-driven lip sync before we decide how to use it in Questorya.</p>
+ <p class="intro">This lab now uses the original Questorya character artwork and animated 2D rigs.</p>
  <div class="layout">
   <section class="card">
-   <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Live 3D avatar preview</b><span class="pill">Runs in your browser</span></div>
-   <div id="avatarStage" aria-label="3D talking avatar preview"></div>
-   <p class="note" style="margin-top:10px">The built-in avatars are generic 3D characters, not the current Questorya artwork. This is only a technology test.</p>
+   <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Original Questorya character</b><span class="pill">Runs in your browser</span></div>
+   <div id="avatarStage" aria-label="Questorya original character preview"><img id="characterArt" alt="Omar, Questorya character"><span id="mouth" aria-hidden="true"></span><span class="stage-glow" aria-hidden="true"></span></div>
+   <p class="note" style="margin-top:10px">These are the original Omar, Laila, Youssef and Nour designs. Mouth movement follows the generated speech audio; it is amplitude-based rather than phoneme-perfect.</p>
   </section>
   <section class="card">
    <div class="controls">
@@ -41,58 +42,97 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
     <label class="field">Text for the avatar to say
      <textarea id="speechText">Hello! I'm Questy. Welcome to our learning adventure. Let's solve a fun math challenge together!</textarea>
     </label>
-    <label class="field">Speaking voice
-     <select id="voiceChoice"><option value="luna">Luna · female</option><option value="orion">Orion · male</option><option value="asteria">Asteria · female</option><option value="zeus">Zeus · male</option><option value="athena">Athena · female</option><option value="apollo">Apollo · male</option></select>
+    <label class="field">Speech language
+     <select id="speechLanguage"><option value="en">English</option><option value="ar-EG">Arabic (Egyptian)</option><option value="ar-SA">Arabic (Modern Standard)</option></select>
     </label>
-    <p class="note">Real audio is generated for this test and passed directly to the avatar's lip-sync engine. English voices only in this lab. No Puter sign-in is needed.</p>
+    <label class="field">Voice
+     <select id="voiceChoice"><option value="ara">Ara · warm</option><option value="eve">Eve · energetic</option><option value="rex">Rex · confident</option><option value="sal">Sal · balanced</option><option value="leo">Leo · authoritative</option></select>
+    </label>
+    <p class="note">Uses multilingual speech generation with text normalization. For names or unusual words, type the pronunciation you want spoken. No Puter login.</p>
     <div class="row">
      <button class="btn" id="speakBtn" disabled>▶ Speak & lip-sync</button>
      <button class="btn secondary" id="stopBtn" disabled>■ Stop</button>
     </div>
     <div class="status" id="status" role="status">Loading the 3D avatar and lip-sync model…</div>
-    <p class="note">No microphone is used. Audio is generated by the Questorya TEST server and lip-synced locally in your browser.</p>
+    <p class="note">No microphone is used. Your text is sent to the Questorya TEST server for speech generation; audio playback and mouth animation run in your browser.</p>
    </div>
   </section>
  </div>
 </main>
-<script type="module">
-import {AVATARS,TalkingAvatar} from '@interviewflowai/talking-avatar';
-const stage=document.getElementById('avatarStage'),status=document.getElementById('status'),speakBtn=document.getElementById('speakBtn'),stopBtn=document.getElementById('stopBtn'),choice=document.getElementById('avatarChoice');
-let avatar=null,busy=false;
+<script>
+const stage=document.getElementById('avatarStage');
+const art=document.getElementById('characterArt');
+const mouth=document.getElementById('mouth');
+const status=document.getElementById('status');
+const speakBtn=document.getElementById('speakBtn');
+const stopBtn=document.getElementById('stopBtn');
+const choice=document.getElementById('avatarChoice');
+let audio=null,audioContext=null,analyser=null,source=null,raf=0,busy=false,objectUrl=null;
 const setStatus=t=>status.textContent=t;
-const avatarUrl=key=>{
- if(key==='male'||key==='female')return AVATARS[key];
- return 'https://avatars.talking-avatar.dev/'+key+'.glb';
-};
-async function loadAvatar(key){
- speakBtn.disabled=true;setStatus('Loading '+key+' avatar…');
- try{
-  if(avatar){avatar.dispose();avatar=null;}
-  stage.replaceChildren();
-  const next=new TalkingAvatar({container:stage,avatarUrl:avatarUrl(key),onError:e=>setStatus('Avatar error: '+(e?.message||e))});
-  await next.ready;avatar=next;
-  setStatus(key.charAt(0).toUpperCase()+key.slice(1)+' avatar ready.');
- }catch(e){setStatus('Could not load '+key+': '+(e?.message||e));}
- finally{speakBtn.disabled=!avatar;}
+const avatarFiles={omar:'avatar-omar-rig.svg',laila:'avatar-laila-rig.svg',youssef:'avatar-youssef-rig.svg',nour:'avatar-nour-rig.svg'};
+function loadCharacter(name){
+ stopSpeech();
+ const file=avatarFiles[name]||avatarFiles.omar;
+ art.src='assets/'+file+'#motion-idle';
+ art.alt=name.charAt(0).toUpperCase()+name.slice(1)+' — original Questorya character';
+ mouth.style.left=({omar:'53%',laila:'55%',youssef:'53%',nour:'54%'})[name];
+ mouth.style.top=({omar:'30%',laila:'29%',youssef:'29%',nour:'29%'})[name];
+ mouth.style.setProperty('--mouth-open','.18');
+ setStatus(name.charAt(0).toUpperCase()+name.slice(1)+' is ready.');
 }
-await loadAvatar(choice.value);
-choice.addEventListener('change',()=>{if(!busy)loadAvatar(choice.value);});
+choice.addEventListener('change',()=>loadCharacter(choice.value));
+art.addEventListener('error',()=>setStatus('Could not load the original character artwork. Refresh the page and try again.'));
+function animateMouth(){
+ if(!analyser)return;
+ const data=new Uint8Array(analyser.fftSize);
+ analyser.getByteTimeDomainData(data);
+ let sum=0;
+ for(let i=0;i<data.length;i++){const v=(data[i]-128)/128;sum+=v*v;}
+ const rms=Math.sqrt(sum/data.length);
+ const open=Math.max(.12,Math.min(1.35,(rms-.018)*15));
+ mouth.style.transform='translate(-50%,-50%) scaleY('+open+')';
+ raf=requestAnimationFrame(animateMouth);
+}
+function stopSpeech(){
+ if(raf)cancelAnimationFrame(raf);raf=0;
+ if(audio){audio.pause();audio.src='';audio=null;}
+ if(source){try{source.disconnect();}catch{}source=null;}
+ if(audioContext){audioContext.close().catch(()=>{});audioContext=null;}
+ analyser=null;
+ if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}
+ stage.classList.remove('speaking');
+ art.src='assets/'+(avatarFiles[choice.value]||avatarFiles.omar)+'#motion-idle';
+ mouth.style.transform='translate(-50%,-50%) scaleY(.18)';
+ busy=false;speakBtn.disabled=false;stopBtn.disabled=true;
+}
 speakBtn.addEventListener('click',async()=>{
- if(!avatar||busy)return;
+ if(busy)return;
  const text=document.getElementById('speechText').value.trim();
- if(!text){setStatus('Enter a short sentence first.');return;}
- busy=true;speakBtn.disabled=true;stopBtn.disabled=false;setStatus('Generating speech audio…');
+ if(!text){setStatus('Enter the exact text you want spoken.');return;}
+ busy=true;speakBtn.disabled=true;stopBtn.disabled=false;setStatus('Preparing clear speech…');
  try{
-  const response=await fetch('/api/avatar/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,speaker:document.getElementById('voiceChoice').value})});
+  const response=await fetch('/api/avatar/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,language:document.getElementById('speechLanguage').value,voice:document.getElementById('voiceChoice').value})});
   if(!response.ok){let code='TTS_FAILED';try{code=(await response.json()).code||code;}catch{}throw new Error(code==='TTS_NOT_CONFIGURED'?'Speech service is not configured on TEST.':code==='TTS_RATE_LIMIT'?'Please wait a moment before trying again.':'Speech generation failed ('+code+').');}
-  const audio=await response.blob();
-  if(!audio.size)throw new Error('The speech service returned an empty audio file.');
-  setStatus('Speaking with real audio-driven lip-sync…');
-  await avatar.speak(audio);
-  setStatus('Finished. Lip-sync completed.');
- }catch(e){setStatus(e?.message||'Could not generate speech.');}
- finally{busy=false;speakBtn.disabled=!avatar;stopBtn.disabled=true;}
+  const blob=await response.blob();
+  if(!blob.size)throw new Error('The speech service returned empty audio.');
+  objectUrl=URL.createObjectURL(blob);
+  audio=new Audio(objectUrl);audio.preload='auto';
+  audioContext=new (window.AudioContext||window.webkitAudioContext)();
+  await audioContext.resume();
+  source=audioContext.createMediaElementSource(audio);
+  analyser=audioContext.createAnalyser();analyser.fftSize=256;analyser.smoothingTimeConstant=.72;
+  source.connect(analyser);analyser.connect(audioContext.destination);
+  art.src='assets/'+(avatarFiles[choice.value]||avatarFiles.omar)+'#motion-talk';
+  stage.classList.add('speaking');
+  audio.onended=()=>{stopSpeech();setStatus('Finished speaking.');};
+  audio.onerror=()=>{stopSpeech();setStatus('Audio playback failed.');};
+  await audio.play();
+  setStatus('Speaking — mouth animation is following the audio.');
+  animateMouth();
+ }catch(e){stopSpeech();setStatus(e?.message||'Could not generate speech.');}
 });
-window.addEventListener('pagehide',()=>avatar?.dispose());
+stopBtn.addEventListener('click',()=>{stopSpeech();setStatus('Stopped.');});
+loadCharacter(choice.value);
+window.addEventListener('pagehide',stopSpeech);
 </script>
 </body></html>
