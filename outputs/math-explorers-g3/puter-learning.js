@@ -89,6 +89,7 @@ function mountMapAssistant(){
   const thinking=document.createElement('p');thinking.className='companion-bubble';thinking.textContent=say('Questy is thinking…','كويستي بيفكر…');log.append(thinking);log.scrollTop=log.scrollHeight;
   const speech=document.getElementById('companionSpeech');if(speech)speech.textContent=say('Let me think of a helpful hint…','خليني أفكر في تلميح مفيد…');
   try{
+   window.QuestoryaAvatarMotion?.set('talk');
    // Get the latest token immediately before sending; refresh and retry once on auth rejection.
    let token=await questyGetFreshAccessToken(true);
    if(!token)throw Error(say('Your student sign-in has expired. Please sign in again.','انتهت جلسة الطالب. من فضلك سجّل الدخول مرة أخرى.'));
@@ -98,9 +99,11 @@ function mountMapAssistant(){
    const data=await response.json().catch(()=>({}));
    if(!response.ok)throw Error(data.code==='CLOUDFLARE_AI_NOT_CONFIGURED'?say('The AI helper is not configured yet.','مساعد الذكاء الاصطناعي لم يتم إعداده بعد.'):data.code==='TRY_AGAIN_SOON'?say('Wait a moment, then send again.','انتظر لحظة ثم أرسل مرة أخرى.'):data.code==='STUDENT_ACCOUNT_REQUIRED'?say('Please sign in with your student account.','من فضلك سجّل الدخول بحساب الطالب.'):data.code==='SIGN_IN_REQUIRED'?say('Your session expired. Please sign in again.','انتهت جلستك. من فضلك سجّل الدخول مرة أخرى.'):data.code==='PROFILE_REQUIRED'?say('Your student profile is not ready for Questy.','ملف الطالب غير جاهز لكويستي.'):data.code==='AI_PROVIDER_ERROR'?say('The AI provider is temporarily unavailable. Please try again.','خدمة الذكاء الاصطناعي غير متاحة مؤقتاً. حاول مرة أخرى.'):say('I could not connect. Please try again in a moment.','تعذر الاتصال. حاول مرة أخرى بعد قليل.'));
    const answer=String(data.answer||'').trim();if(!answer)throw Error(say('I did not get an answer. Try again.','لم يصلني رد. حاول مرة أخرى.'));
+   window.QuestoryaAvatarMotion?.play('happy',900);
    assistantHistory.push({role:'assistant',content:answer});assistantHistory=assistantHistory.slice(-8);
    renderAssistantMessages(log);if(speech)speech.textContent=answer;
   }catch(err){
+   window.QuestoryaAvatarMotion?.play('think',900);
    thinking.textContent=err.message||say('I could not connect right now.','تعذر الاتصال الآن.');
    if(speech)speech.textContent=thinking.textContent;
   }finally{send.disabled=false;input.focus();log.scrollTop=log.scrollHeight}
