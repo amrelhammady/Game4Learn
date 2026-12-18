@@ -174,14 +174,32 @@ app.post('/api/avatar/motion',express.json({limit:'4kb'}),async(req,res)=>{
       leftShoulder:[-85,85],leftElbow:[0,135],rightShoulder:[-85,85],rightElbow:[0,135],
       leftHip:[-50,50],leftKnee:[0,110],rightHip:[-50,50],rightKnee:[0,110],leftWrist:[-65,65],rightWrist:[-65,65],leftAnkle:[-35,35],rightAnkle:[-35,35]
     };
-    if(!Array.isArray(plan.keyframes)||plan.keyframes.length<2)throw Object.assign(new Error('MOTION_PLAN_INVALID'),{status:502});
+    const isDance=/\\b(dance|dancing|boogie|groove)\\b|ارقص|رقص/i.test(instruction);
+    // Gemma occasionally returns a syntactically valid but incomplete plan. Keep a
+    // graceful, expressive dance fallback so a broad multi-limb request never fails.
+    const danceFallback=()=>{
+      const duration=3000, poses=[
+        {rootX:0,rootY:0,rootRotate:-5,leftShoulder:42,leftElbow:72,rightShoulder:-28,rightElbow:38,leftWrist:18,rightWrist:-12,leftHip:-24,leftKnee:34,rightHip:20,rightKnee:8,leftAnkle:12,rightAnkle:-8},
+        {rootX:-5,rootY:-5,rootRotate:7,leftShoulder:18,leftElbow:34,rightShoulder:58,rightElbow:88,leftWrist:-22,rightWrist:28,leftHip:22,leftKnee:8,rightHip:-28,rightKnee:42,leftAnkle:-12,rightAnkle:16},
+        {rootX:4,rootY:-2,rootRotate:-7,leftShoulder:-24,leftElbow:42,rightShoulder:38,rightElbow:64,leftWrist:26,rightWrist:-18,leftHip:-30,leftKnee:46,rightHip:26,rightKnee:12,leftAnkle:18,rightAnkle:-14},
+        {rootX:5,rootY:-6,rootRotate:6,leftShoulder:56,leftElbow:86,rightShoulder:14,rightElbow:32,leftWrist:-16,rightWrist:22,leftHip:24,leftKnee:10,rightHip:-24,rightKnee:38,leftAnkle:-14,rightAnkle:18},
+        {rootX:0,rootY:0,rootRotate:0,leftShoulder:32,leftElbow:58,rightShoulder:32,rightElbow:58,leftWrist:0,rightWrist:0,leftHip:0,leftKnee:18,rightHip:0,rightKnee:18,leftAnkle:0,rightAnkle:0}
+      ];
+      return {duration,keyframes:poses.map((joints,i)=>({at:i*750,joints}))};
+    };
+    const validFrames=Array.isArray(plan?.keyframes)&&plan.keyframes.length>=2;
+    if(!validFrames){
+      if(!isDance)throw Object.assign(new Error('MOTION_PLAN_INVALID'),{status:502});
+      plan=danceFallback();
+    }
+    const finalDuration=Math.round(clampMotionNumber(plan.duration,900,3500,isDance?3000:1800));
     const keyframes=plan.keyframes.slice(0,5).map((frame,index)=>{
       const joints={};
       for(const [key,range] of Object.entries(ranges))joints[key]=clampMotionNumber(frame?.joints?.[key],range[0],range[1],0);
-      return {at:Math.round(clampMotionNumber(frame?.at,0,duration,index===0?0:duration)),joints};
+      return {at:Math.round(clampMotionNumber(frame?.at,0,finalDuration,index===0?0:finalDuration)),joints};
     }).sort((a,b)=>a.at-b.at);
-    keyframes[0].at=0;keyframes[keyframes.length-1].at=duration;
-    res.json({ok:true,duration,keyframes});
+    keyframes[0].at=0;keyframes[keyframes.length-1].at=finalDuration;
+    res.json({ok:true,duration:finalDuration,keyframes});
   }catch(e){
     const status=e.status||500;
     console.error('Avatar motion request failed',status,e.message);
