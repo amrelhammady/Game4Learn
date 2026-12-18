@@ -27,12 +27,12 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
 <main>
  <div class="top"><div class="brand">🇪🇬 Questorya <span>Character Animation Lab</span></div><a class="back" href="index.html">← Back to Questorya</a></div>
  <h1>Bring your Questorya heroes to life</h1>
- <p class="intro">Choose an original character, then try full-body articulated animations. These motions run locally in your browser.</p>
+ <p class="intro">Choose an original character and test the available OpenBone motion clips. More detailed limb animation will be enabled as each layered rig is prepared.</p>
  <div class="layout">
   <section class="card">
    <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Original articulated character</b><span class="pill">OpenBone · Free runtime</span></div>
    <div id="avatarStage" aria-label="OpenBone skeletal character preview"><canvas id="openboneCanvas" aria-label="OpenBone animation canvas" style="display:none;width:100%;height:100%"></canvas><img id="characterArt" alt="Omar, Questorya character"><span class="stage-glow" aria-hidden="true"></span></div>
-   <p class="note" style="margin-top:10px">Original portraits remain visible until their OpenBone skeletal rigs are exported. Once a rig is added, this preview plays real bone animations. Select a hero below.</p>
+   <p class="note" style="margin-top:10px">Omar currently has a prototype rig that moves the portrait as one piece. Full head, arm and hand articulation requires separated artwork layers. The other heroes still show their original portraits.</p>
    <div class="avatar-gallery" id="avatarGallery" aria-label="All Questorya characters">
     <button class="avatar-tile active" type="button" data-character="omar"><img src="assets/avatar-omar.png?v=questorya-originals-20261218b" alt="Omar"><span>Omar</span></button>
     <button class="avatar-tile" type="button" data-character="laila"><img src="assets/avatar-laila.png?v=questorya-originals-20261218b" alt="Laila"><span>Laila</span></button>
@@ -43,7 +43,7 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
   <section class="card">
    <div class="controls">
     <b>Choose an animation</b>
-    <p class="note">These controls call named animations in the selected OpenBone rig. Animation names must match the exported rig.</p>
+    <p class="note">These controls play named clips when the selected character has a compatible OpenBone rig. Omar's current prototype has limited whole-portrait movement.</p>
     <div class="motion-grid" id="motionGrid">
      <button class="btn secondary" data-motion="idle">🌿 Idle / Breathe</button>
      <button class="btn secondary" data-motion="talk">💬 Talk / Gesture</button>
@@ -83,7 +83,7 @@ async function loadOpenBone(name,motion){
   if(bonePlayer){bonePlayer.dispose();bonePlayer=null;}
   boneCanvas.style.display='block';art.style.display='none';
   bonePlayer=new boneModule.Player({canvas:boneCanvas,src:rigFiles[name],animation:motion,fit:'contain',background:null,audio:false});
-  await bonePlayer.ready;\n  if(motion&&typeof bonePlayer.playAnimation==='function')bonePlayer.playAnimation(motion,true);\n  return true;
+  await bonePlayer.ready;\n  if(motion&&bonePlayer.instance)bonePlayer.instance.play(motion,true);\n  return true;
  }catch(error){
   if(bonePlayer){try{bonePlayer.dispose()}catch(_){}bonePlayer=null;}
   boneCanvas.style.display='none';art.style.display='block';
@@ -97,23 +97,23 @@ const motions=['idle','talk','wave','dance','happy','celebrate','think','explain
 let activeMotion='idle',resetTimer=0;
 const names={omar:'Omar',laila:'Laila',youssef:'Youssef',nour:'Nour'};
 function setStatus(message){status.textContent=message;}
-function loadCharacter(name){
+async function loadCharacter(name){
  if(!names[name])name='omar';
  choice.value=name;
  art.onerror=()=>{art.onerror=null;art.src='assets/avatar-'+name+'.png';setStatus('Showing the original portrait while its rig reloads.');};
  art.src='assets/avatar-'+name+'.png?v=questorya-originals-20261218b';
- loadOpenBone(name,activeMotion);
+ const rigReady=await loadOpenBone(name,activeMotion);
  art.alt=names[name]+' — original Questorya animated character';
  document.querySelectorAll('.avatar-tile').forEach(tile=>tile.classList.toggle('active',tile.dataset.character===name));
- setStatus(names[name]+' is ready. Choose a movement.');
+ setStatus(rigReady ? names[name]+' rig loaded. Choose a movement.' : names[name]+' original portrait loaded. Rig not yet available.');\n return rigReady;
 }
-function playMotion(motion){
+async function playMotion(motion){
  if(!motions.includes(motion))motion='idle';
  activeMotion=motion;clearTimeout(resetTimer);
  loadCharacter(choice.value);
  document.querySelectorAll('[data-motion]').forEach(button=>button.classList.toggle('active',button.dataset.motion===motion));
  const labels={idle:'breathing and balancing',talk:'talking with hand gestures',wave:'waving hello',dance:'dancing',happy:'doing a happy hop',celebrate:'celebrating',think:'thinking',explain:'explaining with gestures',sad:'looking sad',sleep:'sleeping'};
- setStatus(names[choice.value]+' is '+labels[motion]+'.');
+ setStatus(rigReady ? names[choice.value]+' is '+labels[motion]+'.' : names[choice.value]+' original portrait is shown; its articulated rig is not ready yet.');
  if(['wave','happy','celebrate'].includes(motion))resetTimer=setTimeout(()=>playMotion('idle'),2600);
 }
 choice.addEventListener('change',()=>loadCharacter(choice.value));
