@@ -61,6 +61,8 @@
  ];
  function command(text){
   const q=String(text||'').trim();if(!q)return null;
+  const explicit=/^(?:questy\\b|hey questy\\b|please\\b|make (?:questy|the avatar)\\b|(?:stop|rest|stand still|idle|wave|say hi|hello|dance|boogie|groove|moonwalk|celebrate|cheer|victory|happy|smile|excited|jump|hop|think|wonder|confused|explain|teach|present|point|sleep|sleepy|sad|talk|speak)\\b|(?:خلي كويستي|يا كويستي|كويستي|توقف|قف|اهدأ|استرح|لوح|سلم|رحب|ارقص|رقص|احتفل|افرح|اقفز|فكر|اشرح|وضح|نم|حزين|تكلم|تحدث))/i.test(q);
+  if(!explicit)return null;
   const hit=commandRules.find(x=>x.re.test(q));if(!hit)return null;
   const seconds=(q.match(/\b(\d{1,2})\s*(?:seconds?|secs?)\b/i)||[])[1];
   const duration=seconds?Math.max(700,Math.min(12000,Number(seconds)*1000)):hit.state==='idle'?0:3000;
