@@ -168,3 +168,33 @@ body{background:#dceff0}.app{background:linear-gradient(180deg,#bfe8ed 0%,#f8e9c
 @media(max-width:560px){.map-assistant-dock{inset-inline-end:9px;bottom:12px;max-width:45%}.map-assistant-speech{font-size:10px;padding:7px 9px;max-width:175px}.map-companion{width:66px;height:73px}.map-companion-name{font-size:10px}.companion-online{display:none}.companion-chatbox form{padding:9px}.companion-chatbox form button{min-width:68px}}
 @media(prefers-reduced-motion:reduce){.map-companion{animation:none}}
 
+
+
+/* QUESTY ANIMATION PAD — always visible directly below the chat composer */
+.companion-chatbox .questy-animation-controls{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:relative;z-index:2;width:100%;min-height:86px;
+ padding:13px 14px 15px!important;margin:0!important;
+ background:linear-gradient(135deg,#eaf8ff 0%,#fff2cf 100%)!important;
+ border-top:3px solid #e2b34e!important;
+}
+.companion-chatbox .questy-animation-title{
+ display:block!important;color:#173b58!important;font-size:15px!important;
+ font-weight:1000!important;margin:0 0 10px!important;
+}
+.companion-chatbox .questy-animation-buttons{
+ display:flex!important;flex-wrap:wrap!important;gap:8px!important;
+}
+.companion-chatbox .questy-animation-buttons button{
+ display:inline-flex!important;align-items:center;justify-content:center;
+ min-height:38px;padding:7px 12px!important;border:2px solid #b8d4df!important;
+ border-radius:22px!important;background:#fff!important;color:#173b58!important;
+ font-size:13px!important;font-weight:1000!important;cursor:pointer!important;
+ box-shadow:0 3px 0 #a9c2cc!important;
+}
+.companion-chatbox .questy-animation-buttons button[aria-pressed=true]{
+ background:#ffe39a!important;border-color:#d69a27!important;
+}
+@media(max-width:600px){
+ .companion-chatbox .questy-animation-buttons button{flex:1 1 calc(33.333% - 8px);padding:8px 4px!important}
+}
