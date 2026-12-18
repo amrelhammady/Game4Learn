@@ -33,9 +33,16 @@
   if(!el)return;
   el.classList.remove(...Array.from(el.classList).filter(c=>c.startsWith('avatar-motion-')));
   void el.offsetWidth;el.classList.add('avatar-motion-'+s);el.dataset.motion=s;
-  const src=el.getAttribute('src')||'';
-  if(/avatar-(?:omar|laila|youssef|nour)-rig\.svg(?:#|$)/.test(src)){
-   const clean=src.split('#')[0];const target=clean+'#motion-'+s;
+  let src=el.getAttribute('src')||'';
+  if(el.dataset.aiMotionBase){
+   const blob=el.dataset.aiMotionBlob,base=el.dataset.aiMotionBase;
+   delete el.dataset.aiMotionBase;delete el.dataset.aiMotionBlob;
+   if(blob)URL.revokeObjectURL(blob);
+   src=base;el.setAttribute('src',base+'#motion-'+s);
+  }else if(/avatar-(?:omar|laila|youssef|nour)-rig\.svg(?:[?#]|$)/.test(src)){
+   let clean=src.split('#')[0];
+   if(!/[?&]rig=joint-ai-20261218a/.test(clean))clean+=(clean.includes('?')?'&':'?')+'rig=joint-ai-20261218a';
+   const target=clean+'#motion-'+s;
    if(src!==target)el.setAttribute('src',target);
   }
  }
@@ -114,7 +121,8 @@
  async function buildAnimatedRig(el,plan){
   const existing=el.dataset.aiMotionBase;
   const src=existing||el.getAttribute('src')||'';
-  const base=src.split('#')[0];
+  let base=src.split('#')[0];
+  if(!/[?&]rig=joint-ai-20261218a/.test(base))base+=(base.includes('?')?'&':'?')+'rig=joint-ai-20261218a';
   if(!/avatar-(?:omar|laila|youssef|nour)-rig\.svg(?:$|[?#])/.test(base))return false;
   const response=await fetch(base,{cache:'force-cache',credentials:'same-origin'});
   if(!response.ok)throw new Error('Could not load the character rig.');
