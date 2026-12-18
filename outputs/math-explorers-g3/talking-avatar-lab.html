@@ -12,8 +12,8 @@ h1{font-size:clamp(26px,4vw,38px);margin:24px 0 6px}.intro{margin:0 0 20px;color
 .card{background:#fffdf8;border:2px solid white;border-radius:22px;padding:18px;box-shadow:0 12px 30px #18365318}
 #avatarStage{height:430px;min-height:330px;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#ffffff 0,#edf5ed 58%,#d8e7e4 100%);position:relative}
 #avatarStage{display:flex;align-items:center;justify-content:center}
-#characterArt{height:100%;width:100%;object-fit:contain;display:block;position:relative;z-index:1}
-#mouth{display:none}
+#characterArt{height:100%;width:100%;object-fit:contain;display:block;position:relative;z-index:1;transition:transform .18s ease}#avatarStage.speaking #characterArt{animation:avatarTalkBob .42s ease-in-out infinite alternate}@keyframes avatarTalkBob{from{transform:translateY(0) scale(1)}to{transform:translateY(-3px) scale(1.008)}}
+#mouth{position:absolute;z-index:3;left:50%;top:57%;width:28px;height:12px;border-radius:50%;background:#682a28;border:1px solid #3d1718;transform:translate(-50%,-50%) scaleY(.08);transform-origin:center;opacity:0;pointer-events:none;box-shadow:inset 0 2px 0 #b76b63}#avatarStage.speaking #mouth{opacity:.94;animation:mouthTalk .16s ease-in-out infinite alternate}@keyframes mouthTalk{from{transform:translate(-50%,-50%) scaleY(.12)}to{transform:translate(-50%,-50%) scaleY(.95)}}
 #mouth:after{content:"";position:absolute;left:25%;right:25%;bottom:1px;height:2px;border-radius:50%;background:#ef9a9c;opacity:.8}
 #avatarStage.speaking #mouth{opacity:.96;box-shadow:0 0 4px #5b241f55}
 #avatarStage .stage-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,#fff9 0,transparent 60%);pointer-events:none}
@@ -79,7 +79,7 @@ function loadCharacter(name){
  art.src=characterSrc(name);
  art.alt=name.charAt(0).toUpperCase()+name.slice(1)+' — original Questorya character';
  mouth.style.left='50%';
- mouth.style.top=({omar:'58%',laila:'58%',youssef:'58%',nour:'58%'})[name];
+ mouth.style.top=({omar:'57%',laila:'57%',youssef:'57%',nour:'57%'})[name];
  mouth.style.setProperty('--mouth-open','.18');
  setStatus(name.charAt(0).toUpperCase()+name.slice(1)+' is ready.');
 }
