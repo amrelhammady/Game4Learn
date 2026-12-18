@@ -43,7 +43,7 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
   <section class="card">
    <div class="controls">
     <b>Choose an animation</b>
-    <p class="note">These controls play named clips when the selected character has a compatible OpenBone rig. Omar's current prototype has limited whole-portrait movement.</p>
+    <p class="note">These controls play named clips on the selected character's exported OpenBone rig. Omar's layered rig is an early prototype; the other heroes retain their original portraits until their rigs are ready.</p>
     <div class="motion-grid" id="motionGrid">
      <button class="btn secondary" data-motion="idle">🌿 Idle / Breathe</button>
      <button class="btn secondary" data-motion="talk">💬 Talk / Gesture</button>
@@ -76,7 +76,7 @@ const boneCanvas=document.getElementById('openboneCanvas');
 const status=document.getElementById('status');
 const choice=document.getElementById('avatarChoice');
 let bonePlayer=null,boneModule=null,activeMotion='idle',resetTimer=0;
-const rigFiles={omar:'assets/questorya-omar.obone',laila:'assets/questorya-laila.obone',youssef:'assets/questorya-youssef.obone',nour:'assets/questorya-nour.obone'};
+const rigFiles={omar:'assets/questorya-omar-layered.obone',laila:'assets/questorya-laila.obone',youssef:'assets/questorya-youssef.obone',nour:'assets/questorya-nour.obone'};
 const names={omar:'Omar',laila:'Laila',youssef:'Youssef',nour:'Nour'};
 const motions=['idle','talk','wave','dance','happy','celebrate','think','explain','sad','sleep'];
 function setStatus(message){status.textContent=message;}
