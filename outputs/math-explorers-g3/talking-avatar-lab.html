@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Questorya · Talking Avatar Lab</title>
+<style>
+:root{color-scheme:light;--navy:#183653;--gold:#f6bd4b;--paper:#fffaf0;--teal:#38a99b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#d8eeee,#fff1d3);font:16px/1.5 system-ui,sans-serif;color:var(--navy);min-height:100vh}
+main{max-width:1050px;margin:auto;padding:24px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:24px;font-weight:900}.brand span{color:#c58222}.back{color:var(--navy);font-weight:800}
+h1{font-size:clamp(26px,4vw,38px);margin:24px 0 6px}.intro{margin:0 0 20px;color:#496276}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:18px}
+.card{background:#fffdf8;border:2px solid white;border-radius:22px;padding:18px;box-shadow:0 12px 30px #18365318}
+#avatarStage{height:430px;min-height:330px;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#ffffff 0,#edf5ed 58%,#d8e7e4 100%);position:relative}
+#avatarStage canvas{display:block;width:100%;height:100%}
+.controls{display:grid;gap:12px}.field{display:grid;gap:5px;font-weight:800}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:2px solid #d9e4df;border-radius:12px;font:inherit;color:var(--navy);background:white}
+textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:900;background:linear-gradient(#ffe08b,#f6bd4b);color:#563912;cursor:pointer}.btn.secondary{background:#e5f1f2;color:#24485b}.btn:disabled{opacity:.5;cursor:wait}
+.note{font-size:13px;color:#607487;margin:0}.status{min-height:24px;font-weight:800;color:#247568}.pill{display:inline-flex;background:#e8f6ef;color:#28634f;border-radius:30px;padding:4px 10px;font-size:12px;font-weight:900}
+@media(max-width:760px){.layout{grid-template-columns:1fr}#avatarStage{height:390px}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/","@interviewflowai/talking-avatar":"https://cdn.jsdelivr.net/npm/@interviewflowai/talking-avatar@0.3.1/dist/index.js"}}
+</script>
+<script src="https://js.puter.com/v2/"></script>
+</head>
+<body>
+<main>
+ <div class="top"><div class="brand">🇪🇬 Questorya <span>Talking Avatar Lab</span></div><a class="back" href="index.html">← Back to Questorya</a></div>
+ <h1>Try the open-source talking avatar</h1>
+ <p class="intro">This is an isolated experiment using the free MIT Talking Avatar SDK. It tests real audio-driven lip sync before we decide how to use it in Questorya.</p>
+ <div class="layout">
+  <section class="card">
+   <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Live 3D avatar preview</b><span class="pill">Runs in your browser</span></div>
+   <div id="avatarStage" aria-label="3D talking avatar preview"></div>
+   <p class="note" style="margin-top:10px">The built-in avatars are generic 3D characters, not the current Questorya artwork. This is only a technology test.</p>
+  </section>
+  <section class="card">
+   <div class="controls">
+    <label class="field">Choose a test character
+     <select id="avatarChoice"><option value="male">Male avatar</option><option value="female">Female avatar</option><option value="omar">Generated Omar</option><option value="laila">Generated Laila</option><option value="youssef">Generated Youssef</option><option value="nour">Generated Nour</option><option value="maya">Maya</option><option value="freya">Freya</option></select>
+    </label>
+    <label class="field">Text for the avatar to say
+     <textarea id="speechText">Hello! I'm Questy. Welcome to our learning adventure. Let's solve a fun math challenge together!</textarea>
+    </label>
+    <label class="row" style="font-weight:800"><input id="testMode" type="checkbox" checked> Use sample audio (test mode)</label>
+    <p class="note">Test mode requests sample audio without consuming TTS credits. Turn it off to generate your own speech through Puter; Puter uses a user-pays model, so the signed-in user may be asked to cover usage.</p>
+    <div class="row">
+     <button class="btn" id="speakBtn" disabled>▶ Speak & lip-sync</button>
+     <button class="btn secondary" id="stopBtn" disabled>■ Stop</button>
+    </div>
+    <div class="status" id="status" role="status">Loading the 3D avatar and lip-sync model…</div>
+    <p class="note">No microphone is used. Audio is processed locally by the lip-sync SDK; the TTS request is handled by Puter only when you press Speak.</p>
+   </div>
+  </section>
+ </div>
+</main>
+<script type="module">
+import {AVATARS,TalkingAvatar} from '@interviewflowai/talking-avatar';
+const stage=document.getElementById('avatarStage'),status=document.getElementById('status'),speakBtn=document.getElementById('speakBtn'),stopBtn=document.getElementById('stopBtn'),choice=document.getElementById('avatarChoice');
+let avatar=null,busy=false;
+const setStatus=t=>status.textContent=t;
+const avatarUrl=key=>AVATARS[key]||AVATARS.male;
+try{
+ avatar=new TalkingAvatar({container:stage,avatarUrl:avatarUrl(choice.value),onError:e=>setStatus('Avatar error: '+(e?.message||e))});
+ await avatar.ready;
+ speakBtn.disabled=false;setStatus('Ready. Press Speak & lip-sync to test it.');
+}catch(e){setStatus('Could not load the avatar: '+(e?.message||e));}
+choice.addEventListener('change',async()=>{
+ if(!avatar)return;
+ speakBtn.disabled=true;setStatus('Loading selected character…');
+ try{avatar.stopSpeaking();await avatar.setAvatar(avatarUrl(choice.value));setStatus('Character ready.');}
+ catch(e){setStatus('Could not load this character: '+(e?.message||e));}
+ finally{speakBtn.disabled=false;}
+});
+speakBtn.addEventListener('click',async()=>{
+ if(!avatar||busy)return;
+ const text=document.getElementById('speechText').value.trim();
+ if(!text){setStatus('Enter a short sentence first.');return;}
+ busy=true;speakBtn.disabled=true;stopBtn.disabled=false;
+ try{
+  setStatus('Generating speech…');
+  if(!window.puter?.ai?.txt2speech)throw new Error('Puter TTS did not load. Refresh the page and try again.');
+  const audio=await window.puter.ai.txt2speech(text,document.getElementById('testMode').checked);
+  if(!audio?.src)throw new Error('The TTS service returned no playable audio.');
+  setStatus('Speaking with real-time lip sync…');
+  await avatar.speak(audio.src);
+  setStatus('Finished. Try another sentence or character.');
+ }catch(e){setStatus('Could not speak: '+(e?.message||e));}
+ finally{busy=false;speakBtn.disabled=false;stopBtn.disabled=true;}
+});
+stopBtn.addEventListener('click',()=>{avatar?.stopSpeaking();busy=false;speakBtn.disabled=false;stopBtn.disabled=true;setStatus('Stopped.');});
+window.addEventListener('pagehide',()=>avatar?.dispose());
+</script>
+</body></html>
