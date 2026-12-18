@@ -149,7 +149,7 @@ app.post('/api/avatar/motion',express.json({limit:'4kb'}),async(req,res)=>{
   res.setHeader('Cache-Control','no-store');
   try{
     const user=await requireStudentAssistantUser(req);
-    const instruction=String(req.body?.instruction||'').replace(/[\\u0000-\\u001f]/g,' ').trim().slice(0,360);
+    const instruction=String(req.body?.instruction||'').replace(/[\u0000-\u001f]/g,' ').trim().slice(0,360);
     if(!instruction)return res.status(400).json({code:'MOTION_INSTRUCTION_REQUIRED'});
     const now=Date.now(),last=avatarMotionLastRequest.get(user.id)||0;
     if(now-last<2200)return res.status(429).json({code:'TRY_AGAIN_SOON'});
