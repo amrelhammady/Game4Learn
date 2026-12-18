@@ -82,7 +82,8 @@
   root:'root',leftShoulder:'joint-left-shoulder',leftElbow:'joint-left-elbow',
   rightShoulder:'joint-right-shoulder',rightElbow:'joint-right-elbow',
   leftHip:'joint-left-hip',leftKnee:'joint-left-knee',
-  rightHip:'joint-right-hip',rightKnee:'joint-right-knee'
+  rightHip:'joint-right-hip',rightKnee:'joint-right-knee',
+  leftWrist:'joint-left-wrist',rightWrist:'joint-right-wrist',leftAnkle:'joint-left-ankle',rightAnkle:'joint-right-ankle'
  };
  let aiTimer=0,aiRequest=0,activeBlobs=[];
  function isDirectedOrder(text){
@@ -94,7 +95,7 @@
  function aiKeyframesCss(plan){
   const duration=Math.max(900,Math.min(3500,Number(plan.duration)||1800));
   const frames=(plan.keyframes||[]).slice(0,5);
-  const names={root:'qAiRoot',leftShoulder:'qAiLeftShoulder',leftElbow:'qAiLeftElbow',rightShoulder:'qAiRightShoulder',rightElbow:'qAiRightElbow',leftHip:'qAiLeftHip',leftKnee:'qAiLeftKnee',rightHip:'qAiRightHip',rightKnee:'qAiRightKnee'};
+  const names={root:'qAiRoot',leftShoulder:'qAiLeftShoulder',leftElbow:'qAiLeftElbow',rightShoulder:'qAiRightShoulder',rightElbow:'qAiRightElbow',leftHip:'qAiLeftHip',leftKnee:'qAiLeftKnee',rightHip:'qAiRightHip',rightKnee:'qAiRightKnee',leftWrist:'qAiLeftWrist',rightWrist:'qAiRightWrist',leftAnkle:'qAiLeftAnkle',rightAnkle:'qAiRightAnkle'};
   const css=[];
   const pct=f=>Math.max(0,Math.min(100,Number(f.at)/duration*100));
   const val=(j,k)=>Number(j?.[k])||0;
@@ -112,7 +113,7 @@
     'joint-left-shoulder':'166px 229px','joint-left-elbow':'124px 191px',
     'joint-right-shoulder':'255px 245px','joint-right-elbow':'295px 268px',
     'joint-left-hip':'151px 386px','joint-left-knee':'181px 444px',
-    'joint-right-hip':'218px 387px','joint-right-knee':'258px 437px'
+    'joint-right-hip':'218px 387px','joint-right-knee':'258px 437px','joint-left-wrist':'111px 135px','joint-right-wrist':'326px 335px','joint-left-ankle':'151px 478px','joint-right-ankle':'245px 474px'
    }[id];
    rules.push('#'+id+'{transform-box:view-box;transform-origin:'+origin+';animation:'+name+' '+duration+'ms cubic-bezier(.22,.7,.25,1) 1 both}');
   }
