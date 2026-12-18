@@ -70,7 +70,85 @@
   return {state:hit.state,duration,matched:true};
  }
 
- window.QuestoryaAvatarMotion={set,play,command,get state(){return current},stop(){clearTimeout(timer);set('idle')}};
+
+ const AI_JOINTS={
+  root:'root',leftShoulder:'joint-left-shoulder',leftElbow:'joint-left-elbow',
+  rightShoulder:'joint-right-shoulder',rightElbow:'joint-right-elbow',
+  leftHip:'joint-left-hip',leftKnee:'joint-left-knee',
+  rightHip:'joint-right-hip',rightKnee:'joint-right-knee'
+ };
+ let aiTimer=0,aiRequest=0,activeBlobs=[];
+ function isDirectedOrder(text){
+  const q=String(text||'').trim();
+  const pref=/^(?:hey\\s+)?questy[,!:\\s]+|^(?:يا\\s+)?كويستي[،,:!\\s]+|^(?:make|move|animate)\\s+(?:questy|the avatar|your body)\\b/i.test(q);
+  const action=/\\b(move|turn|look|point|raise|lower|lift|wave|walk|run|jump|sit|stand|dance|clap|spin|nod|shake|stretch|bow|kneel|reach|cross|fold|open|close|lean|step|kick|punch|salute|shrug|squat|pose|gesture|face|bend)\\b|حرّك|حرك|لف|بص|انظر|أشر|اشاور|ارفع|اخفض|لوّح|لوح|امش|اجري|اقفز|اجلس|قف|ارقص|صفق|انحني|انحنى|مد|اطوي|افتح|اقفل|ميل|خطوة|ركلة|قفز|اتجه|استدر/i.test(q);
+  return pref&&action;
+ }
+ function aiKeyframesCss(plan){
+  const duration=Math.max(900,Math.min(3500,Number(plan.duration)||1800));
+  const frames=(plan.keyframes||[]).slice(0,5);
+  const names={root:'qAiRoot',leftShoulder:'qAiLeftShoulder',leftElbow:'qAiLeftElbow',rightShoulder:'qAiRightShoulder',rightElbow:'qAiRightElbow',leftHip:'qAiLeftHip',leftKnee:'qAiLeftKnee',rightHip:'qAiRightHip',rightKnee:'qAiRightKnee'};
+  const css=[];
+  const pct=f=>Math.max(0,Math.min(100,Number(f.at)/duration*100));
+  const val=(j,k)=>Number(j?.[k])||0;
+  const rootFrames=frames.map(f=>{const j=f.joints||{};return `${pct(f)}%{transform:translate(${val(j,'rootX')}px,${val(j,'rootY')}px) rotate(${val(j,'rootRotate')}deg)}`}).join('');
+  css.push(`@keyframes qAiRoot{${rootFrames}}`);
+  for(const [key,name] of Object.entries(names).filter(([k])=>k!=='root')){
+   const prop=key;
+   const body=frames.map(f=>`${pct(f)}%{transform:rotate(${val(f.joints,prop)}deg)}`).join('');
+   css.push(`@keyframes ${name}{${body}}`);
+  }
+  const rules=['#skeleton{transform-box:view-box;transform-origin:200px 310px;animation:qAiRoot '+duration+'ms cubic-bezier(.22,.7,.25,1) 1 both}'];
+  for(const [key,name] of Object.entries(names).filter(([k])=>k!=='root')){
+   const id=AI_JOINTS[key];
+   const origin={
+    'joint-left-shoulder':'166px 229px','joint-left-elbow':'124px 191px',
+    'joint-right-shoulder':'255px 245px','joint-right-elbow':'295px 268px',
+    'joint-left-hip':'151px 386px','joint-left-knee':'181px 444px',
+    'joint-right-hip':'218px 387px','joint-right-knee':'258px 437px'
+   }[id];
+   rules.push('#'+id+'{transform-box:view-box;transform-origin:'+origin+';animation:'+name+' '+duration+'ms cubic-bezier(.22,.7,.25,1) 1 both}');
+  }
+  return css.join('')+rules.join('');
+ }
+ async function buildAnimatedRig(el,plan){
+  const existing=el.dataset.aiMotionBase;
+  const src=existing||el.getAttribute('src')||'';
+  const base=src.split('#')[0];
+  if(!/avatar-(?:omar|laila|youssef|nour)-rig\\.svg(?:$|[?#])/.test(base))return false;
+  const response=await fetch(base,{cache:'force-cache',credentials:'same-origin'});
+  if(!response.ok)throw new Error('Could not load the character rig.');
+  let svg=await response.text();
+  svg=svg.replace(/(xlink:href|href)="([^"#]+\\.(?:png|webp|jpg))"/gi,(all,attr,ref)=>attr+'="'+new URL(ref,base).href+'"');
+  svg=svg.replace('</svg>','<style id="questy-ai-joint-motion">'+aiKeyframesCss(plan)+'</style></svg>');
+  const blob=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+  if(el.dataset.aiMotionBlob)URL.revokeObjectURL(el.dataset.aiMotionBlob);
+  el.dataset.aiMotionBase=base;
+  el.dataset.aiMotionBlob=blob;
+  el.src=blob;
+  return true;
+ }
+ async function requestAI(instruction){
+  clearTimeout(timer);clearTimeout(aiTimer);const requestId=++aiRequest;
+  const token=typeof window.getQuestoryaAccessToken==='function'?await window.getQuestoryaAccessToken(true):'';
+  if(!token)throw new Error('Please sign in again before giving Questy movement orders.');
+  const response=await fetch('/api/avatar/motion',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},credentials:'same-origin',cache:'no-store',body:JSON.stringify({instruction:String(instruction||'').slice(0,360)})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.code==='CLOUDFLARE_AI_NOT_CONFIGURED'?'The AI motion director is not configured on the server.':data.code==='TRY_AGAIN_SOON'?'Please wait a moment before giving another movement order.':data.code==='STUDENT_RECORD_REQUIRED'?'Your student profile is not ready yet.':data.code==='STUDENT_ACCOUNT_REQUIRED'?'Please sign in with your student account.':'Questy could not create that movement. Please try a different instruction.');
+  if(requestId!==aiRequest)return {cancelled:true};
+  const images=IDS.map(id=>document.getElementById(id)).filter(Boolean);
+  let applied=0;
+  for(const el of images)if(await buildAnimatedRig(el,data))applied++;
+  if(!applied)throw new Error('Choose one of the four built-in Questorya characters to use articulated movement.');
+  current='ai';images.forEach(el=>el.dataset.motion='ai');
+  aiTimer=setTimeout(()=>{if(requestId!==aiRequest)return;images.forEach(el=>{
+   if(el.dataset.aiMotionBase){const base=el.dataset.aiMotionBase,blob=el.dataset.aiMotionBlob;el.removeAttribute('data-ai-motion-base');el.removeAttribute('data-ai-motion-blob');if(blob)URL.revokeObjectURL(blob);el.src=base+'#motion-idle';}
+   el.classList.remove(...Array.from(el.classList).filter(x=>x.startsWith('avatar-motion-')));
+  });current='idle';},Math.max(900,Number(data.duration)||1800)+120);
+  return data;
+ }
+
+ window.QuestoryaAvatarMotion={set,play,command,isDirectedOrder,requestAI,get state(){return current},stop(){clearTimeout(timer);clearTimeout(aiTimer);aiRequest++;set('idle')}};
  window.addEventListener('questorya:avatar-motion',e=>{const x=e.detail||{};play(x.state||'idle',x.duration??2600)});
  window.addEventListener('questy:response-start',()=>set('talk'));
  window.addEventListener('questy:response-end',()=>play('happy',900));
