@@ -13,9 +13,9 @@ h1{font-size:clamp(26px,4vw,38px);margin:24px 0 6px}.intro{margin:0 0 20px;color
 #avatarStage{height:430px;min-height:330px;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#ffffff 0,#edf5ed 58%,#d8e7e4 100%);position:relative}
 #avatarStage{display:flex;align-items:center;justify-content:center}
 #characterArt{height:100%;width:100%;object-fit:contain;display:block;position:relative;z-index:1}
-#mouth{position:absolute;z-index:2;left:50%;top:29%;width:17px;height:8px;border-radius:50% 50% 55% 55%;background:#5b241f;border:1px solid #3f1715;transform:translate(-50%,-50%) scaleY(.18);transform-origin:center;opacity:.9;pointer-events:none}
+#mouth{position:absolute;z-index:2;left:50%;top:54%;width:29px;height:13px;border-radius:48% 48% 55% 55%;background:#64251f;border:1px solid #3f1715;transform:translate(-50%,-50%) scaleY(.08);transform-origin:center;opacity:0;pointer-events:none;box-shadow:inset 0 2px 0 #a85b50}
 #mouth:after{content:"";position:absolute;left:25%;right:25%;bottom:1px;height:2px;border-radius:50%;background:#ef9a9c;opacity:.8}
-#avatarStage.speaking #mouth{box-shadow:0 0 4px #5b241f55}
+#avatarStage.speaking #mouth{opacity:.96;box-shadow:0 0 4px #5b241f55}
 #avatarStage .stage-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,#fff9 0,transparent 60%);pointer-events:none}
 .controls{display:grid;gap:12px}.field{display:grid;gap:5px;font-weight:800}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:2px solid #d9e4df;border-radius:12px;font:inherit;color:var(--navy);background:white}
 textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:900;background:linear-gradient(#ffe08b,#f6bd4b);color:#563912;cursor:pointer}.btn.secondary{background:#e5f1f2;color:#24485b}.btn:disabled{opacity:.5;cursor:wait}
@@ -27,12 +27,12 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
 <main>
  <div class="top"><div class="brand">🇪🇬 Questorya <span>Talking Avatar Lab</span></div><a class="back" href="index.html">← Back to Questorya</a></div>
  <h1>Meet your Questorya characters</h1>
- <p class="intro">This lab now uses the original Questorya character artwork and animated 2D rigs.</p>
+ <p class="intro">This lab uses the original Questorya character artwork with face-aligned speech animation.</p>
  <div class="layout">
   <section class="card">
    <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Original Questorya character</b><span class="pill">Runs in your browser</span></div>
    <div id="avatarStage" aria-label="Questorya original character preview"><img id="characterArt" alt="Omar, Questorya character"><span id="mouth" aria-hidden="true"></span><span class="stage-glow" aria-hidden="true"></span></div>
-   <p class="note" style="margin-top:10px">These are the original Omar, Laila, Youssef and Nour designs. Mouth movement follows the generated speech audio; it is amplitude-based rather than phoneme-perfect.</p>
+   <p class="note" style="margin-top:10px">The original Omar, Laila, Youssef and Nour portraits are preserved. The speaking mouth is now aligned with the face instead of floating near the forehead.</p>
   </section>
   <section class="card">
    <div class="controls">
@@ -75,8 +75,8 @@ function loadCharacter(name){
  const file=avatarFiles[name]||avatarFiles.omar;
  art.src='assets/'+file+'#motion-idle';
  art.alt=name.charAt(0).toUpperCase()+name.slice(1)+' — original Questorya character';
- mouth.style.left=({omar:'53%',laila:'55%',youssef:'53%',nour:'54%'})[name];
- mouth.style.top=({omar:'30%',laila:'29%',youssef:'29%',nour:'29%'})[name];
+ mouth.style.left='50%';
+ mouth.style.top=({omar:'54%',laila:'54%',youssef:'54%',nour:'54%'})[name];
  mouth.style.setProperty('--mouth-open','.18');
  setStatus(name.charAt(0).toUpperCase()+name.slice(1)+' is ready.');
 }
@@ -126,7 +126,7 @@ function stopSpeech(){
  if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}
  stage.classList.remove('speaking');
  art.src='assets/'+(avatarFiles[choice.value]||avatarFiles.omar)+'#motion-idle';
- mouth.style.transform='translate(-50%,-50%) scaleY(.18)';
+ mouth.style.transform='translate(-50%,-50%) scaleY(.08)';
  busy=false;speakBtn.disabled=false;stopBtn.disabled=true;
 }
 speakBtn.addEventListener('click',async()=>{
