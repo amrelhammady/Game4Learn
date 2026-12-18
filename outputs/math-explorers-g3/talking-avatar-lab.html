@@ -149,13 +149,13 @@ function renderFrame(now){
  // Rear limbs first; pivots sit at hips and shoulders.
  drawPart('img_leg_left',244,605,110,260,55,12,ll);
  drawPart('img_leg_right',346,605,113,260,56,12,rl);
- drawPart('img_upper_arm_left',166,378,136,160,106,19,la);
- drawPart('img_upper_arm_right',364,378,136,160,30,19,ra);
+ drawPart('img_upper_arm_left',166,378,112,132,88,16,la);
+ drawPart('img_upper_arm_right',364,378,112,132,25,16,ra);
  // Torso and head are kept centered and move as one connected body group.
  ctx.save();ctx.translate(350,540+bob);ctx.rotate(tilt);ctx.drawImage(sprites.img_torso,-89,-140,178,260);ctx.restore();
  // Forearms pivot at elbows and overlap the sleeve ends.
- drawPart('img_forearm_left',158,500,127,208,101,19,la*.35+lf);
- drawPart('img_forearm_right',383,500,135,208,30,19,ra*.35+rf);
+ drawPart('img_forearm_left',158,500,105,172,84,16,la*.35+lf);
+ drawPart('img_forearm_right',383,500,111,172,25,16,ra*.35+rf);
  ctx.save();ctx.translate(350,326+bob);ctx.rotate(head);ctx.drawImage(sprites.img_head,-116,-130,232,260);ctx.restore();
 }
 async function loadCharacter(name){
