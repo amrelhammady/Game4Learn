@@ -150,15 +150,13 @@ function renderFrame(now){
  drawPart('img_leg_left',271.5,611,55,130,27.5,6,ll);
  drawPart('img_leg_right',374,611,56.5,130,28,6,rl);
  // Upper arms: half-size, anchored at the actual shoulder joints.
- drawPart('img_upper_arm_left',236,398,85,100,42,27,0);
- drawPart('img_upper_arm_right',360,398,85,100,80,27,0);
  // Torso and head are kept centered and move as one connected body group.
  ctx.save();ctx.translate(350,540+bob);ctx.rotate(tilt);ctx.drawImage(sprites.img_torso,-110,-140,220,260);ctx.restore();
  // Forearms pivot at elbows and overlap the sleeve ends.
  // Forearms and hands continue directly from the upper-arm elbows.
  drawPart('img_forearm_left',234,488,79.5,130,40,12,la*.35+lf);
  drawPart('img_forearm_right',385,488,84.5,130,40,12,ra*.35+rf);
- ctx.save();ctx.translate(350,318+bob);ctx.rotate(head);ctx.drawImage(sprites.img_head,-116,-130,232,260);ctx.restore();
+ ctx.save();ctx.translate(350,310+bob);ctx.rotate(head);ctx.drawImage(sprites.img_head,-116,-130,232,260);ctx.restore();
 }
 async function loadCharacter(name){
  if(!names[name])name='omar';selected=name;choice.value=name;
