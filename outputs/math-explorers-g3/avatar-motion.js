@@ -27,13 +27,13 @@
  @keyframes qSleep{0%,100%{transform:translateY(2px) rotate(0) scale(1);filter:brightness(.88)}50%{transform:translateY(7px) rotate(2deg) scale(.97);filter:brightness(.78)}}
  @media(prefers-reduced-motion:reduce){#homeAvatar[class*="avatar-motion-"],#companionAvatar[class*="avatar-motion-"],#companionPanelAvatar[class*="avatar-motion-"]{animation:none!important;transition:none!important}}
  `;
- const style=document.createElement('style');style.id='questorya-avatar-motion-styles';style.textContent=css;document.head.append(style);
+ css += `\n #homeAvatar[src*='-rig.svg'].avatar-motion-idle,#companionAvatar[src*='-rig.svg'].avatar-motion-idle,#companionPanelAvatar[src*='-rig.svg'].avatar-motion-idle,#homeAvatar[src*='-rig.svg'][class*='avatar-motion-'],#companionAvatar[src*='-rig.svg'][class*='avatar-motion-'],#companionPanelAvatar[src*='-rig.svg'][class*='avatar-motion-']{animation:none!important;filter:none!important}`;\n const style=document.createElement('style');style.id='questorya-avatar-motion-styles';style.textContent=css;document.head.append(style);
  function apply(el,s){
   if(!el)return;
   el.classList.remove(...Array.from(el.classList).filter(c=>c.startsWith('avatar-motion-')));
   void el.offsetWidth;el.classList.add('avatar-motion-'+s);el.dataset.motion=s;
   const src=el.getAttribute('src')||'';
-  if(src.includes('avatar-omar-rig.svg')){
+  if(/avatar-(?:omar|laila|youssef|nour)-rig\\.svg(?:#|$)/.test(src)){
    const clean=src.split('#')[0];const target=clean+'#motion-'+s;
    if(src!==target)el.setAttribute('src',target);
   }
