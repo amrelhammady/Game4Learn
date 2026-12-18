@@ -71,6 +71,45 @@ async function cloudflareAI(model, init) {
   return response;
 }
 
+
+const avatarTtsRate = new Map();
+app.post('/api/avatar/tts',express.json({limit:'8kb'}),async(req,res)=>{
+  res.setHeader('Cache-Control','no-store');
+  try{
+    const text=String(req.body?.text||'').replace(/[\\u0000-\\u001f]/g,' ').trim();
+    const speaker=String(req.body?.speaker||'luna');
+    const allowedSpeakers=new Set(['amalthea','andromeda','apollo','arcas','aries','asteria','athena','atlas','aurora','callista','cora','cordelia','delia','draco','electra','harmonia','helena','hera','hermes','hyperion','iris','janus','juno','jupiter','luna','mars','minerva','neptune','odysseus','ophelia','orion','orpheus','pandora','phoebe','pluto','saturn','thalia','theia','vesta','zeus']);
+    if(!text||text.length>500)return res.status(400).json({code:'TEXT_LENGTH_INVALID'});
+    if(!allowedSpeakers.has(speaker))return res.status(400).json({code:'VOICE_INVALID'});
+    const ip=String(req.ip||req.socket?.remoteAddress||'unknown');
+    const now=Date.now(),recent=(avatarTtsRate.get(ip)||[]).filter(t=>now-t<60000);
+    if(recent.length>=8)return res.status(429).json({code:'TTS_RATE_LIMIT'});
+    recent.push(now);avatarTtsRate.set(ip,recent);
+    const upstream=await cloudflareAI('@cf/deepgram/aura-2-en',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({text,speaker,encoding:'mp3'})
+    });
+    const type=upstream.headers.get('content-type')||'';
+    let audio;
+    if(type.includes('audio/'))audio=Buffer.from(await upstream.arrayBuffer());
+    else{
+      const payload=await upstream.json();
+      const encoded=payload?.result?.audio||payload?.result||payload?.audio;
+      if(typeof encoded!=='string')throw new Error('TTS_AUDIO_MISSING');
+      audio=Buffer.from(encoded,'base64');
+    }
+    if(!audio?.length)throw new Error('TTS_AUDIO_EMPTY');
+    res.setHeader('Content-Type','audio/mpeg');
+    res.setHeader('Content-Length',audio.length);
+    res.setHeader('Cache-Control','no-store');
+    res.send(audio);
+  }catch(e){
+    const status=e.status||500;
+    console.error('Avatar TTS failed',status,e.message);
+    res.status(status).json({code:e.message==='CLOUDFLARE_AI_NOT_CONFIGURED'?'TTS_NOT_CONFIGURED':'TTS_FAILED'});
+  }
+});
+
 const assistantLastRequest = new Map();
 async function requireStudentAssistantUser(req) {
   const token=String(req.get('authorization')||'').replace(/^Bearer\s+/i,'');
