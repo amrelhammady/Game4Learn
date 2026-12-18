@@ -41,7 +41,7 @@
    src=base;el.setAttribute('src',base+'#motion-'+s);
   }else if(/avatar-(?:omar|laila|youssef|nour)-rig\.svg(?:[?#]|$)/.test(src)){
    let clean=src.split('#')[0];
-   if(!/[?&]rig=joint-ai-20261218a/.test(clean))clean+=(clean.includes('?')?'&':'?')+'rig=joint-ai-20261218a';
+   if(!/[?&]rig=joint-ai-20261218b/.test(clean))clean+=(clean.includes('?')?'&':'?')+'rig=joint-ai-20261218b';
    const target=clean+'#motion-'+s;
    if(src!==target)el.setAttribute('src',target);
   }
@@ -117,7 +117,7 @@
   const existing=el.dataset.aiMotionBase;
   const src=existing||el.getAttribute('src')||'';
   let base=src.split('#')[0];
-  if(!/[?&]rig=joint-ai-20261218a/.test(base))base+=(base.includes('?')?'&':'?')+'rig=joint-ai-20261218a';
+  if(!/[?&]rig=joint-ai-20261218b/.test(base))base+=(base.includes('?')?'&':'?')+'rig=joint-ai-20261218b';
   if(!/avatar-(?:omar|laila|youssef|nour)-rig\.svg(?:$|[?#])/.test(base))return false;
   const response=await fetch(base,{cache:'force-cache',credentials:'same-origin'});
   if(!response.ok)throw new Error('Could not load the character rig.');
