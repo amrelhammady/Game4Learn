@@ -191,4 +191,65 @@
  @keyframes sleepLegL{0%,100%{transform:rotate(0)}50%{transform:rotate(1deg)}}
  @keyframes sleepLegR{0%,100%{transform:rotate(0)}50%{transform:rotate(-1deg)}}
  @media(prefers-reduced-motion:reduce){#skeleton,#skeleton *{animation:none!important}}
+
+/* Questorya performance pass: animate distal joints as well as shoulders and hips.
+   Angles are deliberately restrained to keep the cut-out portrait seams hidden. */
+#motion-idle:target~#skeleton #joint-left-elbow,#motion-idle:target~#skeleton #joint-right-elbow{animation:detailIdleElbow 3.2s ease-in-out infinite}
+#motion-idle:target~#skeleton #joint-left-knee,#motion-idle:target~#skeleton #joint-right-knee{animation:detailIdleKnee 3.2s ease-in-out infinite}
+#motion-talk:target~#skeleton #joint-left-elbow{animation:detailTalkElbowL .78s ease-in-out infinite}
+#motion-talk:target~#skeleton #joint-right-elbow{animation:detailTalkElbowR .78s ease-in-out .18s infinite}
+#motion-talk:target~#skeleton #joint-left-wrist,#motion-talk:target~#skeleton #joint-right-wrist{animation:detailTalkWrist .78s ease-in-out infinite}
+#motion-wave:target~#skeleton #joint-left-elbow{animation:detailWaveElbow .48s ease-in-out 6}
+#motion-wave:target~#skeleton #joint-left-wrist{animation:detailWaveWrist .32s ease-in-out 9}
+#motion-dance:target~#skeleton #joint-left-elbow{animation:detailDanceElbowL .72s ease-in-out infinite}
+#motion-dance:target~#skeleton #joint-right-elbow{animation:detailDanceElbowR .72s ease-in-out infinite}
+#motion-dance:target~#skeleton #joint-left-knee{animation:detailDanceKneeL .72s cubic-bezier(.3,.7,.3,1) infinite}
+#motion-dance:target~#skeleton #joint-right-knee{animation:detailDanceKneeR .72s cubic-bezier(.3,.7,.3,1) infinite}
+#motion-dance:target~#skeleton #joint-left-ankle{animation:detailDanceFootL .72s ease-in-out infinite}
+#motion-dance:target~#skeleton #joint-right-ankle{animation:detailDanceFootR .72s ease-in-out infinite}
+#motion-happy:target~#skeleton #joint-left-elbow{animation:detailHappyElbowL .9s ease-in-out 3}
+#motion-happy:target~#skeleton #joint-right-elbow{animation:detailHappyElbowR .9s ease-in-out 3}
+#motion-happy:target~#skeleton #joint-left-knee{animation:detailHappyKneeL .9s ease-in-out 3}
+#motion-happy:target~#skeleton #joint-right-knee{animation:detailHappyKneeR .9s ease-in-out 3}
+#motion-think:target~#skeleton #joint-right-elbow{animation:detailThinkElbow 2.1s ease-in-out infinite}
+#motion-think:target~#skeleton #joint-right-wrist{animation:detailThinkWrist 2.1s ease-in-out infinite}
+#motion-celebrate:target~#skeleton #joint-left-elbow{animation:detailCelebrateElbowL .84s ease-in-out 3}
+#motion-celebrate:target~#skeleton #joint-right-elbow{animation:detailCelebrateElbowR .84s ease-in-out 3}
+#motion-celebrate:target~#skeleton #joint-left-knee{animation:detailCelebrateKneeL .84s ease-in-out 3}
+#motion-celebrate:target~#skeleton #joint-right-knee{animation:detailCelebrateKneeR .84s ease-in-out 3}
+#motion-explain:target~#skeleton #joint-left-elbow{animation:detailExplainElbowL 1.05s ease-in-out infinite}
+#motion-explain:target~#skeleton #joint-right-elbow{animation:detailExplainElbowR 1.05s ease-in-out infinite}
+#motion-explain:target~#skeleton #joint-left-wrist,#motion-explain:target~#skeleton #joint-right-wrist{animation:detailExplainWrist 1.05s ease-in-out infinite}
+#motion-sleep:target~#skeleton #joint-left-elbow,#motion-sleep:target~#skeleton #joint-right-elbow{animation:detailSleepElbow 3.4s ease-in-out infinite}
+#motion-sleep:target~#skeleton #joint-left-knee,#motion-sleep:target~#skeleton #joint-right-knee{animation:detailSleepKnee 3.4s ease-in-out infinite}
+@keyframes detailIdleElbow{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg)}}
+@keyframes detailIdleKnee{0%,100%{transform:rotate(0)}50%{transform:rotate(-1deg)}}
+@keyframes detailTalkElbowL{0%,100%{transform:rotate(0)}35%{transform:rotate(-12deg)}70%{transform:rotate(-4deg)}}
+@keyframes detailTalkElbowR{0%,100%{transform:rotate(0)}35%{transform:rotate(15deg)}70%{transform:rotate(5deg)}}
+@keyframes detailTalkWrist{0%,100%{transform:rotate(0)}50%{transform:rotate(7deg)}}
+@keyframes detailWaveElbow{0%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}}
+@keyframes detailWaveWrist{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(12deg)}}
+@keyframes detailDanceElbowL{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(22deg)}}
+@keyframes detailDanceElbowR{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-22deg)}}
+@keyframes detailDanceKneeL{0%,100%{transform:rotate(0)}25%{transform:rotate(-18deg)}50%{transform:rotate(5deg)}75%{transform:rotate(-8deg)}}
+@keyframes detailDanceKneeR{0%,100%{transform:rotate(4deg)}25%{transform:rotate(7deg)}50%{transform:rotate(-18deg)}75%{transform:rotate(4deg)}}
+@keyframes detailDanceFootL{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
+@keyframes detailDanceFootR{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(7deg)}}
+@keyframes detailHappyElbowL{0%,100%{transform:rotate(0)}42%{transform:rotate(-22deg)}68%{transform:rotate(-8deg)}}
+@keyframes detailHappyElbowR{0%,100%{transform:rotate(0)}42%{transform:rotate(22deg)}68%{transform:rotate(8deg)}}
+@keyframes detailHappyKneeL{0%,100%{transform:rotate(0)}42%{transform:rotate(-14deg)}68%{transform:rotate(3deg)}}
+@keyframes detailHappyKneeR{0%,100%{transform:rotate(0)}42%{transform:rotate(14deg)}68%{transform:rotate(-3deg)}}
+@keyframes detailThinkElbow{0%,100%{transform:rotate(0)}35%{transform:rotate(-22deg)}68%{transform:rotate(-13deg)}}
+@keyframes detailThinkWrist{0%,100%{transform:rotate(0)}35%{transform:rotate(12deg)}68%{transform:rotate(5deg)}}
+@keyframes detailCelebrateElbowL{0%,100%{transform:rotate(0)}25%,60%{transform:rotate(-26deg)}42%{transform:rotate(-38deg)}}
+@keyframes detailCelebrateElbowR{0%,100%{transform:rotate(0)}25%,60%{transform:rotate(26deg)}42%{transform:rotate(38deg)}}
+@keyframes detailCelebrateKneeL{0%,100%{transform:rotate(0)}42%{transform:rotate(-20deg)}68%{transform:rotate(4deg)}}
+@keyframes detailCelebrateKneeR{0%,100%{transform:rotate(0)}42%{transform:rotate(20deg)}68%{transform:rotate(-4deg)}}
+@keyframes detailExplainElbowL{0%,100%{transform:rotate(0)}25%{transform:rotate(-16deg)}55%{transform:rotate(-5deg)}}
+@keyframes detailExplainElbowR{0%,100%{transform:rotate(0)}25%{transform:rotate(18deg)}55%{transform:rotate(8deg)}}
+@keyframes detailExplainWrist{0%,100%{transform:rotate(0)}50%{transform:rotate(10deg)}}
+@keyframes detailSleepElbow{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}
+@keyframes detailSleepKnee{0%,100%{transform:rotate(0)}50%{transform:rotate(1deg)}}
+@media(prefers-reduced-motion:reduce){#skeleton,#skeleton *{animation:none!important}}
+
 </style></svg>
