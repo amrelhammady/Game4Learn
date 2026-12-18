@@ -111,7 +111,6 @@ function playMotion(motion){
  if(!motions.includes(motion))motion='idle';
  activeMotion=motion;clearTimeout(resetTimer);
  loadCharacter(choice.value);
- loadOpenBone(choice.value,motion);
  document.querySelectorAll('[data-motion]').forEach(button=>button.classList.toggle('active',button.dataset.motion===motion));
  const labels={idle:'breathing and balancing',talk:'talking with hand gestures',wave:'waving hello',dance:'dancing',happy:'doing a happy hop',celebrate:'celebrating',think:'thinking',explain:'explaining with gestures',sad:'looking sad',sleep:'sleeping'};
  setStatus(names[choice.value]+' is '+labels[motion]+'.');
