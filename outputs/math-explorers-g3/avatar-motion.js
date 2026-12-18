@@ -109,13 +109,7 @@
   const rules=['#skeleton{transform-box:view-box;transform-origin:200px 310px;animation:qAiRoot '+duration+'ms cubic-bezier(.22,.7,.25,1) 1 both}'];
   for(const [key,name] of Object.entries(names).filter(([k])=>k!=='root')){
    const id=AI_JOINTS[key];
-   const origin={
-    'joint-left-shoulder':'166px 229px','joint-left-elbow':'124px 191px',
-    'joint-right-shoulder':'255px 245px','joint-right-elbow':'295px 268px',
-    'joint-left-hip':'151px 386px','joint-left-knee':'181px 444px',
-    'joint-right-hip':'218px 387px','joint-right-knee':'258px 437px','joint-left-wrist':'111px 135px','joint-right-wrist':'326px 335px','joint-left-ankle':'151px 478px','joint-right-ankle':'245px 474px'
-   }[id];
-   rules.push('#'+id+'{transform-box:view-box;transform-origin:'+origin+';animation:'+name+' '+duration+'ms cubic-bezier(.22,.7,.25,1) 1 both}');
+   rules.push('#'+id+'{transform-box:view-box;animation:'+name+' '+duration+'ms cubic-bezier(.22,.7,.25,1) 1 both}');
   }
   return css.join('')+rules.join('');
  }
