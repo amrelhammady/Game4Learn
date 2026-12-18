@@ -61,7 +61,7 @@
  ];
  function command(text){
   const q=String(text||'').trim();if(!q)return null;
-  const explicit=/^(?:questy\\b|hey questy\\b|please\\b|make (?:questy|the avatar)\\b|(?:stop|rest|stand still|idle|wave|say hi|hello|dance|boogie|groove|moonwalk|celebrate|cheer|victory|happy|smile|excited|jump|hop|think|wonder|confused|explain|teach|present|point|sleep|sleepy|sad|talk|speak)\\b|(?:خلي كويستي|يا كويستي|كويستي|توقف|قف|اهدأ|استرح|لوح|سلم|رحب|ارقص|رقص|احتفل|افرح|اقفز|فكر|اشرح|وضح|نم|حزين|تكلم|تحدث))/i.test(q);
+  const explicit=/^(?:questy\b|hey questy\b|please\b|make (?:questy|the avatar)\b|(?:stop|rest|stand still|idle|wave|say hi|hello|dance|boogie|groove|moonwalk|celebrate|cheer|victory|happy|smile|excited|jump|hop|think|wonder|confused|explain|teach|present|point|sleep|sleepy|sad|talk|speak)\b|(?:خلي كويستي|يا كويستي|كويستي|توقف|قف|اهدأ|استرح|لوح|سلم|رحب|ارقص|رقص|احتفل|افرح|اقفز|فكر|اشرح|وضح|نم|حزين|تكلم|تحدث))/i.test(q);
   if(!explicit)return null;
   const hit=commandRules.find(x=>x.re.test(q));if(!hit)return null;
   const seconds=(q.match(/\b(\d{1,2})\s*(?:seconds?|secs?)\b/i)||[])[1];
@@ -80,8 +80,8 @@
  let aiTimer=0,aiRequest=0,activeBlobs=[];
  function isDirectedOrder(text){
   const q=String(text||'').trim();
-  const pref=/^(?:hey\\s+)?questy[,!:\\s]+|^(?:يا\\s+)?كويستي[،,:!\\s]+|^(?:make|move|animate)\\s+(?:questy|the avatar|your body)\\b/i.test(q);
-  const action=/\\b(move|turn|look|point|raise|lower|lift|wave|walk|run|jump|sit|stand|dance|clap|spin|nod|shake|stretch|bow|kneel|reach|cross|fold|open|close|lean|step|kick|punch|salute|shrug|squat|pose|gesture|face|bend)\\b|حرّك|حرك|لف|بص|انظر|أشر|اشاور|ارفع|اخفض|لوّح|لوح|امش|اجري|اقفز|اجلس|قف|ارقص|صفق|انحني|انحنى|مد|اطوي|افتح|اقفل|ميل|خطوة|ركلة|قفز|اتجه|استدر/i.test(q);
+  const pref=/^(?:hey\s+)?questy[,!:\s]+|^(?:يا\s+)?كويستي[،,:!\s]+|^(?:make|move|animate)\s+(?:questy|the avatar|your body)\b/i.test(q);
+  const action=/\b(move|turn|look|point|raise|lower|lift|wave|walk|run|jump|sit|stand|dance|clap|spin|nod|shake|stretch|bow|kneel|reach|cross|fold|open|close|lean|step|kick|punch|salute|shrug|squat|pose|gesture|face|bend)\b|حرّك|حرك|لف|بص|انظر|أشر|اشاور|ارفع|اخفض|لوّح|لوح|امش|اجري|اقفز|اجلس|قف|ارقص|صفق|انحني|انحنى|مد|اطوي|افتح|اقفل|ميل|خطوة|ركلة|قفز|اتجه|استدر/i.test(q);
   return pref&&action;
  }
  function aiKeyframesCss(plan){
@@ -115,11 +115,11 @@
   const existing=el.dataset.aiMotionBase;
   const src=existing||el.getAttribute('src')||'';
   const base=src.split('#')[0];
-  if(!/avatar-(?:omar|laila|youssef|nour)-rig\\.svg(?:$|[?#])/.test(base))return false;
+  if(!/avatar-(?:omar|laila|youssef|nour)-rig\.svg(?:$|[?#])/.test(base))return false;
   const response=await fetch(base,{cache:'force-cache',credentials:'same-origin'});
   if(!response.ok)throw new Error('Could not load the character rig.');
   let svg=await response.text();
-  svg=svg.replace(/(xlink:href|href)="([^"#]+\\.(?:png|webp|jpg))"/gi,(all,attr,ref)=>attr+'="'+new URL(ref,base).href+'"');
+  svg=svg.replace(/(xlink:href|href)="([^"#]+\.(?:png|webp|jpg))"/gi,(all,attr,ref)=>attr+'="'+new URL(ref,base).href+'"');
   svg=svg.replace('</svg>','<style id="questy-ai-joint-motion">'+aiKeyframesCss(plan)+'</style></svg>');
   const blob=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
   if(el.dataset.aiMotionBlob)URL.revokeObjectURL(el.dataset.aiMotionBlob);
