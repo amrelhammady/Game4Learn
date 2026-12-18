@@ -3,7 +3,7 @@
  const IDS=['homeAvatar','companionAvatar','companionPanelAvatar'];
  const states=['idle','talk','wave','dance','happy','think','celebrate','sad','explain','sleep'];
  let timer=0,current='idle';
- const css=`
+ let css=`
  #homeAvatar,#companionAvatar,#companionPanelAvatar{transform-box:fill-box;transform-origin:50% 88%;will-change:transform,filter;transition:filter .2s ease}
  #homeAvatar.avatar-motion-idle,#companionAvatar.avatar-motion-idle,#companionPanelAvatar.avatar-motion-idle{animation:qIdle 2.8s ease-in-out infinite}
  #homeAvatar.avatar-motion-talk,#companionAvatar.avatar-motion-talk,#companionPanelAvatar.avatar-motion-talk{animation:qTalk .34s ease-in-out infinite}
@@ -27,7 +27,8 @@
  @keyframes qSleep{0%,100%{transform:translateY(2px) rotate(0) scale(1);filter:brightness(.88)}50%{transform:translateY(7px) rotate(2deg) scale(.97);filter:brightness(.78)}}
  @media(prefers-reduced-motion:reduce){#homeAvatar[class*="avatar-motion-"],#companionAvatar[class*="avatar-motion-"],#companionPanelAvatar[class*="avatar-motion-"]{animation:none!important;transition:none!important}}
  `;
- css += `\n #homeAvatar[src*='-rig.svg'].avatar-motion-idle,#companionAvatar[src*='-rig.svg'].avatar-motion-idle,#companionPanelAvatar[src*='-rig.svg'].avatar-motion-idle,#homeAvatar[src*='-rig.svg'][class*='avatar-motion-'],#companionAvatar[src*='-rig.svg'][class*='avatar-motion-'],#companionPanelAvatar[src*='-rig.svg'][class*='avatar-motion-']{animation:none!important;filter:none!important}`;\n const style=document.createElement('style');style.id='questorya-avatar-motion-styles';style.textContent=css;document.head.append(style);
+ css += `\n #homeAvatar[src*='-rig.svg'].avatar-motion-idle,#companionAvatar[src*='-rig.svg'].avatar-motion-idle,#companionPanelAvatar[src*='-rig.svg'].avatar-motion-idle,#homeAvatar[src*='-rig.svg'][class*='avatar-motion-'],#companionAvatar[src*='-rig.svg'][class*='avatar-motion-'],#companionPanelAvatar[src*='-rig.svg'][class*='avatar-motion-']{animation:none!important;filter:none!important}`;
+ const style=document.createElement('style');style.id='questorya-avatar-motion-styles';style.textContent=css;document.head.append(style);
  function apply(el,s){
   if(!el)return;
   el.classList.remove(...Array.from(el.classList).filter(c=>c.startsWith('avatar-motion-')));
