@@ -34,7 +34,7 @@
   el.classList.remove(...Array.from(el.classList).filter(c=>c.startsWith('avatar-motion-')));
   void el.offsetWidth;el.classList.add('avatar-motion-'+s);el.dataset.motion=s;
   const src=el.getAttribute('src')||'';
-  if(/avatar-(?:omar|laila|youssef|nour)-rig\\.svg(?:#|$)/.test(src)){
+  if(/avatar-(?:omar|laila|youssef|nour)-rig\.svg(?:#|$)/.test(src)){
    const clean=src.split('#')[0];const target=clean+'#motion-'+s;
    if(src!==target)el.setAttribute('src',target);
   }
