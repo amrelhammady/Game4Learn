@@ -93,7 +93,31 @@ function animateMouth(){
  mouth.style.transform='translate(-50%,-50%) scaleY('+open+')';
  raf=requestAnimationFrame(animateMouth);
 }
+function speakWithBrowser(text,language){
+ if(!('speechSynthesis' in window))throw new Error('This browser has no speech engine. Enable audio or try Chrome/Edge.');
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang=language==='ar-EG'?'ar-EG':language==='ar-SA'?'ar-SA':'en-US';
+ utterance.rate=0.94;utterance.pitch=1.02;
+ const voices=window.speechSynthesis.getVoices();
+ const matching=voices.find(v=>v.lang.toLowerCase()===utterance.lang.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(utterance.lang.slice(0,2).toLowerCase()));
+ if(matching)utterance.voice=matching;
+ let started=false;
+ const finish=()=>{if(!busy)return;stopSpeech();setStatus('Finished speaking with your browser voice.');};
+ utterance.onstart=()=>{started=true;art.src='assets/'+(avatarFiles[choice.value]||avatarFiles.omar)+'#motion-talk';stage.classList.add('speaking');setStatus('Speaking with your browser voice.');animateBrowserMouth();};
+ utterance.onerror=(event)=>{stopSpeech();setStatus('Browser speech failed: '+(event.error||'unknown error')+'. Check your device audio and try again.');};
+ utterance.onend=finish;
+ window.speechSynthesis.speak(utterance);
+ if(!started)setStatus('Starting your browser voice…');
+}
+function animateBrowserMouth(){
+ if(!busy)return;
+ const open=.18+Math.abs(Math.sin(performance.now()/95))*.78;
+ mouth.style.transform='translate(-50%,-50%) scaleY('+open+')';
+ raf=requestAnimationFrame(animateBrowserMouth);
+}
 function stopSpeech(){
+ if('speechSynthesis' in window)window.speechSynthesis.cancel();
  if(raf)cancelAnimationFrame(raf);raf=0;
  if(audio){audio.pause();audio.src='';audio=null;}
  if(source){try{source.disconnect();}catch{}source=null;}
@@ -129,7 +153,11 @@ speakBtn.addEventListener('click',async()=>{
   await audio.play();
   setStatus('Speaking — mouth animation is following the audio.');
   animateMouth();
- }catch(e){stopSpeech();setStatus(e?.message||'Could not generate speech.');}
+ }catch(e){
+  if(!busy)return;
+  try{speakWithBrowser(text,document.getElementById('speechLanguage').value);}
+  catch(fallbackError){stopSpeech();setStatus((e?.message||'Cloud speech unavailable.')+' Browser fallback: '+(fallbackError?.message||'unavailable'));}
+ }
 });
 stopBtn.addEventListener('click',()=>{stopSpeech();setStatus('Stopped.');});
 loadCharacter(choice.value);
