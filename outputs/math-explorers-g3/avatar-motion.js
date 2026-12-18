@@ -46,11 +46,11 @@
    if(src!==target)el.setAttribute('src',target);
   }
  }
- function set(s){if(!states.includes(s))s='idle';current=s;
+ function set(s){if(!states.includes(s))s='idle';clearTimeout(aiTimer);aiRequest++;current=s;
   IDS.forEach(id=>apply(document.getElementById(id),s));
   document.querySelectorAll('[data-questy-motion]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.questyMotion===s)));
  }
- function play(s,d=2600){clearTimeout(timer);set(s);if(d>0)timer=setTimeout(()=>set('idle'),d)}
+ function play(s,d=2600){clearTimeout(timer);clearTimeout(aiTimer);set(s);if(d>0)timer=setTimeout(()=>set('idle'),d)}
 
  // Natural-language motion commands. This runs locally, so simple movement orders
  // are free, instant, and do not send extra requests to the learning AI.
@@ -87,7 +87,7 @@
  let aiTimer=0,aiRequest=0,activeBlobs=[];
  function isDirectedOrder(text){
   const q=String(text||'').trim();
-  const pref=/^(?:hey\s+)?questy[,!:\s]+|^(?:يا\s+)?كويستي[،,:!\s]+|^(?:make|move|animate)\s+(?:questy|the avatar|your body)\b/i.test(q);
+  const pref=/^(?:hey\s+)?questy[,!:\s]+|^(?:يا\s+)?كويستي[،,:!\s]+|^(?:make|move|animate)\s+(?:questy|the avatar|your body)\b|^(?:please\s+|can you\s+|could you\s+)?(?:move|turn|look|point|raise|lower|lift|wave|walk|run|jump|sit|stand|dance|clap|spin|nod|shake|stretch|bow|kneel|reach|cross|fold|open|close|lean|step|kick|punch|salute|shrug|squat|pose|gesture|face|bend)\b|^(?:من فضلك\s*)?(?:حرّك|حرك|لف|بص|انظر|أشر|ارفع|اخفض|لوّح|لوح|امش|اجري|اقفز|اجلس|قف|ارقص|صفق|انحني|مد|افتح|اقفل|ميل|اتجه|استدر)/i.test(q);
   const action=/\b(move|turn|look|point|raise|lower|lift|wave|walk|run|jump|sit|stand|dance|clap|spin|nod|shake|stretch|bow|kneel|reach|cross|fold|open|close|lean|step|kick|punch|salute|shrug|squat|pose|gesture|face|bend)\b|حرّك|حرك|لف|بص|انظر|أشر|اشاور|ارفع|اخفض|لوّح|لوح|امش|اجري|اقفز|اجلس|قف|ارقص|صفق|انحني|انحنى|مد|اطوي|افتح|اقفل|ميل|خطوة|ركلة|قفز|اتجه|استدر/i.test(q);
   return pref&&action;
  }
