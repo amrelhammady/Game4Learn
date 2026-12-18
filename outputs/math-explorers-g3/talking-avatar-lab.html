@@ -13,7 +13,7 @@ h1{font-size:clamp(26px,4vw,38px);margin:24px 0 6px}.intro{margin:0 0 20px;color
 #avatarStage{height:430px;min-height:330px;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#ffffff 0,#edf5ed 58%,#d8e7e4 100%);position:relative}
 #avatarStage{display:flex;align-items:center;justify-content:center}
 #characterArt{height:100%;width:100%;object-fit:contain;display:block;position:relative;z-index:1}
-#mouth{position:absolute;z-index:2;left:50%;top:58%;width:34px;height:15px;border-radius:48% 48% 55% 55%;background:#64251f;border:1px solid #3f1715;transform:translate(-50%,-50%) scaleY(.08);transform-origin:center;opacity:0;pointer-events:none;box-shadow:inset 0 2px 0 #a85b50}
+#mouth{display:none}
 #mouth:after{content:"";position:absolute;left:25%;right:25%;bottom:1px;height:2px;border-radius:50%;background:#ef9a9c;opacity:.8}
 #avatarStage.speaking #mouth{opacity:.96;box-shadow:0 0 4px #5b241f55}
 #avatarStage .stage-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,#fff9 0,transparent 60%);pointer-events:none}
@@ -32,7 +32,7 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
   <section class="card">
    <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Original Questorya character</b><span class="pill">Runs in your browser</span></div>
    <div id="avatarStage" aria-label="Questorya original character preview"><img id="characterArt" alt="Omar, Questorya character"><span id="mouth" aria-hidden="true"></span><span class="stage-glow" aria-hidden="true"></span></div>
-   <p class="note" style="margin-top:10px">Meet the redesigned Omar, Laila, Youssef and Nour portraits. The speaking mouth is aligned with each character's smile.</p>
+   <p class="note" style="margin-top:10px">These are the original Questorya character portraits: Omar, Laila, Youssef and Nour.</p>
   </section>
   <section class="card">
    <div class="controls">
@@ -69,7 +69,7 @@ const stopBtn=document.getElementById('stopBtn');
 const choice=document.getElementById('avatarChoice');
 let audio=null,audioContext=null,analyser=null,source=null,raf=0,busy=false,objectUrl=null;
 const setStatus=t=>status.textContent=t;
-const avatarFiles={omar:'avatar-omar-redesign-opt.svg',laila:'avatar-laila-redesign-opt.svg',youssef:'avatar-youssef-redesign-opt.svg',nour:'avatar-nour-redesign-opt.svg'};
+const avatarFiles={omar:'avatar-omar.png',laila:'avatar-laila.png',youssef:'avatar-youssef.png',nour:'avatar-nour.png'};
 const avatarRigFiles={omar:'avatar-omar-rig.svg',laila:'avatar-laila-rig.svg',youssef:'avatar-youssef-rig.svg',nour:'avatar-nour-rig.svg'};
 function characterSrc(name,motion='idle'){return 'assets/'+(avatarFiles[name]||avatarFiles.omar);}
 function showRigFallback(){const name=choice.value||'omar';if(art.dataset.fallback!=='rig'){art.dataset.fallback='rig';art.src='assets/'+(avatarRigFiles[name]||avatarRigFiles.omar)+'#motion-idle';setStatus('Showing the original character artwork as a fallback.');}}
