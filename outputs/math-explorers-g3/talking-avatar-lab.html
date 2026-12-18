@@ -89,7 +89,7 @@ async function loadOpenBone(name,motion){
   boneCanvas.style.display='block';art.style.display='none';
   bonePlayer=new boneModule.Player({canvas:boneCanvas,src:rigFiles[name],animation:motion,fit:'contain',background:null,audio:false});
   await bonePlayer.ready;
-  if(motion&&bonePlayer.instance)bonePlayer.instance.play(motion,true);
+  if(motion)bonePlayer.playAnimation(motion,true);
   return true;
  }catch(error){
   if(bonePlayer){try{bonePlayer.dispose();}catch(_){}bonePlayer=null;}
