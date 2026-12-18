@@ -69,11 +69,14 @@ const stopBtn=document.getElementById('stopBtn');
 const choice=document.getElementById('avatarChoice');
 let audio=null,audioContext=null,analyser=null,source=null,raf=0,busy=false,objectUrl=null;
 const setStatus=t=>status.textContent=t;
-const avatarFiles={omar:'avatar-omar-rig.svg',laila:'avatar-laila-rig.svg',youssef:'avatar-youssef-rig.svg',nour:'avatar-nour-rig.svg'};
+const avatarFiles={omar:'avatar-omar-redesign-opt.png',laila:'avatar-laila-redesign-opt.png',youssef:'avatar-youssef-redesign-opt.png',nour:'avatar-nour-redesign-opt.png'};
+const avatarRigFiles={omar:'avatar-omar-rig.svg',laila:'avatar-laila-rig.svg',youssef:'avatar-youssef-rig.svg',nour:'avatar-nour-rig.svg'};
+function characterSrc(name,motion='idle'){return 'assets/'+(avatarFiles[name]||avatarFiles.omar);}
+function showRigFallback(){const name=choice.value||'omar';if(art.dataset.fallback!=='rig'){art.dataset.fallback='rig';art.src='assets/'+(avatarRigFiles[name]||avatarRigFiles.omar)+'#motion-idle';setStatus('Redesigned portrait is not installed yet; showing the original character artwork.');}}
 function loadCharacter(name){
  stopSpeech();
- const file=avatarFiles[name]||avatarFiles.omar;
- art.src='assets/'+file+'#motion-idle';
+ art.dataset.fallback='redesign';
+ art.src=characterSrc(name);
  art.alt=name.charAt(0).toUpperCase()+name.slice(1)+' — original Questorya character';
  mouth.style.left='50%';
  mouth.style.top=({omar:'54%',laila:'54%',youssef:'54%',nour:'54%'})[name];
@@ -81,7 +84,7 @@ function loadCharacter(name){
  setStatus(name.charAt(0).toUpperCase()+name.slice(1)+' is ready.');
 }
 choice.addEventListener('change',()=>loadCharacter(choice.value));
-art.addEventListener('error',()=>setStatus('Could not load the original character artwork. Refresh the page and try again.'));
+art.addEventListener('error',()=>{if(art.dataset.fallback==='redesign')showRigFallback();else setStatus('Could not load the character artwork. Refresh the page and try again.');});
 function animateMouth(){
  if(!analyser)return;
  const data=new Uint8Array(analyser.fftSize);
@@ -104,7 +107,7 @@ function speakWithBrowser(text,language){
  if(matching)utterance.voice=matching;
  let started=false;
  const finish=()=>{if(!busy)return;stopSpeech();setStatus('Finished speaking with your browser voice.');};
- utterance.onstart=()=>{started=true;art.src='assets/'+(avatarFiles[choice.value]||avatarFiles.omar)+'#motion-talk';stage.classList.add('speaking');setStatus('Speaking with your browser voice.');animateBrowserMouth();};
+ utterance.onstart=()=>{started=true;art.dataset.fallback='redesign';art.src=characterSrc(choice.value);stage.classList.add('speaking');setStatus('Speaking with your browser voice.');animateBrowserMouth();};
  utterance.onerror=(event)=>{stopSpeech();setStatus('Browser speech failed: '+(event.error||'unknown error')+'. Check your device audio and try again.');};
  utterance.onend=finish;
  window.speechSynthesis.speak(utterance);
@@ -125,7 +128,7 @@ function stopSpeech(){
  analyser=null;
  if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}
  stage.classList.remove('speaking');
- art.src='assets/'+(avatarFiles[choice.value]||avatarFiles.omar)+'#motion-idle';
+ art.dataset.fallback='redesign';art.src=characterSrc(choice.value);
  mouth.style.transform='translate(-50%,-50%) scaleY(.08)';
  busy=false;speakBtn.disabled=false;stopBtn.disabled=true;
 }
