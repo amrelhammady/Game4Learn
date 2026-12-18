@@ -73,47 +73,48 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
 const stage=document.getElementById('avatarStage');
 const art=document.getElementById('characterArt');
 const boneCanvas=document.getElementById('openboneCanvas');
-let bonePlayer=null,boneModule=null;
+const status=document.getElementById('status');
+const choice=document.getElementById('avatarChoice');
+let bonePlayer=null,boneModule=null,activeMotion='idle',resetTimer=0;
 const rigFiles={omar:'assets/questorya-omar.obone',laila:'assets/questorya-laila.obone',youssef:'assets/questorya-youssef.obone',nour:'assets/questorya-nour.obone'};
+const names={omar:'Omar',laila:'Laila',youssef:'Youssef',nour:'Nour'};
+const motions=['idle','talk','wave','dance','happy','celebrate','think','explain','sad','sleep'];
+function setStatus(message){status.textContent=message;}
 async function loadOpenBone(name,motion){
  try{
   const response=await fetch(rigFiles[name],{method:'HEAD',cache:'no-store'});
-  if(!response.ok)throw new Error('Rig file not exported yet');
+  if(!response.ok)throw new Error('No exported rig');
   if(!boneModule)boneModule=await import('https://esm.sh/@openbone/player?bundle');
   if(bonePlayer){bonePlayer.dispose();bonePlayer=null;}
   boneCanvas.style.display='block';art.style.display='none';
   bonePlayer=new boneModule.Player({canvas:boneCanvas,src:rigFiles[name],animation:motion,fit:'contain',background:null,audio:false});
-  await bonePlayer.ready;\n  if(motion&&bonePlayer.instance)bonePlayer.instance.play(motion,true);\n  return true;
+  await bonePlayer.ready;
+  if(motion&&bonePlayer.instance)bonePlayer.instance.play(motion,true);
+  return true;
  }catch(error){
-  if(bonePlayer){try{bonePlayer.dispose()}catch(_){}bonePlayer=null;}
+  if(bonePlayer){try{bonePlayer.dispose();}catch(_){}bonePlayer=null;}
   boneCanvas.style.display='none';art.style.display='block';
-  setStatus(names[name]+' original portrait loaded. Export '+name+' rig as '+rigFiles[name].split('/').pop()+' to enable OpenBone animation.');
   return false;
  }
 }
-const status=document.getElementById('status');
-const choice=document.getElementById('avatarChoice');
-const motions=['idle','talk','wave','dance','happy','celebrate','think','explain','sad','sleep'];
-let activeMotion='idle',resetTimer=0;
-const names={omar:'Omar',laila:'Laila',youssef:'Youssef',nour:'Nour'};
-function setStatus(message){status.textContent=message;}
 async function loadCharacter(name){
  if(!names[name])name='omar';
  choice.value=name;
- art.onerror=()=>{art.onerror=null;art.src='assets/avatar-'+name+'.png';setStatus('Showing the original portrait while its rig reloads.');};
+ art.onerror=()=>{art.onerror=null;art.src='assets/avatar-'+name+'.png';setStatus('Showing the original portrait.');};
  art.src='assets/avatar-'+name+'.png?v=questorya-originals-20261218b';
- const rigReady=await loadOpenBone(name,activeMotion);
- art.alt=names[name]+' — original Questorya animated character';
+ art.alt=names[name]+' — original Questorya character';
  document.querySelectorAll('.avatar-tile').forEach(tile=>tile.classList.toggle('active',tile.dataset.character===name));
- setStatus(rigReady ? names[name]+' rig loaded. Choose a movement.' : names[name]+' original portrait loaded. Rig not yet available.');\n return rigReady;
+ const rigReady=await loadOpenBone(name,activeMotion);
+ setStatus(rigReady?names[name]+' OpenBone prototype loaded. Choose a motion.':names[name]+' original portrait loaded. A skeletal rig is not exported for this character yet.');
+ return rigReady;
 }
 async function playMotion(motion){
  if(!motions.includes(motion))motion='idle';
  activeMotion=motion;clearTimeout(resetTimer);
- loadCharacter(choice.value);
+ const rigReady=await loadCharacter(choice.value);
  document.querySelectorAll('[data-motion]').forEach(button=>button.classList.toggle('active',button.dataset.motion===motion));
- const labels={idle:'breathing and balancing',talk:'talking with hand gestures',wave:'waving hello',dance:'dancing',happy:'doing a happy hop',celebrate:'celebrating',think:'thinking',explain:'explaining with gestures',sad:'looking sad',sleep:'sleeping'};
- setStatus(rigReady ? names[choice.value]+' is '+labels[motion]+'.' : names[choice.value]+' original portrait is shown; its articulated rig is not ready yet.');
+ const labels={idle:'idle breathing',talk:'talking',wave:'waving',dance:'dancing',happy:'hopping happily',celebrate:'celebrating',think:'thinking',explain:'explaining',sad:'looking sad',sleep:'sleeping'};
+ setStatus(rigReady?names[choice.value]+' is playing '+labels[motion]+'.':names[choice.value]+' is showing the original portrait; this motion needs its exported skeletal rig.');
  if(['wave','happy','celebrate'].includes(motion))resetTimer=setTimeout(()=>playMotion('idle'),2600);
 }
 choice.addEventListener('change',()=>loadCharacter(choice.value));
