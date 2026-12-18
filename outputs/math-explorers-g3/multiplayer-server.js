@@ -156,23 +156,12 @@ app.post('/api/avatar/motion',express.json({limit:'4kb'}),async(req,res)=>{
     avatarMotionLastRequest.set(user.id,now);
     const system='You are Questorya, a safe character motion director for a child-friendly 2D mascot. Convert the user instruction into a short, natural, physically plausible animation. Return ONLY valid JSON, no markdown, exactly: {"duration":1800,"keyframes":[{"at":0,"joints":{"rootX":0,"rootY":0,"rootRotate":0,"leftShoulder":0,"leftElbow":0,"rightShoulder":0,"rightElbow":0,"leftHip":0,"leftKnee":0,"rightHip":0,"rightKnee":0,"leftWrist":0,"rightWrist":0,"leftAnkle":0,"rightAnkle":0}},{"at":1800,"joints":{"rootX":0,"rootY":0,"rootRotate":0,"leftShoulder":20,"leftElbow":35,"rightShoulder":-10,"rightElbow":15,"leftHip":-5,"leftKnee":20,"rightHip":5,"rightKnee":10,"leftWrist":15,"rightWrist":0,"leftAnkle":-5,"rightAnkle":5}}]}. Include 2 to 5 keyframes, first at 0 and last at duration. Use degrees for rotations. Root translations are SVG pixels. Keep shoulder angles within -85..85, elbow 0..135, wrist -65..65, hip -50..50, knee 0..110, ankle -35..35, rootX/rootY -10..10, rootRotate -12..12. Keep actions gentle and safe: no violence, dangerous stunts, weapons, frightening poses, or sexualized movement. If asked for unsafe action, reinterpret as a harmless playful gesture. Keep the character generally in place. Use 900..3500 ms duration. Include all joint keys in every frame. Make motion expressive and responsive to the exact instruction.';
     const userPrompt='Create the movement plan for this order: '+instruction;
-    let raw='';
-    if(process.env.GEMINI_API_KEY){
-      const model=process.env.GEMINI_MODEL||'gemini-3.5-flash-lite';
-      const upstream=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{
-        method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':process.env.GEMINI_API_KEY},
-        body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:[{role:'user',parts:[{text:userPrompt}]}],generationConfig:{maxOutputTokens:420,temperature:0.25,responseMimeType:'application/json'}}),
-        signal:AbortSignal.timeout(30000)
-      });
-      if(!upstream.ok){const detail=await upstream.text().catch(()=> '');console.error('Gemini avatar motion error',upstream.status,detail.slice(0,350));throw Object.assign(new Error('AI_PROVIDER_ERROR'),{status:upstream.status===429?429:502});}
-      const payload=await upstream.json();raw=(payload?.candidates||[]).map(x=>(x.content?.parts||[]).map(p=>p.text||'').join('')).join('').trim();
-    }else{
-      const payload=await (await cloudflareAI('@cf/google/gemma-4-26b-a4b-it',{
-        method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({messages:[{role:'system',content:system},{role:'user',content:userPrompt}],max_tokens:420,temperature:0.25,stream:false})
-      })).json();
-      raw=extractModelText(payload?.result||payload);
-    }
+    // Keep avatar movement on the existing Cloudflare Workers AI free-tier provider.
+    const payload=await (await cloudflareAI('@cf/google/gemma-4-26b-a4b-it',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({messages:[{role:'system',content:system},{role:'user',content:userPrompt}],max_tokens:420,temperature:0.25,stream:false})
+    })).json();
+    const raw=extractModelText(payload?.result||payload);
     let plan;
     try{plan=JSON.parse(raw)}catch{
       const start=raw.indexOf('{'),end=raw.lastIndexOf('}');
