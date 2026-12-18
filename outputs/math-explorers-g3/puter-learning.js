@@ -115,7 +115,23 @@ function mountMapAssistant(){
   e.preventDefault();
   const input=chat.querySelector('#companionInput'),send=chat.querySelector('button[type="submit"]'),question=input.value.trim();
   if(!question)return;
-  // Movement orders are interpreted locally by the rig controller (no paid AI call).
+  // Full free-form movement instructions are planned by AI and applied to the character joints.
+  if(window.QuestoryaAvatarMotion?.isDirectedOrder?.(question)){
+   assistantHistory.push({role:'user',content:question});assistantHistory=assistantHistory.slice(-8);
+   renderAssistantMessages(log);input.value='';send.disabled=true;
+   const motionStatus=document.createElement('p');motionStatus.className='companion-bubble';motionStatus.textContent=say('Questy is planning the movement…','كويستي بيخطط للحركة…');log.append(motionStatus);log.scrollTop=log.scrollHeight;
+   try{
+    await window.QuestoryaAvatarMotion.requestAI(question);
+    const motionReply=say('Done! I followed your movement instruction. Give me another one! ✨','تمام! نفذت الحركة اللي طلبتها. اديني أمر جديد! ✨');
+    assistantHistory.push({role:'assistant',content:motionReply});assistantHistory=assistantHistory.slice(-8);
+    renderAssistantMessages(log);const motionSpeech=document.getElementById('companionSpeech');if(motionSpeech)motionSpeech.textContent=motionReply;
+   }catch(err){
+    motionStatus.textContent=err.message||say('I could not create that movement.','لم أستطع تنفيذ الحركة.');
+    const motionSpeech=document.getElementById('companionSpeech');if(motionSpeech)motionSpeech.textContent=motionStatus.textContent;
+   }finally{send.disabled=false;input.focus();log.scrollTop=log.scrollHeight}
+   return;
+  }
+  // Existing quick actions remain available as a local fallback.
   const motionOrder=window.QuestoryaAvatarMotion?.command?.(question);
   if(motionOrder){
    const localReply=state.lang==='ar'
