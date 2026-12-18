@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 600" role="img" aria-label="laila skeletal animated character">
+<defs>
+ <image id="portrait" x="0" y="0" width="400" height="600" preserveAspectRatio="none" xlink:href="avatar-laila.png"/>
+ <mask id="bodyMask" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="600">
+  <rect width="400" height="600" fill="#fff"/>
+  <path d="M166 229 C151 218 137 205 124 191 C111 176 102 158 91 145 L78 132 Q73 125 79 119 Q85 113 92 119 Q93 108 102 109 Q110 103 117 113 Q126 112 132 123 Q144 137 151 157 L164 183 Q175 199 185 211Z" fill="#000"/>
+  <path d="M255 245 Q277 250 295 268 Q316 286 326 314 L334 335 Q335 346 324 350 Q313 353 305 340 L286 315 Q275 296 252 282 L238 270Z" fill="#000"/>
+  <path d="M151 386 Q174 387 185 398 L181 444 Q179 466 173 489 L151 494 Q137 491 132 478 L137 447 L133 411Z" fill="#000"/>
+  <path d="M218 387 Q241 386 252 399 L258 437 L273 469 Q278 483 267 492 L245 494 Q232 488 228 474 L215 445 L210 413Z" fill="#000"/>
+ </mask>
+ <clipPath id="leftArm"><path d="M166 229 C151 218 137 205 124 191 C111 176 102 158 91 145 L78 132 Q73 125 79 119 Q85 113 92 119 Q93 108 102 109 Q110 103 117 113 Q126 112 132 123 Q144 137 151 157 L164 183 Q175 199 185 211Z"/></clipPath>
+ <clipPath id="rightArm"><path d="M255 245 Q277 250 295 268 Q316 286 326 314 L334 335 Q335 346 324 350 Q313 353 305 340 L286 315 Q275 296 252 282 L238 270Z"/></clipPath>
+ <clipPath id="leftLeg"><path d="M151 386 Q174 387 185 398 L181 444 Q179 466 173 489 L151 494 Q137 491 132 478 L137 447 L133 411Z"/></clipPath>
+ <clipPath id="rightLeg"><path d="M218 387 Q241 386 252 399 L258 437 L273 469 Q278 483 267 492 L245 494 Q232 488 228 474 L215 445 L210 413Z"/></clipPath>
+</defs>
+<!-- The fragment target selects a named animation state from the parent image URL. -->
+<g id="motion-idle" visibility="hidden"/>
+<g id="motion-talk" visibility="hidden"/>
+<g id="motion-wave" visibility="hidden"/>
+<g id="motion-dance" visibility="hidden"/>
+<g id="motion-happy" visibility="hidden"/>
+<g id="motion-think" visibility="hidden"/>
+<g id="motion-celebrate" visibility="hidden"/>
+<g id="motion-sad" visibility="hidden"/>
+<g id="motion-explain" visibility="hidden"/>
+<g id="motion-sleep" visibility="hidden"/>
+<g id="skeleton">
+ <use xlink:href="#portrait" mask="url(#bodyMask)"/>
+ <g id="bone-left-arm" clip-path="url(#leftArm)" style="transform-box:view-box;transform-origin:166px 229px"><use xlink:href="#portrait"/></g>
+ <g id="bone-right-arm" clip-path="url(#rightArm)" style="transform-box:view-box;transform-origin:255px 245px"><use xlink:href="#portrait"/></g>
+ <g id="bone-left-leg" clip-path="url(#leftLeg)" style="transform-box:view-box;transform-origin:165px 397px"><use xlink:href="#portrait"/></g>
+ <g id="bone-right-leg" clip-path="url(#rightLeg)" style="transform-box:view-box;transform-origin:235px 398px"><use xlink:href="#portrait"/></g>
+</g>
+<style>
+ #skeleton{transform-box:view-box;transform-origin:200px 310px}
+ #bone-left-arm,#bone-right-arm,#bone-left-leg,#bone-right-leg{transform-box:view-box;will-change:transform}
+ #motion-idle:target~#skeleton{animation:bodyIdle 2.8s ease-in-out infinite}
+ #motion-idle:target~#skeleton #bone-left-arm{animation:armIdle 2.8s ease-in-out infinite}
+ #motion-idle:target~#skeleton #bone-right-arm{animation:armIdleR 2.8s ease-in-out infinite}
+ #motion-talk:target~#skeleton{animation:bodyTalk .34s ease-in-out infinite}
+ #motion-talk:target~#skeleton #bone-left-arm,#motion-talk:target~#skeleton #bone-right-arm{animation:armTalk .34s ease-in-out infinite}
+ #motion-wave:target~#skeleton #bone-left-arm{animation:armWave .48s ease-in-out 5}
+ #motion-wave:target~#skeleton #bone-right-arm{animation:armCounter .48s ease-in-out 5}
+ #motion-dance:target~#skeleton{animation:bodyDance .55s ease-in-out infinite}
+ #motion-dance:target~#skeleton #bone-left-arm{animation:armDanceL .55s ease-in-out infinite}
+ #motion-dance:target~#skeleton #bone-right-arm{animation:armDanceR .55s ease-in-out infinite}
+ #motion-dance:target~#skeleton #bone-left-leg{animation:legDanceL .55s ease-in-out infinite}
+ #motion-dance:target~#skeleton #bone-right-leg{animation:legDanceR .55s ease-in-out infinite}
+ #motion-happy:target~#skeleton{animation:bodyHappy .62s ease-in-out 3}
+ #motion-happy:target~#skeleton #bone-left-arm{animation:armHappyL .62s ease-in-out 3}
+ #motion-happy:target~#skeleton #bone-right-arm{animation:armHappyR .62s ease-in-out 3}
+ #motion-happy:target~#skeleton #bone-left-leg{animation:legHappy .62s ease-in-out 3}
+ #motion-happy:target~#skeleton #bone-right-leg{animation:legHappy .62s ease-in-out 3 reverse}
+ #motion-think:target~#skeleton{animation:bodyThink 1.15s ease-in-out infinite}
+ #motion-think:target~#skeleton #bone-left-arm{animation:armThinkL 1.15s ease-in-out infinite}
+ #motion-think:target~#skeleton #bone-right-arm{animation:armThinkR 1.15s ease-in-out infinite}
+ #motion-celebrate:target~#skeleton{animation:bodyCelebrate .42s ease-in-out 5}
+ #motion-celebrate:target~#skeleton #bone-left-arm{animation:armCelebrateL .42s ease-in-out 5}
+ #motion-celebrate:target~#skeleton #bone-right-arm{animation:armCelebrateR .42s ease-in-out 5}
+ #motion-celebrate:target~#skeleton #bone-left-leg{animation:legCelebrate .42s ease-in-out 5}
+ #motion-celebrate:target~#skeleton #bone-right-leg{animation:legCelebrate .42s ease-in-out 5 reverse}
+ #motion-sad:target~#skeleton{animation:bodySad 1.8s ease-in-out infinite}
+ #motion-sad:target~#skeleton #bone-left-arm,#motion-sad:target~#skeleton #bone-right-arm{animation:armSad 1.8s ease-in-out infinite}
+ #motion-explain:target~#skeleton #bone-right-arm{animation:armExplain .72s ease-in-out infinite}
+ #motion-explain:target~#skeleton #bone-left-arm{animation:armExplainL .72s ease-in-out infinite}
+ #motion-explain:target~#skeleton{animation:bodyExplain .72s ease-in-out infinite}
+ #motion-sleep:target~#skeleton{animation:bodySleep 2.8s ease-in-out infinite}
+ #motion-sleep:target~#skeleton #bone-left-arm,#motion-sleep:target~#skeleton #bone-right-arm{animation:armSleep 2.8s ease-in-out infinite}
+ @keyframes bodyIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+ @keyframes bodyTalk{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-3px) scaleY(.99)}}
+ @keyframes bodyDance{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+ @keyframes bodyHappy{0%,100%{transform:translateY(0)}35%{transform:translateY(-10px) rotate(-2deg)}70%{transform:translateY(-3px) rotate(2deg)}}
+ @keyframes bodyThink{0%,100%{transform:rotate(0)}50%{transform:rotate(1.5deg)}}
+ @keyframes bodyCelebrate{0%,100%{transform:translateY(0)}25%,70%{transform:translateY(-13px) rotate(-2deg)}50%{transform:translateY(-2px) rotate(2deg)}}
+ @keyframes bodySad{0%,100%{transform:translateY(1px)}50%{transform:translateY(5px) rotate(-1deg)}}
+ @keyframes bodyExplain{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+ @keyframes bodySleep{0%,100%{transform:translateY(2px)}50%{transform:translateY(6px) rotate(1deg)}}
+ @keyframes armIdle{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}
+ @keyframes armIdleR{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg)}}
+ @keyframes armTalk{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}
+ @keyframes armWave{0%,100%{transform:rotate(0)}25%{transform:rotate(-18deg)}50%{transform:rotate(8deg)}75%{transform:rotate(-14deg)}}
+ @keyframes armCounter{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
+ @keyframes armDanceL{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(16deg)}}
+ @keyframes armDanceR{0%,100%{transform:rotate(15deg)}50%{transform:rotate(-15deg)}}
+ @keyframes legDanceL{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(8deg)}}
+ @keyframes legDanceR{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-7deg)}}
+ @keyframes armHappyL{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-22deg)}}
+ @keyframes armHappyR{0%,100%{transform:rotate(8deg)}50%{transform:rotate(22deg)}}
+ @keyframes legHappy{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
+ @keyframes armThinkL{0%,100%{transform:rotate(0)}50%{transform:rotate(10deg)}}
+ @keyframes armThinkR{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg)}}
+ @keyframes armCelebrateL{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-42deg)}}
+ @keyframes armCelebrateR{0%,100%{transform:rotate(8deg)}50%{transform:rotate(42deg)}}
+ @keyframes legCelebrate{0%,100%{transform:rotate(0)}50%{transform:rotate(10deg)}}
+ @keyframes armSad{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
+ @keyframes armExplain{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+ @keyframes armExplainL{0%,100%{transform:rotate(0)}50%{transform:rotate(6deg)}}
+ @keyframes armSleep{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}
+ @media(prefers-reduced-motion:reduce){#skeleton,#skeleton *{animation:none!important}}
+</style></svg>
