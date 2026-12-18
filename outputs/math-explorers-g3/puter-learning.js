@@ -5,7 +5,7 @@ const say=(en,ar)=>text(en,ar);
 function puterReady(){return !!window.puter?.ai?.chat&&!!window.puter?.ai?.txt2img}
 function studentData(){return {grade:Math.max(1,Math.min(3,Number(state.grade)||3)),lang:state.lang}}
 function safeImageData(src,max=820,quality=.78){return new Promise((resolve,reject)=>{const img=new Image();img.crossOrigin='anonymous';img.onload=()=>{const scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',quality))};img.onerror=reject;img.src=src})}
-function avatarBase(){const byEmoji={'🧒🏻':'omar','👧🏻':'laila','👦🏽':'youssef','👩🏽‍🚀':'nour'};const portrait=['omar','laila','youssef','nour'].includes(state.avatarPortrait)?state.avatarPortrait:(byEmoji[state.avatar]||'omar');return window.questoryaAvatarSrc?.(portrait)||(portrait==='omar'?'assets/avatar-omar-rig.svg':`assets/avatar-${portrait}.png`)}
+function avatarBase(){const byEmoji={'🧒🏻':'omar','👧🏻':'laila','👦🏽':'youssef','👩🏽‍🚀':'nour'};const portrait=['omar','laila','youssef','nour'].includes(state.avatarPortrait)?state.avatarPortrait:(byEmoji[state.avatar]||'omar');return window.questoryaAvatarSrc?.(portrait)||`assets/avatar-${portrait}-rig.svg`}
 function makeAvatar(){state.avatarImage='';updateCompanionImages();}
 // Questy chat reads the latest shared session for every send and refreshes it itself.
 let questyAuthConfig=null,questyRefreshPromise=null;
