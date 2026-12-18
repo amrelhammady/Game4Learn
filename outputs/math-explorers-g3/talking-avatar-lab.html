@@ -53,7 +53,7 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
  <div class="layout">
   <section class="card">
    <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Original articulated character</b><span class="pill">2D motion preview</span></div>
-   <div id="avatarStage" aria-label="Questorya character animation preview"><canvas id="boneCanvas" aria-label="Omar skeletal animation" hidden></canvas><img id="characterArt" src="assets/avatar-omar.png?v=questorya-originals-20261218b" alt="Omar — original Questorya character"><span class="stage-glow" aria-hidden="true"></span></div>
+   <div id="avatarStage" aria-label="Questorya character animation preview"><canvas id="boneCanvas" aria-label="Omar skeletal animation" hidden></canvas><img id="characterArt" alt="Questorya character"><span class="stage-glow" aria-hidden="true"></span></div>
    <p class="note" style="margin-top:10px">Omar is driven by the OpenBone skeletal rig: head, torso, shoulders, arms and legs animate on separate bones. The other original portraits remain intact while their rigs are prepared.</p>
    <div class="avatar-gallery" id="avatarGallery" aria-label="All Questorya characters">
     <button class="avatar-tile active" type="button" data-character="omar"><img src="assets/avatar-omar.png?v=questorya-originals-20261218b" alt="Omar"><span>Omar</span></button>
@@ -162,10 +162,9 @@ async function loadCharacter(name){
  if(!names[name])name='omar';selected=name;choice.value=name;
  document.querySelectorAll('.avatar-tile').forEach(t=>t.classList.toggle('active',t.dataset.character===name));
  if(name==='omar'){
-  showBoneStage(false);
-  art.src='assets/avatar-omar.png?v=questorya-originals-20261218b';
-  try{await ensureRig();showBoneStage(true);setStatus('Omar’s head, torso, arms and legs are animated on separate 2D pivots.');}
-  catch(e){showBoneStage(false);art.style.display='block';setStatus('Animation preview unavailable — showing original Omar artwork. '+e.message)}
+  showBoneStage(true);
+  try{await ensureRig();setStatus('Omar’s head, torso, arms and legs are animated on separate 2D pivots.');}
+  catch(e){showBoneStage(false);art.src='assets/avatar-omar.png';setStatus('Rig error: '+e.message)}
  }else{
   showBoneStage(false);art.src='assets/avatar-'+name+'.png?v=questorya-originals-20261218b';art.alt=names[name]+' — original Questorya character';
   setStatus(names[name]+' original artwork selected. Their articulated rig is next in the rebuild.');
@@ -174,7 +173,7 @@ async function loadCharacter(name){
 async function playMotion(motion){
  if(!motions.includes(motion))motion='idle';activeMotion=motion;startTime=performance.now();
  document.querySelectorAll('[data-motion]').forEach(b=>b.classList.toggle('active',b.dataset.motion===motion));
- if(selected==='omar'){try{await ensureRig();showBoneStage(true);setStatus('Playing '+labels[motion]+' — separate arms, legs, torso and head.')}catch(e){showBoneStage(false);art.style.display='block';setStatus('Animation preview unavailable — original Omar remains visible. '+e.message)}}
+ if(selected==='omar'){try{await ensureRig();showBoneStage(true);setStatus('Playing '+labels[motion]+' — separate arms, legs, torso and head.')}catch(e){setStatus('Animation error: '+e.message)}}
  else setStatus(names[selected]+' selected; Omar’s articulated preview is available by selecting Omar.');
 }
 choice.addEventListener('change',()=>loadCharacter(choice.value));
