@@ -732,7 +732,7 @@ function syncAvatarControls(){
  const cards=$("avatarGrid").querySelectorAll(".avatar-card");
  cards.forEach(card=>{
   card.classList.toggle("selected",card.dataset.portrait===state.avatarPortrait);
-  const img=card.querySelector("img");if(img)img.src=`assets/avatar-${card.dataset.portrait}.png`;
+  const img=card.querySelector("img");if(img){const portrait=card.dataset.portrait;img.onerror=()=>{if(img.dataset.rigFallback!=="1"){img.dataset.rigFallback="1";img.src=`assets/avatar-${portrait}-rig.svg#motion-idle`;}};img.dataset.rigFallback="0";img.src=`assets/avatar-${portrait}.png?v=questorya-originals-20261218b`;}
  });
  avatarChoice=cards.length?([...cards].find(x=>x.dataset.portrait===state.avatarPortrait)?.dataset.avatar||'🧒🏻'):'🧒🏻';
  paintAvatar();
