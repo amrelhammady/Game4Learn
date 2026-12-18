@@ -106,18 +106,8 @@ function mountMapAssistant(){
  chat.querySelectorAll('[data-questy-motion]').forEach(btn=>btn.addEventListener('click',()=>{
   const motion=btn.dataset.questyMotion;
   chat.querySelectorAll('[data-questy-motion]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-  const isOmar=avatarBase()==='assets/avatar-omar-rig.svg';
-  if(motion==='dance'&&isOmar){
-   window.QuestoryaAvatarMotion?.play('idle');
-   ['companionAvatar','companionPanelAvatar'].forEach(id=>{
-    const img=document.getElementById(id);
-    if(img)img.src='assets/omar-adventure-animation.gif?v=1';
-   });
-  }else{
-   updateCompanionImages();
-   if(motion==='idle')window.QuestoryaAvatarMotion?.stop();
-   else window.QuestoryaAvatarMotion?.play(motion,2600);
-  }
+  if(motion==='idle')window.QuestoryaAvatarMotion?.stop();
+  else window.QuestoryaAvatarMotion?.play(motion,2600);
   if(motion!=='idle')setTimeout(()=>btn.setAttribute('aria-pressed','false'),2700);
  }));
  const log=chat.querySelector('#companionMessages');renderAssistantMessages(log);
