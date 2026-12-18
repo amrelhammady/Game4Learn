@@ -12,6 +12,16 @@
  <clipPath id="rightArm"><path d="M255 245 Q277 250 295 268 Q316 286 326 314 L334 335 Q335 346 324 350 Q313 353 305 340 L286 315 Q275 296 252 282 L238 270Z"/></clipPath>
  <clipPath id="leftLeg"><path d="M151 386 Q174 387 185 398 L181 444 Q179 466 173 489 L151 494 Q137 491 132 478 L137 447 L133 411Z"/></clipPath>
  <clipPath id="rightLeg"><path d="M218 387 Q241 386 252 399 L258 437 L273 469 Q278 483 267 492 L245 494 Q232 488 228 474 L215 445 L210 413Z"/></clipPath>
+ 
+ <clipPath id="upperArmLeft"><path d="M166 229 C151 218 137 205 124 191 L139 175 Q158 194 185 211Z"/></clipPath>
+ <clipPath id="foreArmLeft"><path d="M124 191 C111 176 102 158 91 145 L78 132 Q73 125 79 119 Q85 113 92 119 Q93 108 102 109 Q110 103 117 113 Q126 112 132 123 Q144 137 151 157 L164 183 Q175 199 185 211 L139 175Z"/></clipPath>
+ <clipPath id="upperArmRight"><path d="M255 245 Q277 250 295 268 L280 292 Q262 272 238 270Z"/></clipPath>
+ <clipPath id="foreArmRight"><path d="M295 268 Q316 286 326 314 L334 335 Q335 346 324 350 Q313 353 305 340 L286 315 Q275 296 252 282 L238 270 L280 292Z"/></clipPath>
+ <clipPath id="upperLegLeft"><path d="M151 386 Q174 387 185 398 L181 444 L137 447 L133 411Z"/></clipPath>
+ <clipPath id="lowerLegLeft"><path d="M181 444 L179 466 L173 489 L151 494 Q137 491 132 478 L137 447Z"/></clipPath>
+ <clipPath id="upperLegRight"><path d="M218 387 Q241 386 252 399 L258 437 L215 445 L210 413Z"/></clipPath>
+ <clipPath id="lowerLegRight"><path d="M258 437 L273 469 Q278 483 267 492 L245 494 Q232 488 228 474 L215 445Z"/></clipPath>
+
 </defs>
 <!-- The fragment target selects a named animation state from the parent image URL. -->
 <g id="motion-idle" visibility="hidden"/>
@@ -26,10 +36,30 @@
 <g id="motion-sleep" visibility="hidden"/>
 <g id="skeleton">
  <use xlink:href="#portrait" mask="url(#bodyMask)"/>
- <g id="bone-left-arm" clip-path="url(#leftArm)" style="transform-box:view-box;transform-origin:166px 229px"><use xlink:href="#portrait"/></g>
- <g id="bone-right-arm" clip-path="url(#rightArm)" style="transform-box:view-box;transform-origin:255px 245px"><use xlink:href="#portrait"/></g>
- <g id="bone-left-leg" clip-path="url(#leftLeg)" style="transform-box:view-box;transform-origin:165px 397px"><use xlink:href="#portrait"/></g>
- <g id="bone-right-leg" clip-path="url(#rightLeg)" style="transform-box:view-box;transform-origin:235px 398px"><use xlink:href="#portrait"/></g>
+ <g id="joint-left-shoulder" style="transform-box:view-box;transform-origin:166px 229px">
+  <use xlink:href="#portrait" clip-path="url(#upperArmLeft)"/>
+  <g id="joint-left-elbow" style="transform-box:view-box;transform-origin:124px 191px">
+   <use xlink:href="#portrait" clip-path="url(#foreArmLeft)"/>
+  </g>
+ </g>
+ <g id="joint-right-shoulder" style="transform-box:view-box;transform-origin:255px 245px">
+  <use xlink:href="#portrait" clip-path="url(#upperArmRight)"/>
+  <g id="joint-right-elbow" style="transform-box:view-box;transform-origin:295px 268px">
+   <use xlink:href="#portrait" clip-path="url(#foreArmRight)"/>
+  </g>
+ </g>
+ <g id="joint-left-hip" style="transform-box:view-box;transform-origin:151px 386px">
+  <use xlink:href="#portrait" clip-path="url(#upperLegLeft)"/>
+  <g id="joint-left-knee" style="transform-box:view-box;transform-origin:181px 444px">
+   <use xlink:href="#portrait" clip-path="url(#lowerLegLeft)"/>
+  </g>
+ </g>
+ <g id="joint-right-hip" style="transform-box:view-box;transform-origin:218px 387px">
+  <use xlink:href="#portrait" clip-path="url(#upperLegRight)"/>
+  <g id="joint-right-knee" style="transform-box:view-box;transform-origin:258px 437px">
+   <use xlink:href="#portrait" clip-path="url(#lowerLegRight)"/>
+  </g>
+ </g>
 </g>
 
 <style>
