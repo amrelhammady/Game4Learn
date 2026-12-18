@@ -6,20 +6,12 @@ function puterReady(){return !!window.puter?.ai?.chat&&!!window.puter?.ai?.txt2i
 function studentData(){return {grade:Math.max(1,Math.min(3,Number(state.grade)||3)),lang:state.lang}}
 function safeImageData(src,max=820,quality=.78){return new Promise((resolve,reject)=>{const img=new Image();img.crossOrigin='anonymous';img.onload=()=>{const scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',quality))};img.onerror=reject;img.src=src})}
 function avatarBase(){const byEmoji={'🧒🏻':'omar','👧🏻':'laila','👦🏽':'youssef','👩🏽‍🚀':'nour'};const portrait=['omar','laila','youssef','nour'].includes(state.avatarPortrait)?state.avatarPortrait:(byEmoji[state.avatar]||'omar');return `assets/avatar-${portrait}-rig.svg`}
-let questyGifTimer=0;
+// Keep the original high-resolution SVG avatar and animate its rig.
+// The tiny raster GIF previews looked blurred when enlarged in the world map.
 function playQuestyMotionGif(motion){
  const allowed=['idle','talk','wave','dance','happy','think','celebrate','explain','sleep'];
  if(!allowed.includes(motion))return;
- clearTimeout(questyGifTimer);
- const isOmar=avatarBase().includes('avatar-omar-rig.svg');
- if(!isOmar){window.QuestoryaAvatarMotion?.play(motion,motion==='idle'?0:2600);return}
- window.QuestoryaAvatarMotion?.stop();
- const ids=['homeAvatar','companionAvatar','companionPanelAvatar'];
- ids.forEach(id=>{const img=document.getElementById(id);if(img){img.src='assets/questy-motion-'+motion+'.gif';img.dataset.questyGifMotion=motion}});
- questyGifTimer=setTimeout(()=>{
-  ids.forEach(id=>{const img=document.getElementById(id);if(img){img.removeAttribute('data-questy-gif-motion');img.src=avatarBase()}});
-  window.QuestoryaAvatarMotion?.set('idle');
- },motion==='idle'?4500:2800);
+ window.QuestoryaAvatarMotion?.play(motion,motion==='idle'?0:2600);
 }
 function makeAvatar(){clearTimeout(questyGifTimer);state.avatarImage='';updateCompanionImages();}
 // Questy chat reads the latest shared session for every send and refreshes it itself.
