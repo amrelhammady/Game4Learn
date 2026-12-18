@@ -69,7 +69,7 @@ const stopBtn=document.getElementById('stopBtn');
 const choice=document.getElementById('avatarChoice');
 let audio=null,audioContext=null,analyser=null,source=null,raf=0,busy=false,objectUrl=null;
 const setStatus=t=>status.textContent=t;
-const avatarFiles={omar:'avatar-omar-redesign-opt.png',laila:'avatar-laila-redesign-opt.png',youssef:'avatar-youssef-redesign-opt.png',nour:'avatar-nour-redesign-opt.png'};
+const avatarFiles={omar:'avatar-omar-redesign-opt.svg',laila:'avatar-laila-redesign-opt.svg',youssef:'avatar-youssef-redesign-opt.svg',nour:'avatar-nour-redesign-opt.svg'};
 const avatarRigFiles={omar:'avatar-omar-rig.svg',laila:'avatar-laila-rig.svg',youssef:'avatar-youssef-rig.svg',nour:'avatar-nour-rig.svg'};
 function characterSrc(name,motion='idle'){return 'assets/'+(avatarFiles[name]||avatarFiles.omar);}
 function showRigFallback(){const name=choice.value||'omar';if(art.dataset.fallback!=='rig'){art.dataset.fallback='rig';art.src='assets/'+(avatarRigFiles[name]||avatarRigFiles.omar)+'#motion-idle';setStatus('Redesigned portrait is not installed yet; showing the original character artwork.');}}
