@@ -238,7 +238,7 @@ async function playMotion(motion){
 }
 choice.addEventListener('change',()=>loadCharacter(choice.value));
 document.getElementById('avatarGallery').addEventListener('click',e=>{const t=e.target.closest('[data-character]');if(t)loadCharacter(t.dataset.character)});
-document.getElementById('motionGrid').addEventListener('click',e=>{const b=e.target.closest('[data-motion]');if(b)playMotion(b.dataset.motion)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-motion]');if(b&&document.body.contains(b))playMotion(b.dataset.motion)});
 document.getElementById('randomMotion').addEventListener('click',()=>playMotion(motions[Math.floor(Math.random()*motions.length)]));
 document.getElementById('stopMotion').addEventListener('click',()=>playMotion('idle'));
 
