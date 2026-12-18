@@ -147,7 +147,7 @@
   if(requestId!==aiRequest)return {cancelled:true};
   const images=IDS.map(id=>document.getElementById(id)).filter(Boolean);
   let applied=0;
-  for(const el of images)if(await buildAnimatedRig(el,data))applied++;
+  for(const el of images){if(requestId!==aiRequest)return {cancelled:true};if(await buildAnimatedRig(el,data))applied++;}
   if(!applied)throw new Error('Choose one of the four built-in Questorya characters to use articulated movement.');
   current='ai';images.forEach(el=>el.dataset.motion='ai');
   aiTimer=setTimeout(()=>{if(requestId!==aiRequest)return;images.forEach(el=>{
