@@ -26,7 +26,7 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
 <body>
 <main>
  <div class="top"><div class="brand">🇪🇬 Questorya <span>Talking Avatar Lab</span></div><a class="back" href="index.html">← Back to Questorya</a></div>
- <h1>Try the open-source talking avatar</h1>
+ <h1>Meet your Questorya characters</h1>
  <p class="intro">This lab now uses the original Questorya character artwork and animated 2D rigs.</p>
  <div class="layout">
   <section class="card">
@@ -37,7 +37,7 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
   <section class="card">
    <div class="controls">
     <label class="field">Choose a test character
-     <select id="avatarChoice"><option value="female" selected>Female avatar</option><option value="male">Male avatar</option><option value="female">Female avatar</option><option value="omar">SDK Omar</option><option value="maya">Maya</option><option value="freya">Freya</option><option value="arjun">Arjun</option><option value="zuri">Zuri</option><option value="kenji">Kenji</option><option value="sofia">Sofia</option><option value="eleanor">Eleanor</option></select>
+     <select id="avatarChoice"><option value="omar" selected>Omar</option><option value="laila">Laila</option><option value="youssef">Youssef</option><option value="nour">Nour</option></select>
     </label>
     <label class="field">Text for the avatar to say
      <textarea id="speechText">Hello! I'm Questy. Welcome to our learning adventure. Let's solve a fun math challenge together!</textarea>
@@ -50,10 +50,10 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
     </label>
     <p class="note">Uses multilingual speech generation with text normalization. For names or unusual words, type the pronunciation you want spoken. No Puter login.</p>
     <div class="row">
-     <button class="btn" id="speakBtn" disabled>▶ Speak & lip-sync</button>
+     <button class="btn" id="speakBtn" disabled>▶ Speak & animate</button>
      <button class="btn secondary" id="stopBtn" disabled>■ Stop</button>
     </div>
-    <div class="status" id="status" role="status">Loading the 3D avatar and lip-sync model…</div>
+    <div class="status" id="status" role="status">Loading original Questorya character…</div>
     <p class="note">No microphone is used. Your text is sent to the Questorya TEST server for speech generation; audio playback and mouth animation run in your browser.</p>
    </div>
   </section>
