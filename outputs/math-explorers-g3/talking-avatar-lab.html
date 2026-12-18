@@ -30,9 +30,9 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
  <p class="intro">Choose an original character, then try full-body articulated animations. These motions run locally in your browser.</p>
  <div class="layout">
   <section class="card">
-   <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Original articulated character</b><span class="pill">No API key · No GPU · Free</span></div>
-   <div id="avatarStage" aria-label="Animated Questorya character preview"><img id="characterArt" alt="Omar, Questorya character"><span class="stage-glow" aria-hidden="true"></span></div>
-   <p class="note" style="margin-top:10px">Original artwork is preserved and animated through separate body, arm, hand and leg joints. Select a hero below.</p>
+   <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Original articulated character</b><span class="pill">OpenBone · Free runtime</span></div>
+   <div id="avatarStage" aria-label="OpenBone skeletal character preview"><canvas id="openboneCanvas" aria-label="OpenBone animation canvas" style="display:none;width:100%;height:100%"></canvas><img id="characterArt" alt="Omar, Questorya character"><span class="stage-glow" aria-hidden="true"></span></div>
+   <p class="note" style="margin-top:10px">Original portraits remain visible until their OpenBone skeletal rigs are exported. Once a rig is added, this preview plays real bone animations. Select a hero below.</p>
    <div class="avatar-gallery" id="avatarGallery" aria-label="All Questorya characters">
     <button class="avatar-tile active" type="button" data-character="omar"><img src="assets/avatar-omar.png?v=questorya-originals-20261218b" alt="Omar"><span>Omar</span></button>
     <button class="avatar-tile" type="button" data-character="laila"><img src="assets/avatar-laila.png?v=questorya-originals-20261218b" alt="Laila"><span>Laila</span></button>
@@ -43,7 +43,7 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
   <section class="card">
    <div class="controls">
     <b>Choose an animation</b>
-    <p class="note">Each character has independent idle, greeting, dance, thinking and celebration movements.</p>
+    <p class="note">These controls call named animations in the selected OpenBone rig. Animation names must match the exported rig.</p>
     <div class="motion-grid" id="motionGrid">
      <button class="btn secondary" data-motion="idle">🌿 Idle / Breathe</button>
      <button class="btn secondary" data-motion="talk">💬 Talk / Gesture</button>
@@ -61,7 +61,7 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
      <button class="btn secondary" id="stopMotion">■ Stop / Reset</button>
     </div>
     <div class="status" id="status" role="status">Omar is ready.</div>
-    <p class="note">Animations use the original Questorya illustrations, separated into articulated SVG body parts. Nothing is uploaded; motion runs on this device.</p>
+    <p class="note">Powered by the OpenBone browser runtime. Export one .obone file per character from the OpenBone editor and place it in assets/ to enable real skeletal playback.</p>
    </div>
   </section>
  </div>
@@ -72,6 +72,25 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
 <script>
 const stage=document.getElementById('avatarStage');
 const art=document.getElementById('characterArt');
+const boneCanvas=document.getElementById('openboneCanvas');
+let bonePlayer=null,boneModule=null;
+const rigFiles={omar:'assets/questorya-omar.obone',laila:'assets/questorya-laila.obone',youssef:'assets/questorya-youssef.obone',nour:'assets/questorya-nour.obone'};
+async function loadOpenBone(name,motion){
+ try{
+  const response=await fetch(rigFiles[name],{method:'HEAD',cache:'no-store'});
+  if(!response.ok)throw new Error('Rig file not exported yet');
+  if(!boneModule)boneModule=await import('https://esm.sh/@openbone/player?bundle');
+  if(bonePlayer){bonePlayer.dispose();bonePlayer=null;}
+  boneCanvas.style.display='block';art.style.display='none';
+  bonePlayer=new boneModule.Player({canvas:boneCanvas,src:rigFiles[name],animation:motion,fit:'contain',background:null,audio:false});
+  await bonePlayer.ready;return true;
+ }catch(error){
+  if(bonePlayer){try{bonePlayer.dispose()}catch(_){}bonePlayer=null;}
+  boneCanvas.style.display='none';art.style.display='block';
+  setStatus(names[name]+' original portrait loaded. Export '+name+' rig as '+rigFiles[name].split('/').pop()+' to enable OpenBone animation.');
+  return false;
+ }
+}
 const status=document.getElementById('status');
 const choice=document.getElementById('avatarChoice');
 const motions=['idle','talk','wave','dance','happy','celebrate','think','explain','sad','sleep'];
@@ -82,7 +101,8 @@ function loadCharacter(name){
  if(!names[name])name='omar';
  choice.value=name;
  art.onerror=()=>{art.onerror=null;art.src='assets/avatar-'+name+'.png';setStatus('Showing the original portrait while its rig reloads.');};
- art.src='assets/avatar-'+name+'-rig.svg#motion-'+activeMotion;
+ art.src='assets/avatar-'+name+'.png?v=questorya-originals-20261218b';
+ loadOpenBone(name,activeMotion);
  art.alt=names[name]+' — original Questorya animated character';
  document.querySelectorAll('.avatar-tile').forEach(tile=>tile.classList.toggle('active',tile.dataset.character===name));
  setStatus(names[name]+' is ready. Choose a movement.');
@@ -91,6 +111,7 @@ function playMotion(motion){
  if(!motions.includes(motion))motion='idle';
  activeMotion=motion;clearTimeout(resetTimer);
  loadCharacter(choice.value);
+ loadOpenBone(choice.value,motion);
  document.querySelectorAll('[data-motion]').forEach(button=>button.classList.toggle('active',button.dataset.motion===motion));
  const labels={idle:'breathing and balancing',talk:'talking with hand gestures',wave:'waving hello',dance:'dancing',happy:'doing a happy hop',celebrate:'celebrating',think:'thinking',explain:'explaining with gestures',sad:'looking sad',sleep:'sleeping'};
  setStatus(names[choice.value]+' is '+labels[motion]+'.');
