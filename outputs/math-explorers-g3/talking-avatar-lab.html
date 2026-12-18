@@ -84,9 +84,10 @@ function loadCharacter(name){
  art.dataset.fallback='redesign';
  art.src=characterSrc(name);
  art.alt=name.charAt(0).toUpperCase()+name.slice(1)+' — original Questorya character';
- mouth.style.left='50%';
- // Portrait PNGs are full-body 512x600 images; the face/mouth sits near 32.5% of the image height.
- mouth.style.top='32.5%';
+ // Omar's mouth sits just right of the portrait center. Nudge the overlay right
+ // by a small amount while keeping it at the same face-height position.
+ mouth.style.left=(name==='omar'?'51.5%':'50%');
+ mouth.style.top=(name==='omar'?'32.5%':'32.5%');
  document.querySelectorAll('.avatar-tile').forEach(tile=>tile.classList.toggle('active',tile.dataset.character===name));
  choice.value=name;
  mouth.style.setProperty('--mouth-open','.18');
