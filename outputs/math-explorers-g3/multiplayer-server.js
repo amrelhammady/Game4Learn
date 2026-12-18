@@ -77,28 +77,27 @@ app.post('/api/avatar/tts',express.json({limit:'8kb'}),async(req,res)=>{
   res.setHeader('Cache-Control','no-store');
   try{
     const text=String(req.body?.text||'').replace(/[\\u0000-\\u001f]/g,' ').trim();
-    const speaker=String(req.body?.speaker||'luna');
-    const allowedSpeakers=new Set(['amalthea','andromeda','apollo','arcas','aries','asteria','athena','atlas','aurora','callista','cora','cordelia','delia','draco','electra','harmonia','helena','hera','hermes','hyperion','iris','janus','juno','jupiter','luna','mars','minerva','neptune','odysseus','ophelia','orion','orpheus','pandora','phoebe','pluto','saturn','thalia','theia','vesta','zeus']);
+    const language=String(req.body?.language||'en');
+    const voice=String(req.body?.voice||'ara');
+    const languages=new Set(['en','ar-EG','ar-SA']);
+    const voices=new Set(['eve','ara','rex','sal','leo']);
     if(!text||text.length>500)return res.status(400).json({code:'TEXT_LENGTH_INVALID'});
-    if(!allowedSpeakers.has(speaker))return res.status(400).json({code:'VOICE_INVALID'});
+    if(!languages.has(language)||!voices.has(voice))return res.status(400).json({code:'VOICE_OR_LANGUAGE_INVALID'});
     const ip=String(req.ip||req.socket?.remoteAddress||'unknown');
     const now=Date.now(),recent=(avatarTtsRate.get(ip)||[]).filter(t=>now-t<60000);
     if(recent.length>=8)return res.status(429).json({code:'TTS_RATE_LIMIT'});
     recent.push(now);avatarTtsRate.set(ip,recent);
-    const upstream=await cloudflareAI('@cf/deepgram/aura-2-en',{
+    const upstream=await cloudflareAI('xai/grok-tts',{
       method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({text,speaker,encoding:'mp3'})
+      body:JSON.stringify({text,language,voice_id:voice,text_normalization:true,output_format:{codec:'mp3',sample_rate:24000,bit_rate:128000}})
     });
-    const type=upstream.headers.get('content-type')||'';
-    let audio;
-    if(type.includes('audio/'))audio=Buffer.from(await upstream.arrayBuffer());
-    else{
-      const payload=await upstream.json();
-      const encoded=payload?.result?.audio||payload?.result||payload?.audio;
-      if(typeof encoded!=='string')throw new Error('TTS_AUDIO_MISSING');
-      audio=Buffer.from(encoded,'base64');
-    }
-    if(!audio?.length)throw new Error('TTS_AUDIO_EMPTY');
+    const payload=await upstream.json();
+    const audioUrl=payload?.result?.audio||payload?.audio;
+    if(typeof audioUrl!=='string'||!/^https:\/\//i.test(audioUrl))throw new Error('TTS_AUDIO_URL_MISSING');
+    const audioResponse=await fetch(audioUrl,{signal:AbortSignal.timeout(45000)});
+    if(!audioResponse.ok)throw new Error('TTS_AUDIO_DOWNLOAD_FAILED');
+    const audio=Buffer.from(await audioResponse.arrayBuffer());
+    if(!audio.length)throw new Error('TTS_AUDIO_EMPTY');
     res.setHeader('Content-Type','audio/mpeg');
     res.setHeader('Content-Length',audio.length);
     res.setHeader('Cache-Control','no-store');
