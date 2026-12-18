@@ -115,6 +115,17 @@ function mountMapAssistant(){
   e.preventDefault();
   const input=chat.querySelector('#companionInput'),send=chat.querySelector('button[type="submit"]'),question=input.value.trim();
   if(!question)return;
+  // Movement orders are interpreted locally by the rig controller (no paid AI call).
+  const motionOrder=window.QuestoryaAvatarMotion?.command?.(question);
+  if(motionOrder){
+   const localReply=state.lang==='ar'
+    ? ({idle:'حاضر! سأقف بهدوء. 🌿',wave:'أهلاً بك! 👋',dance:'يلا نرقص! 🕺',celebrate:'ياااه! وقت الاحتفال! 🎉',happy:'أنا سعيد جداً! 😄',think:'دعني أفكر قليلاً… 🤔',explain:'سأشرح لك الآن. 🧑‍🏫',sleep:'تصبح على خير… 😴',sad:'أشعر بالحزن قليلاً… 💙',talk:'مرحباً! أنا أستمع إليك. 💬'}[motionOrder.state]||'تم تنفيذ الحركة!')
+    : ({idle:'Got it — returning to a calm idle pose. 🌿',wave:'Hello there! 👋',dance:'Let’s dance! 🕺',celebrate:'Woohoo! Time to celebrate! 🎉',happy:'I’m feeling happy! 😄',think:'Hmm… let me think. 🤔',explain:'I’ll explain it now. 🧑‍🏫',sleep:'Good night… 😴',sad:'I’m feeling a little sad. 💙',talk:'Hello! I’m listening. 💬'}[motionOrder.state]||'Movement complete!');
+   assistantHistory.push({role:'user',content:question},{role:'assistant',content:localReply});
+   assistantHistory=assistantHistory.slice(-8);renderAssistantMessages(log);
+   if(speech)speech.textContent=localReply;
+   input.value='';send.disabled=false;input.focus();return;
+  }
   assistantHistory.push({role:'user',content:question});assistantHistory=assistantHistory.slice(-8);
   renderAssistantMessages(log);input.value='';send.disabled=true;
   const thinking=document.createElement('p');thinking.className='companion-bubble';thinking.textContent=say('Questy is thinking…','كويستي بيفكر…');log.append(thinking);log.scrollTop=log.scrollHeight;
