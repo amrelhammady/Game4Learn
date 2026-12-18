@@ -44,7 +44,31 @@
   document.querySelectorAll('[data-questy-motion]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.questyMotion===s)));
  }
  function play(s,d=2600){clearTimeout(timer);set(s);if(d>0)timer=setTimeout(()=>set('idle'),d)}
- window.QuestoryaAvatarMotion={set,play,get state(){return current},stop(){clearTimeout(timer);set('idle')}};
+
+ // Natural-language motion commands. This runs locally, so simple movement orders
+ // are free, instant, and do not send extra requests to the learning AI.
+ const commandRules=[
+  {state:'idle',re:/\b(stop|rest|stand still|be still|calm down|idle)\b|توقف|قف|اهدأ|استرح/i},
+  {state:'wave',re:/\b(wave|say hi|hello|greet| привет)\b|لوح|سلم|رحب|حي[يّ]/i},
+  {state:'dance',re:/\b(dance|dancing|boogie|groove|moonwalk)\b|ارقص|رقص|استعراض/i},
+  {state:'celebrate',re:/\b(celebrate|cheer|victory|hooray|congratulate|jump for joy)\b|احتفل|انتصار|شجع|هيص/i},
+  {state:'happy',re:/\b(happy|smile|excited|joyful|jump|hop)\b|افرح|سعيد|اقفز|ابتسم/i},
+  {state:'think',re:/\b(think|wonder|confused|ponder|consider)\b|فكر|يفكر|محتار/i},
+  {state:'explain',re:/\b(explain|teach|present|point|show me|demonstrate)\b|اشرح|وضح|علّم|أشر/i},
+  {state:'sleep',re:/\b(sleep|sleepy|take a nap|yawn)\b|نم|ينام|نعسان/i},
+  {state:'sad',re:/\b(sad|cry|disappointed|feel down)\b|حزين|ابك|زعلان/i},
+  {state:'talk',re:/\b(talk|speak|say something|chat)\b|تكلم|تحدث|اتكلم/i}
+ ];
+ function command(text){
+  const q=String(text||'').trim();if(!q)return null;
+  const hit=commandRules.find(x=>x.re.test(q));if(!hit)return null;
+  const seconds=(q.match(/\b(\d{1,2})\s*(?:seconds?|secs?)\b/i)||[])[1];
+  const duration=seconds?Math.max(700,Math.min(12000,Number(seconds)*1000)):hit.state==='idle'?0:3000;
+  play(hit.state,duration);
+  return {state:hit.state,duration,matched:true};
+ }
+
+ window.QuestoryaAvatarMotion={set,play,command,get state(){return current},stop(){clearTimeout(timer);set('idle')}};
  window.addEventListener('questorya:avatar-motion',e=>{const x=e.detail||{};play(x.state||'idle',x.duration??2600)});
  window.addEventListener('questy:response-start',()=>set('talk'));
  window.addEventListener('questy:response-end',()=>play('happy',900));
