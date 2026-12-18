@@ -34,7 +34,7 @@
  function apply(el,s){
   if(!el)return;
   let src=el.getAttribute('src')||'';
-  const isRig=/avatar-(?:omar|laila|youssef|nour)-rig\\.svg(?:[?#]|$)/.test(src)||/avatar-(?:omar|laila|youssef|nour)-rig\\.svg(?:[?#]|$)/.test(el.dataset.aiMotionBase||'');
+  const isRig=/avatar-(?:omar|laila|youssef|nour)-rig\.svg(?:[?#]|$)/.test(src)||/avatar-(?:omar|laila|youssef|nour)-rig\.svg(?:[?#]|$)/.test(el.dataset.aiMotionBase||'');
   el.classList.remove(...Array.from(el.classList).filter(c=>c.startsWith('avatar-motion-')));
   if(!isRig){void el.offsetWidth;el.classList.add('avatar-motion-'+s);}
   el.dataset.motion=s;
