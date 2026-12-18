@@ -20,7 +20,7 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/","@interviewflowai/talking-avatar":"https://cdn.jsdelivr.net/npm/@interviewflowai/talking-avatar@0.3.0/dist/index.js"}}
 </script>
-<script src="https://js.puter.com/v2/"></script>
+
 </head>
 <body>
 <main>
@@ -41,8 +41,10 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
     <label class="field">Text for the avatar to say
      <textarea id="speechText">Hello! I'm Questy. Welcome to our learning adventure. Let's solve a fun math challenge together!</textarea>
     </label>
-    <label class="row" style="font-weight:800"><input id="testMode" type="checkbox" checked> Use sample audio (test mode)</label>
-    <p class="note">Test mode requests sample audio without consuming TTS credits. Turn it off to generate your own speech through Puter; Puter uses a user-pays model, so the signed-in user may be asked to cover usage.</p>
+    <label class="field">Voice language
+     <select id="voiceLanguage"><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="ar-EG">Arabic (Egypt)</option><option value="ar-SA">Arabic (Modern Standard)</option></select>
+    </label>
+    <p class="note">Uses your browser's built-in speech voices. No Puter account, API key, or paid TTS service is required. Available voices depend on your device.</p>
     <div class="row">
      <button class="btn" id="speakBtn" disabled>▶ Speak & lip-sync</button>
      <button class="btn secondary" id="stopBtn" disabled>■ Stop</button>
@@ -75,19 +77,22 @@ speakBtn.addEventListener('click',async()=>{
  if(!avatar||busy)return;
  const text=document.getElementById('speechText').value.trim();
  if(!text){setStatus('Enter a short sentence first.');return;}
+ if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){setStatus('This browser does not support built-in speech. Try a recent Chrome or Edge.');return;}
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang=document.getElementById('voiceLanguage').value;
+ const voices=window.speechSynthesis.getVoices();
+ const prefix=utterance.lang.toLowerCase();
+ const voice=voices.find(v=>v.lang.toLowerCase()===prefix)||voices.find(v=>v.lang.toLowerCase().startsWith(prefix.split('-')[0]));
+ if(voice)utterance.voice=voice;
  busy=true;speakBtn.disabled=true;stopBtn.disabled=false;
- try{
-  setStatus('Generating speech…');
-  if(!window.puter?.ai?.txt2speech)throw new Error('Puter TTS did not load. Refresh the page and try again.');
-  const audio=await window.puter.ai.txt2speech(text,document.getElementById('testMode').checked);
-  if(!audio?.src)throw new Error('The TTS service returned no playable audio.');
-  setStatus('Speaking with real-time lip sync…');
-  await avatar.speak(audio.src);
-  setStatus('Finished. Try another sentence or character.');
- }catch(e){setStatus('Could not speak: '+(e?.message||e));}
- finally{busy=false;speakBtn.disabled=false;stopBtn.disabled=true;}
+ avatar.setStatus('thinking');
+ utterance.onstart=()=>setStatus('Speaking with your browser voice. (This free fallback does not provide audio-driven lip-sync.)');
+ utterance.onend=()=>{busy=false;speakBtn.disabled=false;stopBtn.disabled=true;avatar?.setStatus('listening');setStatus('Finished. No Puter login was needed.');};
+ utterance.onerror=e=>{busy=false;speakBtn.disabled=false;stopBtn.disabled=true;avatar?.setStatus('listening');setStatus('Speech error: '+(e.error||'unknown error'));};
+ window.speechSynthesis.speak(utterance);
 });
-stopBtn.addEventListener('click',()=>{avatar?.stopSpeaking();busy=false;speakBtn.disabled=false;stopBtn.disabled=true;setStatus('Stopped.');});
+stopBtn.addEventListener('click',()=>{window.speechSynthesis?.cancel();busy=false;speakBtn.disabled=false;stopBtn.disabled=true;avatar?.setStatus('listening');setStatus('Stopped.');});
 window.addEventListener('pagehide',()=>avatar?.dispose());
 </script>
 </body></html>
