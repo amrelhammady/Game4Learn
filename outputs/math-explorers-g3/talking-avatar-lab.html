@@ -53,8 +53,8 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
  <div class="layout">
   <section class="card">
    <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Original articulated character</b><span class="pill">2D motion preview</span></div>
-   <div id="avatarStage" aria-label="Questorya character animation preview"><canvas id="boneCanvas" aria-hidden="true" hidden></canvas><img id="characterArt" src="assets/avatar-omar.png?v=questorya-originals-20261218b" alt="Omar — original Questorya character"><span class="stage-glow" aria-hidden="true"></span></div>
-   <p class="note" style="margin-top:10px">The complete original character artwork stays together during animation, preserving the correct head, body, arms and legs proportions.</p>
+   <div id="avatarStage" aria-label="Questorya character animation preview"><canvas id="boneCanvas" aria-label="Omar skeletal animation" hidden></canvas><img id="characterArt" src="assets/avatar-omar.png?v=questorya-originals-20261218b" alt="Omar — original Questorya character"><span class="stage-glow" aria-hidden="true"></span></div>
+   <p class="note" style="margin-top:10px">Omar is driven by the OpenBone skeletal rig: head, torso, shoulders, arms and legs animate on separate bones. The other original portraits remain intact while their rigs are prepared.</p>
    <div class="avatar-gallery" id="avatarGallery" aria-label="All Questorya characters">
     <button class="avatar-tile active" type="button" data-character="omar"><img src="assets/avatar-omar.png?v=questorya-originals-20261218b" alt="Omar"><span>Omar</span></button>
     <button class="avatar-tile" type="button" data-character="laila"><img src="assets/avatar-laila.png?v=questorya-originals-20261218b" alt="Laila"><span>Laila</span></button>
@@ -65,7 +65,7 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
   <section class="card">
    <div class="controls">
     <b>Choose an animation</b>
-    <p class="note">Omar’s original full-body artwork is preserved during every motion. No speech or audio is used.</p>
+    <p class="note">Omar’s motions are played by the OpenBone skeleton. No speech or audio is used.</p>
     <div class="motion-grid" id="motionGrid">
      <button class="btn secondary" data-motion="idle">🌿 Idle / Breathe</button>
      <button class="btn secondary" data-motion="talk">💬 Talk / Gesture</button>
@@ -83,7 +83,7 @@ textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:w
      <button class="btn secondary" id="stopMotion">■ Stop / Reset</button>
     </div>
     <div class="status" id="status" role="status">Omar is ready.</div>
-    <p class="note">Motion previews preserve each character’s original artwork and body proportions.</p>
+    <p class="note">Bone animation is active for Omar. The remaining character artwork is preserved without fake whole-image movement.</p>
    </div>
   </section>
  </div>
@@ -98,29 +98,84 @@ const stage=document.getElementById('avatarStage');
 const status=document.getElementById('status');
 const choice=document.getElementById('avatarChoice');
 const ctx=canvas.getContext('2d');
-let activeMotion='idle', selected='omar', raf=0;
+let activeMotion='idle', selected='omar', raf=0, startTime=performance.now(), sprites={}, rigReady=false;
 const names={omar:'Omar',laila:'Laila',youssef:'Youssef',nour:'Nour'};
 const motions=['idle','wave','dance','happy','celebrate','think','explain','sad','sleep'];
 const labels={idle:'breathing',wave:'waving hello',dance:'dancing',happy:'hopping happily',celebrate:'celebrating',think:'thinking',explain:'explaining',sad:'a gentle sad pose',sleep:'sleeping'};
-const motionClass={idle:'motion-idle',wave:'motion-wave',dance:'motion-dance',happy:'motion-happy',celebrate:'motion-celebrate',think:'motion-think',explain:'motion-explain',sad:'motion-sad',sleep:'motion-sleep'};
+const spriteIds=['img_leg_left','img_leg_right','img_upper_arm_left','img_upper_arm_right','img_forearm_left','img_forearm_right','img_torso','img_head'];
 function setStatus(s){status.textContent=s}
-function showOriginal(name){
- canvas.hidden=true;canvas.style.display='none';art.hidden=false;art.style.display='block';
- art.src='assets/avatar-'+name+'.png?v=questorya-originals-20261218c';
- art.alt=names[name]+' — original Questorya character';
+function showBoneStage(show){canvas.hidden=!show;art.style.display=show?'none':'block'}
+function loadImage(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src})}
+async function ensureRig(){
+ if(rigReady)return;
+ setStatus('Building Omar’s articulated 2D rig…');
+ const response=await fetch('assets/questorya-omar-layered.obone?v=articulated-canvas-1',{cache:'no-store'});
+ if(!response.ok)throw new Error('Character rig asset failed to load ('+response.status+').');
+ const doc=await response.json();
+ const sources=Object.fromEntries(doc.images.map(x=>[x.id,x.src]));
+ const loaded=await Promise.all(spriteIds.map(async id=>[id,await loadImage(sources[id])]));
+ sprites=Object.fromEntries(loaded);
+ rigReady=true;
+ resizeCanvas();
+ if(!raf)raf=requestAnimationFrame(renderFrame);
 }
-function clearMotion(){Object.values(motionClass).forEach(c=>art.classList.remove(c));}
+function resizeCanvas(){
+ const r=stage.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.max(1,Math.round(r.width*dpr));canvas.height=Math.max(1,Math.round(r.height*dpr));
+}
+new ResizeObserver(resizeCanvas).observe(stage);
+function drawPart(id,x,y,w,h,pivotX,pivotY,angle){
+ const im=sprites[id];if(!im)return;
+ ctx.save();ctx.translate(x+pivotX,y+pivotY);ctx.rotate(angle);ctx.drawImage(im,-pivotX,-pivotY,w,h);ctx.restore();
+}
+function renderFrame(now){
+ raf=requestAnimationFrame(renderFrame);
+ if(!rigReady||canvas.hidden)return;
+ const dpr=Math.min(devicePixelRatio||1,2),w=canvas.width/dpr,h=canvas.height/dpr;
+ ctx.setTransform(canvas.width/700,0,0,canvas.height/900,0,0);ctx.clearRect(0,0,700,900);
+ const t=(now-startTime)/1000, s=Math.sin;
+ let bob=0,tilt=0,la=0,ra=0,lf=0,rf=0,ll=0,rl=0,head=0;
+ switch(activeMotion){
+ case'idle':bob=2*s(t*2.4);la=-.04*s(t*1.8);ra=.04*s(t*1.8);head=.012*s(t*1.4);break;
+ case'wave':bob=2*s(t*3);ra=-.95+.18*s(t*7);rf=-.35+.28*s(t*7);la=.12;break;
+ case'dance':bob=9*Math.abs(s(t*5));tilt=.11*s(t*5);la=.38*s(t*5);ra=-.38*s(t*5);lf=.18*s(t*5);rf=-.18*s(t*5);ll=.12*s(t*5);rl=-.12*s(t*5);break;
+ case'happy':bob=15*Math.max(0,s(t*5));la=-.35;ra=.35;ll=-.08;rl=.08;break;
+ case'celebrate':bob=8*Math.abs(s(t*5));la=-1.15+.12*s(t*6);ra=1.15-.12*s(t*6);lf=-.35;rf=.35;break;
+ case'think':head=.08;ra=-.5;rf=-.7+.08*s(t*2);la=.12;break;
+ case'explain':ra=-.25+.48*s(t*4);rf=-.15+.18*s(t*4);la=.12*s(t*3);break;
+ case'sad':bob=2;tilt=-.045;head=.06;la=.16;ra=-.16;break;
+ case'sleep':bob=4*s(t*1.3);tilt=.035;head=.08;la=.18;ra=-.18;break;
+ }
+ // Rear limbs first; pivots sit at hips and shoulders.
+ drawPart('img_leg_left',244,605,110,260,55,12,ll);
+ drawPart('img_leg_right',346,605,113,260,56,12,rl);
+ drawPart('img_upper_arm_left',166,378,136,160,106,19,la);
+ drawPart('img_upper_arm_right',364,378,136,160,30,19,ra);
+ // Torso and head are kept centered and move as one connected body group.
+ ctx.save();ctx.translate(350,540+bob);ctx.rotate(tilt);ctx.drawImage(sprites.img_torso,-89,-140,178,260);ctx.restore();
+ // Forearms pivot at elbows and overlap the sleeve ends.
+ drawPart('img_forearm_left',158,500,127,208,101,19,la*.35+lf);
+ drawPart('img_forearm_right',383,500,135,208,30,19,ra*.35+rf);
+ ctx.save();ctx.translate(350,326+bob);ctx.rotate(head);ctx.drawImage(sprites.img_head,-116,-130,232,260);ctx.restore();
+}
 async function loadCharacter(name){
  if(!names[name])name='omar';selected=name;choice.value=name;
  document.querySelectorAll('.avatar-tile').forEach(t=>t.classList.toggle('active',t.dataset.character===name));
- showOriginal(name);clearMotion();art.classList.add(motionClass[activeMotion]||motionClass.idle);
- setStatus(names[name]+' selected. Original artwork preserved with '+labels[activeMotion]+' motion.');
+ if(name==='omar'){
+  showBoneStage(false);
+  art.src='assets/avatar-omar.png?v=questorya-originals-20261218b';
+  try{await ensureRig();showBoneStage(true);setStatus('Omar’s head, torso, arms and legs are animated on separate 2D pivots.');}
+  catch(e){showBoneStage(false);art.style.display='block';setStatus('Animation preview unavailable — showing original Omar artwork. '+e.message)}
+ }else{
+  showBoneStage(false);art.src='assets/avatar-'+name+'.png?v=questorya-originals-20261218b';art.alt=names[name]+' — original Questorya character';
+  setStatus(names[name]+' original artwork selected. Their articulated rig is next in the rebuild.');
+ }
 }
-function playMotion(motion){
- if(!motions.includes(motion))motion='idle';activeMotion=motion;clearMotion();
+async function playMotion(motion){
+ if(!motions.includes(motion))motion='idle';activeMotion=motion;startTime=performance.now();
  document.querySelectorAll('[data-motion]').forEach(b=>b.classList.toggle('active',b.dataset.motion===motion));
- art.classList.add(motionClass[motion]);
- setStatus('Playing '+labels[motion]+' on '+names[selected]+' — original body proportions preserved.');
+ if(selected==='omar'){try{await ensureRig();showBoneStage(true);setStatus('Playing '+labels[motion]+' — separate arms, legs, torso and head.')}catch(e){showBoneStage(false);art.style.display='block';setStatus('Animation preview unavailable — original Omar remains visible. '+e.message)}}
+ else setStatus(names[selected]+' selected; Omar’s articulated preview is available by selecting Omar.');
 }
 choice.addEventListener('change',()=>loadCharacter(choice.value));
 document.getElementById('avatarGallery').addEventListener('click',e=>{const t=e.target.closest('[data-character]');if(t)loadCharacter(t.dataset.character)});
