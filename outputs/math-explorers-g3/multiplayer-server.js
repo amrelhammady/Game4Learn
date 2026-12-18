@@ -87,10 +87,15 @@ app.post('/api/avatar/tts',express.json({limit:'8kb'}),async(req,res)=>{
     const now=Date.now(),recent=(avatarTtsRate.get(ip)||[]).filter(t=>now-t<60000);
     if(recent.length>=8)return res.status(429).json({code:'TTS_RATE_LIMIT'});
     recent.push(now);avatarTtsRate.set(ip,recent);
-    const upstream=await cloudflareAI('xai/grok-tts',{
-      method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({text,language,voice_id:voice,text_normalization:true,output_format:{codec:'mp3',sample_rate:24000,bit_rate:128000}})
+    const account=process.env.CLOUDFLARE_ACCOUNT_ID, key=process.env.CLOUDFLARE_API_TOKEN;
+    if(!account||!key)throw Object.assign(new Error('CLOUDFLARE_AI_NOT_CONFIGURED'),{status:503});
+    const upstream=await fetch('https://api.cloudflare.com/client/v4/accounts/'+encodeURIComponent(account)+'/ai/run',{
+      method:'POST',
+      headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},
+      body:JSON.stringify({model:'xai/grok-tts',input:{text,language,voice_id:voice,text_normalization:true,output_format:{codec:'mp3',sample_rate:24000,bit_rate:128000}}}),
+      signal:AbortSignal.timeout(90000)
     });
+    if(!upstream.ok){const detail=await upstream.text().catch(()=> '');console.error('Grok TTS provider error',upstream.status,detail.slice(0,500));throw Object.assign(new Error('TTS_PROVIDER_ERROR'),{status:upstream.status===429?429:502});}
     const payload=await upstream.json();
     const audioUrl=payload?.result?.audio||payload?.audio;
     if(typeof audioUrl!=='string'||!/^https:\/\//i.test(audioUrl))throw new Error('TTS_AUDIO_URL_MISSING');
