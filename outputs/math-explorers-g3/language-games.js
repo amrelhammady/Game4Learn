@@ -91,7 +91,7 @@
     'نتعلم كلمات جديدة كل يوم.'
    ];
    const sentence=samples[round],parts=[];let offset=0;
-   const tokens=sentence.match(/[^\\s]+/gu)||[];
+   const tokens=sentence.match(/[^\s]+/gu)||[];
    tokens.forEach((word,i)=>{const at=sentence.indexOf(word,offset);parts.push({word,start:at,end:at+word.length});offset=at+word.length});
    let utterance=null,playing=false,finished=false,fallback=null;
    const stop=()=>{if(window.speechSynthesis)window.speechSynthesis.cancel();playing=false;if(fallback){clearInterval(fallback);fallback=null}};
@@ -115,7 +115,6 @@
    area.querySelector('#readStop').onclick=()=>{stop();area.querySelector('#readStatus').textContent=ui==='ar'?'تم إيقاف القراءة.':'Reading stopped.'};
    area.querySelector('#readNext').onclick=()=>{stop();next()};
    const back=area.querySelector('#languageBack');if(back)back.onclick=()=>{stop();mode='';shell()};
-  };
   if(!document.getElementById('red-word-reader-styles')){
    const style=document.createElement('style');style.id='red-word-reader-styles';style.textContent='.red-reader-card{margin:14px auto;padding:clamp(18px,4vw,34px);max-width:850px;border:3px solid #fff;border-radius:24px;background:linear-gradient(145deg,#fffefa,#fff0d2);box-shadow:0 8px 0 #d9c298;text-align:center}.red-reader-text{display:flex;flex-wrap:wrap;justify-content:center;gap:.18em .32em;min-height:100px;align-items:center;color:#174263;font-size:clamp(25px,4vw,42px);font-weight:1000;line-height:1.8}.red-reader-text span{padding:0 .08em;border-radius:8px;transition:color .12s,background .12s}.red-reader-text span.is-speaking{color:#fff;background:#df2638;box-shadow:0 3px 0 #9f1525;transform:scale(1.06)}.red-reader-text span.was-read{color:#df2638}.red-reader-status{min-height:25px;color:#62798a;font-weight:900}.red-reader-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.red-reader-actions .btn{min-width:125px}@media(max-width:600px){.red-reader-card{padding:16px}.red-reader-text{font-size:25px;min-height:85px}}';document.head.appendChild(style);
   }
