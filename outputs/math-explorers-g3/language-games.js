@@ -39,12 +39,12 @@
   }
  };
  const COPY={
-  en:{badge:'🇪🇬 LANGUAGE ADVENTURE',arTitle:'Arabic Language Adventure',enTitle:'English Language Adventure',arName:'Word Kingdom',enName:'Word Explorer Island',tagline:'Play, discover new words, and collect stars!',arTagline:'Build Arabic words, solve clues, and collect stars!',choose:'Choose a game and begin your adventure ✨',foot:'💡 Every try helps you learn. New words are treasures!',back:'↩ Games',challenge:'CHALLENGE',of:'of',games:[['hangman','🪢','Sand Word Rescue','Guess letters before the word is buried.'],['scrabble','🔠','Word Builder','Put the letters in the right order.'],['pairs','🧩','Meaning Match','Find the meaning that belongs to each word.'],['sentence','📜','Sentence Shuffle','Put the words in order to build a sentence.'],['voice','🎙️','Reading Adventure','Read aloud and meet your word coach.']],hint:'CLUE',timer:'SAVE THE WORD',seconds:'seconds',lives:'tries left',won:'You saved the word! ✨',lost:'The sand covered the word:',timeUp:'Time ran out! The word was:',next:'Next word →',letterPrompt:'Choose a letter to uncover the word.',scrabbleTitle:'Word Builder',scrabbleHelp:'Tap the letters in order to build the word for this clue:',correctWord:'Brilliant! You built the word! ⭐',tryReorder:'Not quite. Tap a letter below to remove it, then try again.',chooseLetters:'Choose the letters in order.',clear:'Start over',pairsTitle:'Meaning Match',pairsHelp:'Choose the meaning that matches this word.',matchCorrect:'Great match! You found the meaning! ✨',matchReveal:'The matching meaning is:',sentenceTitle:'Sentence Shuffle',sentenceHelp:'Tap the words in order to build a sentence.',sentenceTray:'Your sentence will appear here',sentenceCorrect:'Wonderful sentence! 👏',sentenceRetry:'Try another word order.',rearrange:'Reset words',finishTitle:'Word Champion!',finishText:'You explored a whole set of language games and earned a star.',again:'Play again ✨',sandTitle:'Time to save the word',clockLabel:'Sand left',
+  en:{badge:'🇪🇬 LANGUAGE ADVENTURE',arTitle:'Arabic Language Adventure',enTitle:'English Language Adventure',arName:'Word Kingdom',enName:'Word Explorer Island',tagline:'Play, discover new words, and collect stars!',arTagline:'Build Arabic words, solve clues, and collect stars!',choose:'Choose a game and begin your adventure ✨',foot:'💡 Every try helps you learn. New words are treasures!',back:'↩ Games',challenge:'CHALLENGE',of:'of',games:[['hangman','🪢','Sand Word Rescue','Guess letters before the word is buried.'],['scrabble','🔠','Word Builder','Put the letters in the right order.'],['pairs','🧩','Meaning Match','Find the meaning that belongs to each word.'],['sentence','📜','Sentence Shuffle','Put the words in order to build a sentence.'],['voice','🎙️','Reading Adventure','Read aloud and meet your word coach.'],['highlight','🔴','Red Word Reader','Listen as each word turns red while it is read.']],hint:'CLUE',timer:'SAVE THE WORD',seconds:'seconds',lives:'tries left',won:'You saved the word! ✨',lost:'The sand covered the word:',timeUp:'Time ran out! The word was:',next:'Next word →',letterPrompt:'Choose a letter to uncover the word.',scrabbleTitle:'Word Builder',scrabbleHelp:'Tap the letters in order to build the word for this clue:',correctWord:'Brilliant! You built the word! ⭐',tryReorder:'Not quite. Tap a letter below to remove it, then try again.',chooseLetters:'Choose the letters in order.',clear:'Start over',pairsTitle:'Meaning Match',pairsHelp:'Choose the meaning that matches this word.',matchCorrect:'Great match! You found the meaning! ✨',matchReveal:'The matching meaning is:',sentenceTitle:'Sentence Shuffle',sentenceHelp:'Tap the words in order to build a sentence.',sentenceTray:'Your sentence will appear here',sentenceCorrect:'Wonderful sentence! 👏',sentenceRetry:'Try another word order.',rearrange:'Reset words',finishTitle:'Word Champion!',finishText:'You explored a whole set of language games and earned a star.',again:'Play again ✨',sandTitle:'Time to save the word',clockLabel:'Sand left',
    arWords:[['مدرسة','A place where students learn.'],['نخلة','A tree that grows dates.'],['مكتبة','A place full of books.'],['فراشة','A colourful insect with wings.'],['قمر','It shines in the night sky.']],
    arPairs:[['شجاع','Brave and not afraid'],['سريع','Able to move fast'],['بهجة','A feeling of happiness'],['رفيق','A friend who stays with you'],['لامع','Shining with light']],
    arSentences:[['يقرأ','الولد','القصة'],['صباحاً','تشرق','الشمس'],['اللغةَ','ليلى','تحب','العربية'],['في','النيل','تسبح','الأسماك'],['زهرة','جميلة','مريم','تزرع']]
   },
-  ar:{badge:'🇪🇬 مغامرة اللغة',arTitle:'مغامرة اللغة العربية',enTitle:'مغامرة اللغة الإنجليزية',arName:'مملكة الكلمات',enName:'جزيرة الكلمات الإنجليزية',tagline:'العب واكتشف كلمات جديدة واجمع النجوم!',arTagline:'خمّن الحروف وأنقذ كلمات اللغة العربية!',choose:'اختر لعبة وابدأ مغامرتك ✨',foot:'💡 كل محاولة تعلّمك شيئاً جديداً. الكلمات كنوز!',back:'↩ الألعاب',challenge:'التحدي',of:'من',games:[['hangman','🪢','منقذ الكلمات','أنقذ الكلمة قبل أن تغطيها الرمال.'],['scrabble','🔠','بنّاء الكلمات','رتّب الحروف لتبني الكلمة.'],['pairs','🧩','كنز المعاني','طابق كل كلمة مع معناها.'],['sentence','📜','جملة مبعثرة','رتّب الكلمات لتبني جملة.'],['voice','🎙️','مغامرة القارئ','اقرأ بصوتك والتقِ بمرشد الكلمات.']],hint:'التلميح',timer:'أنقذ الكلمة',seconds:'ثانية',lives:'محاولات متبقية',won:'أحسنت! أنقذت الكلمة! ✨',lost:'غطّت الرمال الكلمة:',timeUp:'انتهى الوقت! كانت الكلمة:',next:'الكلمة التالية ←',letterPrompt:'اختر حرفاً لكشف الكلمة.',scrabbleTitle:'بنّاء الكلمات',scrabbleHelp:'اضغط الحروف بالترتيب لتبني كلمة هذا التلميح:',correctWord:'رائع! بنيت الكلمة! ⭐',tryReorder:'ليس تماماً. اضغط حرفاً لإزالته ثم حاول مجدداً.',chooseLetters:'اختر الحروف بالترتيب.',clear:'ابدأ من جديد',pairsTitle:'كنز المعاني',pairsHelp:'اختر المعنى الذي يناسب هذه الكلمة.',matchCorrect:'أحسنت! وجدت المعنى! ✨',matchReveal:'المعنى المطابق هو:',sentenceTitle:'جملة مبعثرة',sentenceHelp:'اضغط الكلمات بالترتيب لتبني جملة.',sentenceTray:'ستظهر جملتك هنا',sentenceCorrect:'جملة رائعة! 👏',sentenceRetry:'جرّب ترتيباً آخر للكلمات.',rearrange:'أعد ترتيب الكلمات',finishTitle:'بطل الكلمات!',finishText:'أكملت مجموعة ألعاب اللغة وحصلت على نجمة.',again:'العب مرة أخرى ✨',sandTitle:'حان وقت إنقاذ الكلمة',clockLabel:'الرمل المتبقي',
+  ar:{badge:'🇪🇬 مغامرة اللغة',arTitle:'مغامرة اللغة العربية',enTitle:'مغامرة اللغة الإنجليزية',arName:'مملكة الكلمات',enName:'جزيرة الكلمات الإنجليزية',tagline:'العب واكتشف كلمات جديدة واجمع النجوم!',arTagline:'خمّن الحروف وأنقذ كلمات اللغة العربية!',choose:'اختر لعبة وابدأ مغامرتك ✨',foot:'💡 كل محاولة تعلّمك شيئاً جديداً. الكلمات كنوز!',back:'↩ الألعاب',challenge:'التحدي',of:'من',games:[['hangman','🪢','منقذ الكلمات','أنقذ الكلمة قبل أن تغطيها الرمال.'],['scrabble','🔠','بنّاء الكلمات','رتّب الحروف لتبني الكلمة.'],['pairs','🧩','كنز المعاني','طابق كل كلمة مع معناها.'],['sentence','📜','جملة مبعثرة','رتّب الكلمات لتبني جملة.'],['voice','🎙️','مغامرة القارئ','اقرأ بصوتك والتقِ بمرشد الكلمات.'],['highlight','🔴','القارئ الأحمر','استمع إلى النص وتابع كل كلمة وهي تتحول إلى اللون الأحمر.']],hint:'التلميح',timer:'أنقذ الكلمة',seconds:'ثانية',lives:'محاولات متبقية',won:'أحسنت! أنقذت الكلمة! ✨',lost:'غطّت الرمال الكلمة:',timeUp:'انتهى الوقت! كانت الكلمة:',next:'الكلمة التالية ←',letterPrompt:'اختر حرفاً لكشف الكلمة.',scrabbleTitle:'بنّاء الكلمات',scrabbleHelp:'اضغط الحروف بالترتيب لتبني كلمة هذا التلميح:',correctWord:'رائع! بنيت الكلمة! ⭐',tryReorder:'ليس تماماً. اضغط حرفاً لإزالته ثم حاول مجدداً.',chooseLetters:'اختر الحروف بالترتيب.',clear:'ابدأ من جديد',pairsTitle:'كنز المعاني',pairsHelp:'اختر المعنى الذي يناسب هذه الكلمة.',matchCorrect:'أحسنت! وجدت المعنى! ✨',matchReveal:'المعنى المطابق هو:',sentenceTitle:'جملة مبعثرة',sentenceHelp:'اضغط الكلمات بالترتيب لتبني جملة.',sentenceTray:'ستظهر جملتك هنا',sentenceCorrect:'جملة رائعة! 👏',sentenceRetry:'جرّب ترتيباً آخر للكلمات.',rearrange:'أعد ترتيب الكلمات',finishTitle:'بطل الكلمات!',finishText:'أكملت مجموعة ألعاب اللغة وحصلت على نجمة.',again:'العب مرة أخرى ✨',sandTitle:'حان وقت إنقاذ الكلمة',clockLabel:'الرمل المتبقي',
    arWords:[['مدرسة','مكان نتعلم فيه'],['نخلة','شجرة تعطينا البلح'],['مكتبة','مكان مليء بالكتب'],['فراشة','حشرة جميلة ملوّنة'],['قمر','نراه مضيئاً في الليل']],
    arPairs:[['شجاع','قويّ القلب'],['سريع','خاطف الحركة'],['بهجة','فرح وسرور'],['رفيق','صاحب وصديق'],['لامع','مضيء وبراق']],
    arSentences:[['الولد','يقرأ','القصة'],['تشرق','الشمس','صباحاً'],['تحب','ليلى','اللغةَ','العربية'],['تسبح','الأسماك','في','النيل'],['تزرع','مريم','زهرة','جميلة']]
@@ -72,8 +72,62 @@
    const area=playArea();
    if(!area)return;
    area.dataset.arMode=mode;area.dataset.targetLanguage=language;area.style.setProperty('--ar-scene','url(assets/arabic-'+(mode==='voice'?'sentence':mode)+'.webp)');
-   if(mode==='hangman')drawHangman(area);else if(mode==='scrabble')drawScrabble(area);else if(mode==='pairs')drawPairs(area);else if(mode==='sentence')drawSentence(area);else if(mode==='voice')services.renderReadingCoach(area,language,()=>{mode='';shell()});
+   if(mode==='hangman')drawHangman(area);else if(mode==='scrabble')drawScrabble(area);else if(mode==='pairs')drawPairs(area);else if(mode==='sentence')drawSentence(area);else if(mode==='voice')services.renderReadingCoach(area,language,()=>{mode='';shell()});else if(mode==='highlight')drawHighlight(area);
   };
+
+  const drawHighlight=area=>{
+   stopClock();
+   const samples=language==='english'?[
+    'The little bird sings in the green tree.',
+    'Sami reads a story every morning.',
+    'The bright sun shines over the Nile.',
+    'Laila plants a beautiful flower.',
+    'We learn new words every day.'
+   ]:[
+    'تغرد العصفورة الصغيرة فوق الشجرة الخضراء.',
+    'يقرأ سامي قصة جميلة كل صباح.',
+    'تشرق الشمس المشرقة فوق نهر النيل.',
+    'تزرع ليلى زهرة جميلة في الحديقة.',
+    'نتعلم كلمات جديدة كل يوم.'
+   ];
+   const sentence=samples[round],parts=[];let offset=0;
+   const tokens=sentence.match(/[^\\s]+/gu)||[];
+   tokens.forEach((word,i)=>{const at=sentence.indexOf(word,offset);parts.push({word,start:at,end:at+word.length});offset=at+word.length});
+   let utterance=null,playing=false,finished=false,fallback=null;
+   const stop=()=>{if(window.speechSynthesis)window.speechSynthesis.cancel();playing=false;if(fallback){clearInterval(fallback);fallback=null}};
+   const paintWord=index=>{area.querySelectorAll('[data-read-word]').forEach((el,i)=>{el.classList.toggle('is-speaking',i===index);el.classList.toggle('was-read',i<index)})};
+   const start=()=>{
+    stop();finished=false;paintWord(-1);
+    if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){area.querySelector('#readStatus').textContent=ui==='ar'?'ميزة القراءة الصوتية غير متاحة في هذا المتصفح.':'Read-aloud is not available in this browser.';return}
+    utterance=new SpeechSynthesisUtterance(sentence);utterance.lang=language==='english'?'en-US':'ar-EG';utterance.rate=.82;
+    const voices=window.speechSynthesis.getVoices();const voice=voices.find(v=>v.lang.toLowerCase().startsWith(language==='english'?'en':'ar'));if(voice)utterance.voice=voice;
+    utterance.onstart=()=>{playing=true;area.querySelector('#readStatus').textContent=ui==='ar'?'استمع وتابع الكلمات الحمراء':'Listen and follow the red words'};
+    utterance.onboundary=e=>{if(e.name&&e.name!=='word')return;let i=parts.findIndex(p=>e.charIndex>=p.start&&e.charIndex<p.end);if(i<0)i=parts.findIndex(p=>p.start>=e.charIndex);if(i>=0)paintWord(i)};
+    utterance.onend=()=>{playing=false;finished=true;paintWord(parts.length);area.querySelector('#readStatus').textContent=ui==='ar'?'أحسنت! انتهت القراءة.':'Great! Reading complete.'};
+    utterance.onerror=()=>{playing=false;area.querySelector('#readStatus').textContent=ui==='ar'?'تعذرت القراءة الصوتية. حاول مرة أخرى.':'Audio could not start. Please try again.'};
+    window.speechSynthesis.speak(utterance);
+    let fallbackIndex=0;fallback=setInterval(()=>{if(!playing||finished){clearInterval(fallback);fallback=null;return}const i=Math.min(parts.length-1,fallbackIndex++);paintWord(i)},Math.max(350,Math.round(sentence.length*45/parts.length)));
+   };
+   area.innerHTML=header(ui==='ar'?'القارئ الأحمر':'Red Word Reader',ui==='ar'?'استمع إلى الجملة وتابع كل كلمة وهي تتحول إلى الأحمر.':'Listen to the sentence and watch every word turn red.','highlight')+
+    '<div class="red-reader-card" dir="'+(language==='arabic'?'rtl':'ltr')+'"><div class="red-reader-text">'+parts.map((p,i)=>'<span data-read-word="'+i+'">'+esc(p.word)+'</span>').join(' ')+'</div><p class="red-reader-status" id="readStatus">'+(ui==='ar'?'اضغط استمع لبدء القراءة.':'Press Read aloud to begin.')+'</p><div class="red-reader-actions"><button class="btn green" id="readStart">🔊 '+(ui==='ar'?'استمع':'Read aloud')+'</button><button class="btn blue" id="readStop">■ '+(ui==='ar'?'إيقاف':'Stop')+'</button><button class="btn" id="readNext">'+(ui==='ar'?'الجملة التالية ←':'Next sentence →')+'</button></div></div>';
+   bindBack();
+   area.querySelector('#readStart').onclick=start;
+   area.querySelector('#readStop').onclick=()=>{stop();area.querySelector('#readStatus').textContent=ui==='ar'?'تم إيقاف القراءة.':'Reading stopped.'};
+   area.querySelector('#readNext').onclick=()=>{stop();next()};
+   const back=area.querySelector('#languageBack');if(back)back.onclick=()=>{stop();mode='';shell()};
+  };
+  if(!document.getElementById('red-word-reader-styles')){
+   const style=document.createElement('style');style.id='red-word-reader-styles';style.textContent='.red-reader-card{margin:14px auto;padding:clamp(18px,4vw,34px);max-width:850px;border:3px solid #fff;border-radius:24px;background:linear-gradient(145deg,#fffefa,#fff0d2);box-shadow:0 8px 0 #d9c298;text-align:center}.red-reader-text{display:flex;flex-wrap:wrap;justify-content:center;gap:.18em .32em;min-height:100px;align-items:center;color:#174263;font-size:clamp(25px,4vw,42px);font-weight:1000;line-height:1.8}.red-reader-text span{padding:0 .08em;border-radius:8px;transition:color .12s,background .12s}.red-reader-text span.is-speaking{color:#fff;background:#df2638;box-shadow:0 3px 0 #9f1525;transform:scale(1.06)}.red-reader-text span.was-read{color:#df2638}.red-reader-status{min-height:25px;color:#62798a;font-weight:900}.red-reader-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.red-reader-actions .btn{min-width:125px}@media(max-width:600px){.red-reader-card{padding:16px}.red-reader-text{font-size:25px;min-height:85px}}';document.head.appendChild(style);
+  }
+  start();
+  area.querySelector('#readStart').focus({preventScroll:true});
+  area.querySelector('#readStart').onclick=start;
+  area.querySelector('#readStop').onclick=()=>{stop();area.querySelector('#readStatus').textContent=ui==='ar'?'تم إيقاف القراءة.':'Reading stopped.'};
+  area.querySelector('#readNext').onclick=()=>{stop();next()};
+  area.querySelector('#languageBack').onclick=()=>{stop();mode='';shell()};
+  area._stopRedReader=stop;
+  };
+
   const drawHangman=area=>{
    stopClock();const item=words[round],letters=Array.from(item.w),hint=ui==='ar'?item.hintAr:item.hintEn,alphabet=Array.from(bank.alphabet);let guessed=new Set(),wrong=0,remaining=45,done=false,timedOut=false;const maxWrong=6;
    const updateClock=()=>{const svg=area.querySelector('.sand-watch-svg');if(!svg)return;svg.style.setProperty('--sand-left',String(remaining/45));svg.style.setProperty('--sand-used',String(1-remaining/45));const readout=area.querySelector('[data-sand-seconds]');if(readout)readout.textContent=services.digits(remaining);const status=area.querySelector('[data-sand-status]');if(status)status.textContent=remaining<=10?'⚠':`⏳ ${c.timer}`};
