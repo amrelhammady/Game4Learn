@@ -64,14 +64,14 @@
    box.querySelectorAll('[data-language-game]').forEach(b=>b.onclick=()=>{mode=b.dataset.languageGame;state.subject=language;state.mission='language_'+language+'_'+mode;round=0;box.querySelectorAll('.ar-game-card').forEach(x=>x.classList.toggle('selected',x===b));draw()});
   };
   const playArea=()=>box.querySelector('#languagePlay');
-  const header=(title,sub,artMode=mode)=>'<div class="ar-play-head"><button class="ar-back" id="languageBack">'+c.back+'</button><div><small>'+c.challenge+' '+services.digits(round+1)+' '+c.of+' '+services.digits(stages)+'</small><h3>'+title+'</h3><p>'+sub+'</p></div><span class="ar-stars">⭐ '+services.digits(round)+'</span></div><div class="ar-challenge-art language-challenge"><img src="assets/arabic-'+(artMode==='voice'?'sentence':artMode)+'.webp" alt="'+esc(arTarget?'رسوم مغامرة اللغة العربية':'English word adventure art')+'"><span>'+({hangman:'🏜️',scrabble:'🔠',pairs:'🧩',sentence:'📜',voice:'🎙️'}[artMode]||'✨')+'</span><b>'+(arTarget?'مغامرة الكلمات':'WORD ADVENTURE')+'</b></div>';
+  const header=(title,sub,artMode=mode)=>'<div class="ar-play-head"><button class="ar-back" id="languageBack">'+c.back+'</button><div><small>'+c.challenge+' '+services.digits(round+1)+' '+c.of+' '+services.digits(stages)+'</small><h3>'+title+'</h3><p>'+sub+'</p></div><span class="ar-stars">⭐ '+services.digits(round)+'</span></div><div class="ar-challenge-art language-challenge"><img src="assets/arabic-'+(artMode==='voice'||artMode==='highlight'?'sentence':artMode)+'.webp" alt="'+esc(arTarget?'رسوم مغامرة اللغة العربية':'English word adventure art')+'"><span>'+({hangman:'🏜️',scrabble:'🔠',pairs:'🧩',sentence:'📜',voice:'🎙️',highlight:'🔴'}[artMode]||'✨')+'</span><b>'+(arTarget?'مغامرة الكلمات':'WORD ADVENTURE')+'</b></div>';
   const bindBack=()=>playArea().querySelector('#languageBack')?.addEventListener('click',()=>{stopClock();mode='';shell()});
   const next=()=>{stopClock();round++;if(round>=stages){finish();return}draw()};
   const finish=()=>{stopClock();state.xp=(state.xp||0)+25;state.coins=(state.coins||0)+10;state.stars=(state.stars||0)+1;services.persist();const area=playArea();area.innerHTML='<div class="ar-win language-win"><span>🏆</span><h3>'+c.finishTitle+'</h3><p>'+c.finishText+'</p><div class="language-reward"><b>⭐ +1</b><b>🪙 +10</b><b>⚡ +25 XP</b></div><button class="btn green" id="languageAgain">'+c.again+'</button></div>';area.querySelector('#languageAgain').onclick=()=>{mode='';round=0;shell()}};
   const draw=()=>{
    const area=playArea();
    if(!area)return;
-   area.dataset.arMode=mode;area.dataset.targetLanguage=language;area.style.setProperty('--ar-scene','url(assets/arabic-'+(mode==='voice'?'sentence':mode)+'.webp)');
+   area.dataset.arMode=mode;area.dataset.targetLanguage=language;area.style.setProperty('--ar-scene','url(assets/arabic-'+(mode==='voice'||mode==='highlight'?'sentence':mode)+'.webp)');
    if(mode==='hangman')drawHangman(area);else if(mode==='scrabble')drawScrabble(area);else if(mode==='pairs')drawPairs(area);else if(mode==='sentence')drawSentence(area);else if(mode==='voice')services.renderReadingCoach(area,language,()=>{mode='';shell()});else if(mode==='highlight')drawHighlight(area);
   };
 
@@ -93,20 +93,20 @@
    const sentence=samples[round],parts=[];let offset=0;
    const tokens=sentence.match(/[^\s]+/gu)||[];
    tokens.forEach((word,i)=>{const at=sentence.indexOf(word,offset);parts.push({word,start:at,end:at+word.length});offset=at+word.length});
-   let utterance=null,playing=false,finished=false,fallback=null;
+   let utterance=null,playing=false,finished=false,fallback=null,sawBoundary=false;
    const stop=()=>{if(window.speechSynthesis)window.speechSynthesis.cancel();playing=false;if(fallback){clearInterval(fallback);fallback=null}};
    const paintWord=index=>{area.querySelectorAll('[data-read-word]').forEach((el,i)=>{el.classList.toggle('is-speaking',i===index);el.classList.toggle('was-read',i<index)})};
    const start=()=>{
-    stop();finished=false;paintWord(-1);
+    stop();finished=false;sawBoundary=false;paintWord(-1);
     if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){area.querySelector('#readStatus').textContent=ui==='ar'?'ميزة القراءة الصوتية غير متاحة في هذا المتصفح.':'Read-aloud is not available in this browser.';return}
     utterance=new SpeechSynthesisUtterance(sentence);utterance.lang=language==='english'?'en-US':'ar-EG';utterance.rate=.82;
     const voices=window.speechSynthesis.getVoices();const voice=voices.find(v=>v.lang.toLowerCase().startsWith(language==='english'?'en':'ar'));if(voice)utterance.voice=voice;
     utterance.onstart=()=>{playing=true;area.querySelector('#readStatus').textContent=ui==='ar'?'استمع وتابع الكلمات الحمراء':'Listen and follow the red words'};
-    utterance.onboundary=e=>{if(e.name&&e.name!=='word')return;let i=parts.findIndex(p=>e.charIndex>=p.start&&e.charIndex<p.end);if(i<0)i=parts.findIndex(p=>p.start>=e.charIndex);if(i>=0)paintWord(i)};
+    utterance.onboundary=e=>{sawBoundary=true;if(e.name&&e.name!=='word')return;let i=parts.findIndex(p=>e.charIndex>=p.start&&e.charIndex<p.end);if(i<0)i=parts.findIndex(p=>p.start>=e.charIndex);if(i>=0)paintWord(i)};
     utterance.onend=()=>{playing=false;finished=true;paintWord(parts.length);area.querySelector('#readStatus').textContent=ui==='ar'?'أحسنت! انتهت القراءة.':'Great! Reading complete.'};
     utterance.onerror=()=>{playing=false;area.querySelector('#readStatus').textContent=ui==='ar'?'تعذرت القراءة الصوتية. حاول مرة أخرى.':'Audio could not start. Please try again.'};
     window.speechSynthesis.speak(utterance);
-    let fallbackIndex=0;fallback=setInterval(()=>{if(!playing||finished){clearInterval(fallback);fallback=null;return}const i=Math.min(parts.length-1,fallbackIndex++);paintWord(i)},Math.max(350,Math.round(sentence.length*45/parts.length)));
+    let fallbackIndex=0;fallback=setInterval(()=>{if(!playing||finished){clearInterval(fallback);fallback=null;return}if(!sawBoundary){const i=Math.min(parts.length-1,fallbackIndex++);paintWord(i)}},Math.max(350,Math.round(sentence.length*45/parts.length)));
    };
    area.innerHTML=header(ui==='ar'?'القارئ الأحمر':'Red Word Reader',ui==='ar'?'استمع إلى الجملة وتابع كل كلمة وهي تتحول إلى الأحمر.':'Listen to the sentence and watch every word turn red.','highlight')+
     '<div class="red-reader-card" dir="'+(language==='arabic'?'rtl':'ltr')+'"><div class="red-reader-text">'+parts.map((p,i)=>'<span data-read-word="'+i+'">'+esc(p.word)+'</span>').join(' ')+'</div><p class="red-reader-status" id="readStatus">'+(ui==='ar'?'اضغط استمع لبدء القراءة.':'Press Read aloud to begin.')+'</p><div class="red-reader-actions"><button class="btn green" id="readStart">🔊 '+(ui==='ar'?'استمع':'Read aloud')+'</button><button class="btn blue" id="readStop">■ '+(ui==='ar'?'إيقاف':'Stop')+'</button><button class="btn" id="readNext">'+(ui==='ar'?'الجملة التالية ←':'Next sentence →')+'</button></div></div>';
