@@ -71,3 +71,19 @@ body.account-required>header,body.account-required>main{visibility:hidden;pointe
 #accountPortal .inbox-panel{border:1px solid #d6e7dd;border-radius:22px;box-shadow:0 8px 0 #dce8dd}
 @media(max-width:680px){#accountPortal .role-grid{grid-template-columns:1fr}#accountPortal .teacher-hero-art{flex-basis:90px;width:90px;height:90px;border-radius:26px;font-size:48px}#accountPortal .dashboard-section-title{align-items:flex-start}#accountPortal .dashboard-section-title>span{font-size:9px;padding:7px 9px}}
 @media(max-width:430px){#accountPortal .teacher-hero-art{display:none}#accountPortal .parent-stat-grid,#accountPortal .teacher-summary{grid-template-columns:repeat(2,minmax(0,1fr))}#accountPortal .dashboard-section-title>span{display:none}#accountPortal .parent-welcome,#accountPortal .teacher-welcome{border-radius:20px}}
+
+
+/* Answer accuracy analytics: all subjects and all games */
+#accountPortal .answer-analytics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}
+#accountPortal .answer-analytics-grid>section{padding:18px;border:1px solid #e0e9df;border-radius:18px;background:linear-gradient(145deg,#fff,#f5faf5)}
+#accountPortal .answer-analytics-grid h4{margin:0 0 14px;color:#173b55;font-size:16px}
+#accountPortal .accuracy-row{display:grid;grid-template-columns:minmax(90px,1fr) auto auto;align-items:center;gap:6px 10px;padding:11px 0;border-bottom:1px solid #eaf0e8;font-size:11px}
+#accountPortal .accuracy-row:last-child{border-bottom:0}
+#accountPortal .accuracy-row>b{font-size:12px;color:#244b60}
+#accountPortal .accuracy-row>span{color:#718487}
+#accountPortal .accuracy-row>strong{font-size:11px;white-space:nowrap;color:#267d68}
+#accountPortal .accuracy-row>strong:nth-of-type(2){color:#bd7650}
+#accountPortal .accuracy-row>i{grid-column:1/-1;height:9px;border-radius:20px;background:#f5e5dd;overflow:hidden}
+#accountPortal .accuracy-row>i>b{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#22a99c,#78c77a)}
+#accountPortal .accuracy-empty{padding:18px;border:1px dashed #cbd9ce;border-radius:16px;background:#f7faf5;color:#698080;font-size:13px}
+#accountPortal .teacher-student .answer-analytics-grid{margin-top:12px}
