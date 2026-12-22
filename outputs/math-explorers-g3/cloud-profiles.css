@@ -101,3 +101,43 @@ body.account-required>header,body.account-required>main{visibility:hidden;pointe
 #accountPortal .password-page .pass-form input:focus{outline:3px solid #58bdb044;border-color:#299d91}
 #accountPortal .password-page-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
 @media(max-width:520px){#accountPortal .portal-header-actions{width:100%;justify-content:stretch}#accountPortal .portal-header-actions button{flex:1}#accountPortal .password-page-actions button{width:100%}}
+
+
+/* Student dashboard and chat experience */
+#accountPortal .student-dashboard-hero{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(22px,4vw,38px);border-radius:26px;background:radial-gradient(circle at 85% 20%,#fff7b8 0 8%,transparent 9%),linear-gradient(120deg,#dff6ed,#dceeff 58%,#fff0d0);border:1px solid #fff;box-shadow:0 12px 28px #1d46601c;overflow:hidden}
+#accountPortal .student-dashboard-hero>div:first-child{max-width:760px}
+#accountPortal .student-dashboard-hero small,#accountPortal .student-section-heading small{font-size:10px;letter-spacing:1.8px;font-weight:1000;color:#98712f}
+#accountPortal .student-dashboard-hero h3{font-size:clamp(25px,4vw,39px);line-height:1.12;color:#153c58;margin:8px 0}
+#accountPortal .student-dashboard-hero p{color:#49677a;font-weight:650;line-height:1.65;max-width:620px}
+#accountPortal .student-dashboard-mascot{font-size:clamp(65px,10vw,112px);filter:drop-shadow(0 10px 7px #23465b25);animation:studentMascotFloat 3.5s ease-in-out infinite}
+@keyframes studentMascotFloat{50%{transform:translateY(-8px) rotate(3deg)}}
+#accountPortal .student-dashboard-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:18px 0}
+#accountPortal .student-dashboard-stats article{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-items:center;column-gap:10px;padding:17px;border:1px solid #e3ebed;border-radius:19px;background:#fff;box-shadow:0 7px 18px #193d5310}
+#accountPortal .student-dashboard-stats article>span{grid-row:1/3;font-size:26px}
+#accountPortal .student-dashboard-stats article>b{font-size:25px;line-height:1.1;color:#183d58;font-weight:1000}
+#accountPortal .student-dashboard-stats article>small{font-size:11px;color:#698091;font-weight:850}
+#accountPortal .student-dashboard-section{margin-top:22px;padding:clamp(17px,3vw,25px);border:1px solid #e4ebeb;border-radius:22px;background:#ffffffed;box-shadow:0 8px 22px #1b42540c}
+#accountPortal .student-section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+#accountPortal .student-section-heading h3{font-size:22px;color:#173d58;margin:4px 0}
+#accountPortal .student-section-heading>span{font-size:27px}
+#accountPortal .student-message-shortcut>p{color:#5d7482;line-height:1.6}
+#accountPortal .inbox-panel{margin-top:22px;padding:clamp(16px,3vw,26px);border:1px solid #dce8eb;border-radius:24px;background:linear-gradient(145deg,#f8fcff,#fffdf7);box-shadow:0 12px 30px #1b425414}
+#accountPortal .inbox-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #e4ebeb}
+#accountPortal .inbox-heading small{font-size:10px;letter-spacing:1.8px;color:#98712f;font-weight:1000}
+#accountPortal .inbox-heading h3{margin:4px 0;color:#173d58;font-size:24px}
+#accountPortal .inbox-compose{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(260px,1.3fr);gap:14px;margin:16px 0}
+#accountPortal .inbox-compose label{display:grid;gap:7px;color:#456174;font-weight:850}
+#accountPortal .inbox-compose input,#accountPortal .inbox-compose select,#accountPortal .inbox-compose textarea{width:100%;padding:12px 14px;border:1px solid #d5e1e4;border-radius:13px;background:#fff;color:#173d58;font:inherit}
+#accountPortal .inbox-compose form{display:grid;gap:10px}
+#accountPortal .inbox-compose form label{grid-column:1/-1}
+#accountPortal .inbox-list{display:grid;gap:10px}
+#accountPortal .inbox-message{padding:14px 16px;border-radius:17px;border:1px solid #e0e9ea;background:#fff;max-width:90%;box-shadow:0 5px 14px #173d580b}
+#accountPortal .inbox-message.is-sent{margin-left:auto;background:#e7f6ee;border-color:#cde9d9}
+#accountPortal .inbox-message.is-received{margin-right:auto;background:#fff}
+#accountPortal .inbox-message header{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#234b63;font-size:12px}
+#accountPortal .inbox-message time{font-size:10px;color:#81919a}
+#accountPortal .inbox-message p{margin:8px 0;color:#304e60;line-height:1.6;overflow-wrap:anywhere}
+#accountPortal .inbox-message small{color:#758995}
+#accountPortal .inbox-empty{padding:24px;border:1px dashed #cbdde1;border-radius:16px;text-align:center;color:#6d8290;background:#fff}
+#accountPortal #portalExit{white-space:nowrap}
+@media(max-width:680px){#accountPortal .student-dashboard-hero{align-items:flex-start}#accountPortal .student-dashboard-mascot{font-size:55px}#accountPortal .student-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#accountPortal .inbox-compose{grid-template-columns:1fr}#accountPortal .inbox-message{max-width:100%}#accountPortal .inbox-message header{align-items:flex-start;flex-direction:column;gap:3px}}
