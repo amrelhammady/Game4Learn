@@ -87,3 +87,17 @@ body.account-required>header,body.account-required>main{visibility:hidden;pointe
 #accountPortal .accuracy-row>i>b{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#22a99c,#78c77a)}
 #accountPortal .accuracy-empty{padding:18px;border:1px dashed #cbd9ce;border-radius:16px;background:#f7faf5;color:#698080;font-size:13px}
 #accountPortal .teacher-student .answer-analytics-grid{margin-top:12px}
+
+
+/* Separate parent/teacher password settings page */
+#accountPortal .portal-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+#accountPortal .password-page{max-width:720px;margin:24px auto;padding:clamp(20px,4vw,34px);border:1px solid #e2e9df;border-radius:24px;background:linear-gradient(145deg,#fff,#f2f8f3);box-shadow:0 8px 26px #173d5510}
+#accountPortal .password-page-heading small{font-size:10px;letter-spacing:1.7px;font-weight:1000;color:#b08439}
+#accountPortal .password-page-heading h3{margin:7px 0;color:#173b55;font-size:clamp(23px,3vw,30px)}
+#accountPortal .password-page-heading p{margin:0 0 20px;color:#657e80}
+#accountPortal .password-page .pass-form{display:grid;gap:14px;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+#accountPortal .password-page .pass-form label{display:grid;gap:7px;font-weight:850;color:#284b60}
+#accountPortal .password-page .pass-form input{width:100%;min-height:48px;padding:11px 13px;border:2px solid #dce7dc;border-radius:12px;background:#fff;color:#173b55}
+#accountPortal .password-page .pass-form input:focus{outline:3px solid #58bdb044;border-color:#299d91}
+#accountPortal .password-page-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+@media(max-width:520px){#accountPortal .portal-header-actions{width:100%;justify-content:stretch}#accountPortal .portal-header-actions button{flex:1}#accountPortal .password-page-actions button{width:100%}}
