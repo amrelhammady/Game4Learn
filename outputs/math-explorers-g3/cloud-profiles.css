@@ -14,3 +14,76 @@ body.account-required>header,body.account-required>main{visibility:hidden;pointe
 
 .messaging-action{position:relative}.messaging-action:hover{transform:translateY(-2px) scale(1.04)}.messaging-action:focus-visible{outline:3px solid #ffd45f;outline-offset:3px}@media(max-width:420px){.top-actions{gap:4px}.top-actions .icon-action{width:33px;height:33px;font-size:15px}.top-actions .score-badge{padding:6px 7px;font-size:11px}}
 
+
+
+/* Questorya adult dashboard visual refresh */
+#accountPortal{background:linear-gradient(145deg,#102c49f2,#163e55ee)!important;backdrop-filter:blur(12px)}
+#accountPortal .portal-card{width:min(1180px,100%);max-width:1180px;margin:18px auto;padding:clamp(16px,3vw,32px);border:1px solid #ffffffa8;border-radius:30px;background:linear-gradient(145deg,#fffdf6 0%,#f2f8f2 54%,#eef7f5 100%);box-shadow:0 28px 90px #071b2e66;overflow:hidden}
+#accountPortal .portal-card>header{padding:8px 4px 20px;border-bottom:1px solid #e5e8dc;margin-bottom:20px}
+#accountPortal #portalRole{font-size:10px;letter-spacing:2px;font-weight:1000;color:#a77b30}
+#accountPortal #portalName{font-size:clamp(25px,4vw,38px);letter-spacing:-1px;color:#173b55}
+#accountPortal #portalBody>h3{font-size:22px;color:#173b55;margin:26px 0 12px}
+#accountPortal .parent-welcome,#accountPortal .teacher-welcome{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:190px;padding:clamp(22px,4vw,38px);border-radius:26px;color:#fff;background:radial-gradient(circle at 85% 10%,#ffffff35,transparent 24%),linear-gradient(115deg,#123b5a 0%,#176a77 58%,#2aa99a 100%);box-shadow:0 12px 0 #d8c79d,0 20px 34px #173d5520}
+#accountPortal .parent-welcome:after,#accountPortal .teacher-welcome:after{content:"";position:absolute;z-index:-1;width:300px;height:300px;border:1px solid #ffffff35;border-radius:50%;right:-80px;bottom:-205px;box-shadow:0 0 0 22px #ffffff0b,0 0 0 48px #ffffff0b}
+#accountPortal .parent-welcome>span,#accountPortal .teacher-welcome>div>small{font-size:10px;letter-spacing:2px;font-weight:1000;color:#ffe29a}
+#accountPortal .parent-welcome h3,#accountPortal .teacher-welcome h3{font-size:clamp(27px,4vw,40px);line-height:1.08;letter-spacing:-1px;color:#fff;margin:12px 0}
+#accountPortal .parent-welcome p,#accountPortal .teacher-welcome p{max-width:650px;color:#e7f6f1;font-size:14px;line-height:1.65;margin:0}
+#accountPortal .dashboard-hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#accountPortal .dashboard-hero-chips span{padding:7px 11px;border:1px solid #ffffff35;border-radius:30px;background:#ffffff16;color:#fff;font-size:11px;font-weight:850}
+#accountPortal .teacher-hero-art{position:relative;flex:0 0 145px;width:145px;height:145px;display:grid;place-items:center;border-radius:40px;background:linear-gradient(145deg,#ffe7a2,#f6b84c);font-size:72px;transform:rotate(5deg);box-shadow:0 12px 0 #9b6c2d}
+#accountPortal .teacher-hero-art span{position:absolute;right:2px;top:0;color:#fff;font-size:32px}
+#accountPortal .teacher-hero-art b{position:absolute;left:5px;bottom:0;color:#fff;font-size:28px}
+#accountPortal .dashboard-section{margin:24px 0;padding:clamp(14px,2.5vw,22px);border:1px solid #e4e8dc;border-radius:24px;background:#ffffffc9;box-shadow:0 7px 22px #183d5510}
+#accountPortal .dashboard-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+#accountPortal .dashboard-section-title small{display:block;color:#b08439;font-size:9px;letter-spacing:1.7px;font-weight:1000}
+#accountPortal .dashboard-section-title h3{margin:4px 0 0!important;font-size:clamp(19px,2.5vw,25px)!important;color:#173b55}
+#accountPortal .dashboard-section-title>span{padding:8px 12px;border-radius:30px;background:#edf7f2;color:#287c72;font-size:11px;font-weight:900;white-space:nowrap}
+#accountPortal .parent-stat-grid,#accountPortal .teacher-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+#accountPortal .parent-stat-grid article,#accountPortal .teacher-summary>div{min-height:112px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:17px;border:1px solid #e4e9dc;border-radius:18px;background:linear-gradient(145deg,#fff,#f2f8f1);box-shadow:0 5px 0 #e1e8da}
+#accountPortal .parent-stat-grid article>span{font-size:25px}
+#accountPortal .parent-stat-grid article>b,#accountPortal .teacher-summary>div>b{font-size:clamp(25px,3vw,32px);font-weight:1000;line-height:1;color:#173e59}
+#accountPortal .parent-stat-grid article>small,#accountPortal .teacher-summary>div>span{font-size:11px;font-weight:850;color:#657e80}
+#accountPortal .parent-encouragement{padding:16px 18px;border:1px solid #f1d995;border-radius:16px;background:linear-gradient(100deg,#fff4ce,#fffaf0);color:#775722;font-size:13px}
+#accountPortal .role-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#accountPortal .role-grid form{position:relative;padding:20px;border:1px solid #dce9df;border-radius:20px;background:linear-gradient(145deg,#fff,#f3f9f4);box-shadow:0 6px 0 #e1e9df}
+#accountPortal .role-grid form h3{margin:8px 0 4px!important;font-size:19px!important}
+#accountPortal .role-grid form>p:not([id]){margin:0 0 14px;color:#718487;font-size:12px}
+#accountPortal .form-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#fff0c7;font-size:25px}
+#accountPortal .role-grid form label{font-size:12px;color:#31566a}
+#accountPortal .role-grid input,#accountPortal .role-grid select,#accountPortal .roster-search input{padding:12px 13px;border:1px solid #d7e4dd;border-radius:12px;background:#fff;box-shadow:inset 0 1px 2px #173d5509}
+#accountPortal .role-grid .btn{width:100%;padding:12px;border-radius:12px;font-weight:950}
+#accountPortal .learner-card,#accountPortal .parent-student-card{padding:20px;border:1px solid #e2e8dc;border-radius:20px;background:linear-gradient(145deg,#fff,#f5faf5);box-shadow:0 7px 0 #e2e9dc}
+#accountPortal .parent-students{gap:16px}
+#accountPortal .parent-student-card>header h3{font-size:21px;color:#173b55}
+#accountPortal .parent-student-stats>span{padding:12px 6px;border:1px solid #e3ebdf;border-radius:13px;background:#fff;font-size:14px}
+#accountPortal .parent-progress>i{height:13px;background:#e5eee5}
+#accountPortal .parent-progress>i>b{background:linear-gradient(90deg,#1eaaa0,#75c87b,#ffd05b)}
+#accountPortal .weekly-panel{padding:20px;border:1px solid #e1e9dd;border-radius:18px;background:linear-gradient(145deg,#fff,#f5faf6)}
+#accountPortal .weekly-bars{height:170px}
+#accountPortal .weekly-bars i{width:min(42px,100%);height:120px;background:#eaf1e9}
+#accountPortal .weekly-bars i>b{background:linear-gradient(180deg,#ffd166,#23aaa1)}
+#accountPortal #teacherEvents>article,#accountPortal #parentEvents>article,#accountPortal #teacherParents>article{margin:8px 0;padding:14px 16px;border:1px solid #e4eadf;border-radius:15px;background:#fff;box-shadow:0 3px 10px #183d5508}
+#accountPortal #teacherEvents>article p,#accountPortal #parentEvents>article p{margin:6px 0;color:#385d6b}
+#accountPortal .roster-search{display:grid;gap:8px;max-width:440px;margin:0 0 16px;color:#456476;font-weight:900}
+#accountPortal .presence-pill{padding:6px 10px;border-radius:30px;background:#e8f5ec;color:#2b8760;font-size:10px;font-weight:950}
+#accountPortal .progress-detail{margin-top:12px;padding:11px 13px;border:1px solid #e3e9df;border-radius:13px;background:#fff}
+#accountPortal .progress-detail summary{font-weight:900;color:#246276;cursor:pointer}
+#accountPortal .inbox-panel{border:1px solid #d6e7dd;border-radius:22px;box-shadow:0 8px 0 #dce8dd}
+@media(max-width:680px){#accountPortal .role-grid{grid-template-columns:1fr}#accountPortal .teacher-hero-art{flex-basis:90px;width:90px;height:90px;border-radius:26px;font-size:48px}#accountPortal .dashboard-section-title{align-items:flex-start}#accountPortal .dashboard-section-title>span{font-size:9px;padding:7px 9px}}
+@media(max-width:430px){#accountPortal .teacher-hero-art{display:none}#accountPortal .parent-stat-grid,#accountPortal .teacher-summary{grid-template-columns:repeat(2,minmax(0,1fr))}#accountPortal .dashboard-section-title>span{display:none}#accountPortal .parent-welcome,#accountPortal .teacher-welcome{border-radius:20px}}
+
+
+/* Answer accuracy analytics: all subjects and all games */
+#accountPortal .answer-analytics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}
+#accountPortal .answer-analytics-grid>section{padding:18px;border:1px solid #e0e9df;border-radius:18px;background:linear-gradient(145deg,#fff,#f5faf5)}
+#accountPortal .answer-analytics-grid h4{margin:0 0 14px;color:#173b55;font-size:16px}
+#accountPortal .accuracy-row{display:grid;grid-template-columns:minmax(90px,1fr) auto auto;align-items:center;gap:6px 10px;padding:11px 0;border-bottom:1px solid #eaf0e8;font-size:11px}
+#accountPortal .accuracy-row:last-child{border-bottom:0}
+#accountPortal .accuracy-row>b{font-size:12px;color:#244b60}
+#accountPortal .accuracy-row>span{color:#718487}
+#accountPortal .accuracy-row>strong{font-size:11px;white-space:nowrap;color:#267d68}
+#accountPortal .accuracy-row>strong:nth-of-type(2){color:#bd7650}
+#accountPortal .accuracy-row>i{grid-column:1/-1;height:9px;border-radius:20px;background:#f5e5dd;overflow:hidden}
+#accountPortal .accuracy-row>i>b{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#22a99c,#78c77a)}
+#accountPortal .accuracy-empty{padding:18px;border:1px dashed #cbd9ce;border-radius:16px;background:#f7faf5;color:#698080;font-size:13px}
+#accountPortal .teacher-student .answer-analytics-grid{margin-top:12px}

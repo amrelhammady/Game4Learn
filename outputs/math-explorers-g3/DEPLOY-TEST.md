@@ -43,6 +43,12 @@ Use fictional names and accounts only in this public pilot. This system has not 
 The English and Arabic voice-reading games send short recordings to ElevenLabs Scribe (`scribe_v2`) for transcription, then compare the transcript with the selected sentence. The app does not store recordings. Set `ELEVENLABS_API_KEY` as a server-side Render secret; never put it in browser code or commit it. The backend submits audio to ElevenLabs Speech to Text using multipart upload and the selected language (`en` or `ar`).
 
 
+
+
+## Art Studio AI and avatar creator
+
+The avatar creator is local SVG rendering and does not require an AI provider. Art Studio uses two server-side Cloudflare Workers AI models: Moondream 3.1 for artwork recognition/description and FLUX.2 Klein 4B for image enhancement. Configure `CLOUDFLARE_ACCOUNT_ID` and a scoped `CLOUDFLARE_API_TOKEN` with Workers AI Run permission as Render environment variables. Do not put the token in browser code or commit it. The Art Studio endpoints require a valid signed-in Supabase session. Cloudflare model availability, account limits, and usage charges depend on the Cloudflare account; check the Workers AI dashboard before enabling the feature for a wider audience.
+
 ## Primary 1 and Primary 2 curriculum pages
 
 Teachers select a student's Egyptian primary grade while creating the account. The profile grade routes sign-in to `grade1.html`, `grade2.html`, or the existing `index.html` for Primary 3. The Supabase migration `grade-curriculum-migration.sql` adds a checked grade column with default 3, so existing profiles resolve as Primary 3 without changing learner snapshots or progress. The migration has been applied to the connected Supabase project. The account Edge Function is `supabase/functions/manage-accounts/index.ts`.

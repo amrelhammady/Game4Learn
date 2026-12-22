@@ -194,6 +194,14 @@ body{background:#b9d9d0}
 @media(max-width:700px){.avatar-studio-grid{grid-template-columns:1fr}.avatar-stage{min-height:280px}.avatar-3d{width:210px}.avatar-studio-head{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
+.chibi-avatar-picker{padding:18px 20px;background:linear-gradient(135deg,#102b50,#176b7d 58%,#5b4a91)}
+.chibi-avatar-picker .avatar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.chibi-avatar-picker .avatar-card{width:auto;min-width:0;padding:10px 8px 12px;border:3px solid #fff;border-radius:20px;background:#fffaf0;color:#173b54}
+.chibi-avatar-picker .avatar-card .face{display:grid;place-items:center;width:100%;height:150px;font-size:0}
+.chibi-avatar-picker .avatar-card .face img{width:100%;height:100%;max-width:140px;object-fit:contain}
+.chibi-avatar-picker .avatar-card small{font-size:14px;font-weight:1000}
+.chibi-avatar-picker .avatar-card.selected{border-color:#ffd45f;background:#fff0c4;box-shadow:0 0 0 4px #ffd45f55,0 6px 0 #c98d2e}
+@media(max-width:700px){.chibi-avatar-picker .avatar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chibi-avatar-picker .avatar-card .face{height:135px}}
 </style><link rel="stylesheet" href="enhance.css"><link rel="stylesheet" href="world-graphics.css"><link rel="stylesheet" href="curriculum-games.css"><link rel="stylesheet" href="cloud-profiles.css"></head>
 <body><div class="app">
 <header class="topbar">
@@ -215,44 +223,15 @@ body{background:#b9d9d0}
    <label class="field"><span data-i18n="yourName">Your name</span><input id="playerName" maxlength="24" placeholder="Type your name"></label>
    <label class="field"><span data-i18n="yourAge">Age</span><select id="playerAge"><option>8</option><option selected>9</option><option>10</option></select></label>
    <label class="field"><span data-i18n="yourSchool">School (optional)</span><input id="playerSchool" maxlength="50" placeholder="School name"></label>
-   <section class="avatar-studio" aria-label="3D avatar studio">
-    <div class="avatar-studio-head">
-     <div><span class="studio-kicker">✨ AVATAR WORKSHOP</span><h3 data-i18n="avatarWorkshop">Build your explorer</h3><p data-i18n="avatarWorkshopDesc">Make a hero that looks like you. Your style travels with you!</p></div>
-     <span class="studio-level">3D HERO</span>
-    </div>
-    <div class="avatar-studio-grid">
-     <div class="avatar-stage">
-      <div class="stage-orbit orbit-one"></div><div class="stage-orbit orbit-two"></div>
-      <div class="avatar-platform"></div>
-      <div id="avatar3d" class="avatar-3d" aria-live="polite">
-       <span class="avatar-glow" aria-hidden="true"></span>
-       <img id="avatarPortrait" src="assets/avatar-hero.png" alt="Your Egyptian explorer avatar">
-      </div>
-   <div class="avatar-stage-caption"><b id="avatarNamePreview">Your Explorer</b><span>⭐ Future legend</span></div>
-     </div>
-     <div class="avatar-controls">
-      <div class="avatar-picker-heading"><span class="studio-kicker">✦ YOUR CHARACTER</span><h3 data-i18n="chooseAvatar">Choose your explorer</h3><p id="avatarPickerDesc" data-i18n="avatarPickerDesc">Choose a hero, then create a look that is yours.</p></div>
-      <div class="avatar-grid" id="avatarGrid">
-    <button class="avatar-card selected" data-avatar="🧒🏻" data-gender="boy" data-portrait="omar"><span class="face"><img src="assets/avatar-omar.png" alt=""></span><small data-i18n="boyOne">Omar</small></button>
-    <button class="avatar-card" data-avatar="👧🏻" data-gender="girl" data-portrait="laila"><span class="face"><img src="assets/avatar-laila.png" alt=""></span><small data-i18n="girlOne">Laila</small></button>
-    <button class="avatar-card" data-avatar="👦🏽" data-gender="boy" data-portrait="youssef"><span class="face"><img src="assets/avatar-youssef.png" alt=""></span><small data-i18n="boyTwo">Youssef</small></button>
-    <button class="avatar-card" data-avatar="👩🏽‍🚀" data-gender="girl" data-portrait="nour"><span class="face"><img src="assets/avatar-nour.png" alt=""></span><small data-i18n="girlTwo">Nour</small></button>
-   </div>
-      <section class="avatar-editor" aria-label="Avatar appearance editor">
-       <div class="avatar-editor-head"><b id="avatarEditorTitle">🎨 Design a complete look</b><small>3D STORYBOOK STYLE</small></div>
-       <div class="avatar-editor-grid">
-        <label class="look-control"><span id="hairStyleLabel">Hair</span><select id="avatarHairStyle"><option value="classic">Natural curls</option><option value="short">Short and neat</option><option value="braids">Braids</option><option value="bun">Curly bun</option><option value="covered">Colorful head scarf</option></select></label>
-        <label class="look-control"><span id="avatarSkinLabel">Skin tone</span><select id="avatarSkin"><option value="same">Keep my original tone</option><option value="olive">Warm olive</option><option value="caramel">Golden caramel</option><option value="brown">Rich brown</option><option value="deep">Deep brown</option></select></label>
-        <label class="look-control"><span id="avatarHairColorLabel">Hair color</span><select id="avatarHairColor"><option value="black">Natural black</option><option value="brown">Chestnut brown</option><option value="auburn">Warm auburn</option><option value="golden">Golden brown</option></select></label>
-        <label class="look-control"><span id="avatarEyesLabel">Eye color</span><select id="avatarEyes"><option value="brown">Deep brown</option><option value="hazel">Hazel</option><option value="blue">Bright blue</option><option value="green">Emerald green</option></select></label>
-        <label class="look-control"><span id="avatarExpressionLabel">Expression</span><select id="avatarExpression"><option value="smile">Friendly smile</option><option value="joyful">Big joyful smile</option><option value="excited">Excited explorer</option><option value="thoughtful">Thoughtful smile</option></select></label>
-        <label class="look-control"><span id="outfitStyleLabel">Adventure outfit</span><select id="avatarOutfitStyle"><option value="explorer">Egypt explorer vest</option><option value="royal">Pharaoh festival outfit</option><option value="nile">Nile sailor outfit</option><option value="desert">Desert explorer outfit</option><option value="galaxy">Space explorer suit</option></select></label>
-        <label class="look-control"><span id="outfitColorLabel">Main color</span><select id="avatarColor"><option value="teal">Nile teal</option><option value="blue">Pyramid blue</option><option value="coral">Coral red</option><option value="violet">Royal violet</option><option value="gold">Sun gold</option></select></label>
-        <label class="look-control"><span id="accessoryLabel">Finishing touch</span><select id="avatarAccessory"><option value="ankh">Ankh necklace</option><option value="crown">Small golden crown</option><option value="cap">Explorer cap</option><option value="glasses">Round glasses</option><option value="bow">Golden hair bow</option><option value="none">No extra accessory</option></select></label>
-       </div>
-       <button type="button" class="btn purple" id="applyAvatarLook">✨ Create this look with Puter AI</button>
-       <p class="avatar-ai-note" id="avatarAIStatus" role="status">Your chosen hero stays the same; AI redraws the whole outfit and features together in the original 3D storybook style.</p>
-      </section>
+   <section class="avatar-studio chibi-avatar-picker" aria-label="Choose your Egyptian explorer">
+ <div class="avatar-studio-head"><div><span class="studio-kicker">🇪🇬 YOUR EGYPTIAN HERO</span><h3 data-i18n="avatarWorkshop">Choose your explorer</h3><p id="avatarPickerDesc" data-i18n="avatarPickerDesc">Choose one of the four original chibi Egyptian kids.</p></div><span class="studio-level">4 CHIBI HEROES</span></div>
+ <div class="avatar-grid" id="avatarGrid">
+  <button type="button" class="avatar-card selected" data-avatar="🧒🏻" data-gender="boy" data-portrait="omar"><span class="face"><img src="assets/avatar-omar.png" alt="Omar, Egyptian chibi boy"></span><small data-i18n="boyOne">Omar</small></button>
+  <button type="button" class="avatar-card" data-avatar="👧🏻" data-gender="girl" data-portrait="laila"><span class="face"><img src="assets/avatar-laila.png" alt="Laila, Egyptian chibi girl"></span><small data-i18n="girlOne">Laila</small></button>
+  <button type="button" class="avatar-card" data-avatar="👦🏽" data-gender="boy" data-portrait="youssef"><span class="face"><img src="assets/avatar-youssef.png" alt="Youssef, Egyptian chibi boy"></span><small data-i18n="boyTwo">Youssef</small></button>
+  <button type="button" class="avatar-card" data-avatar="👩🏽‍🚀" data-gender="girl" data-portrait="nour"><span class="face"><img src="assets/avatar-nour.png" alt="Nour, Egyptian chibi girl"></span><small data-i18n="girlTwo">Nour</small></button>
+ </div>
+</section>
       <div class="avatar-control-note">☥ <span id="avatarStyleNote">Choose a hero and a coordinated look.</span></div>
       <button type="button" class="btn blue" id="randomAvatar">🎲 <span data-i18n="randomHero">Surprise me!</span></button>
      </div>
@@ -312,7 +291,7 @@ body{background:#b9d9d0}
 <div class="utility-backdrop" id="settingsDialog" hidden><section class="utility-dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><button class="utility-close" data-utility-close aria-label="Close">✕</button><span class="utility-emoji">⚙️</span><h2 id="settingsTitle" data-i18n="settingsTitle">Settings</h2><p data-i18n="settingsCopy">Make your learning space yours.</p><button class="settings-row" id="editProfileButton">🧑‍🎨 <span data-i18n="editProfile">Edit explorer profile</span><b>›</b></button><button class="settings-row" id="settingsLanguageButton">🌐 <span data-i18n="languageLabel">Change language</span><b id="settingsLanguageValue">العربية</b></button><button class="settings-row" id="settingsSoundButton">🔊 <span data-i18n="soundLabel">Game sounds</span><b id="settingsSoundValue">On</b></button></section></div>
 <div class="toast" id="toast"></div>
 </div>
-<script>window.PAGE_GRADE=2;</script><script defer src="https://js.puter.com/v2/"></script><script defer src="puter-learning.js?v=ai-art-avatar-1"></script>
+<script>window.PAGE_GRADE=2;</script><script defer src="https://js.puter.com/v2/"></script><script defer src="puter-learning.js?v=questy-shared-refresh-race-fix-20261217g"></script>
 <script src="language-games.js?v=grade-curriculum-2"></script>
 <script>
 const I={
@@ -354,9 +333,8 @@ function getAvatarLook(){
  const old=state.avatarLook||{},valid=(v,fallback)=>/^#[0-9a-f]{6}$/i.test(String(v||''))?v:fallback;
  return {skin:valid(old.skin,'#d99a6b'),skinTone:['same','olive','caramel','brown','deep'].includes(old.skinTone)?old.skinTone:'same',hairTint:['black','brown','auburn','golden'].includes(old.hairTint)?old.hairTint:'black',eyes:['brown','hazel','blue','green'].includes(old.eyes)?old.eyes:'brown',expression:['smile','joyful','excited','thoughtful'].includes(old.expression)?old.expression:'smile',color:['teal','blue','coral','violet','gold'].includes(old.color)?old.color:'teal',hairStyle:['classic','short','braids','bun','curly','covered'].includes(old.hairStyle)?old.hairStyle:'classic',hairColor:valid(old.hairColor||old.hair,'#3b2418'),eyeColor:valid(old.eyeColor,'#68401f'),outfitStyle:['explorer','royal','nile','desert','galaxy'].includes(old.outfitStyle)?old.outfitStyle:'explorer',outfitColor:valid(old.outfitColor||old.shirt||old.outfit,'#277ec3'),accessory:['ankh','crown','cap','glasses','bow','none'].includes(old.accessory)?old.accessory:'ankh'};
 }
-function paintAvatarNode(id,portrait,label){const node=$(id);if(!node)return;const safe=['omar','laila','youssef','nour'].includes(portrait)?portrait:'omar';node.src=state.avatarImage||`assets/avatar-${safe}.png`;node.alt=label||'Egyptian explorer'}
-function translateAvatarControls(){const ar=state.lang==='ar';const labels={avatarEditorTitle:ar?'🎨 صمّم مظهراً متناسقاً':'🎨 Design a complete look',applyAvatarLook:ar?'✨ أنشئ المظهر بالذكاء الاصطناعي':'✨ Create this look with Puter AI',hairStyleLabel:ar?'الشعر':'Hair',outfitStyleLabel:ar?'ملابس المغامرة':'Adventure outfit',outfitColorLabel:ar?'اللون الرئيسي':'Main color',avatarSkinLabel:ar?'لون البشرة':'Skin tone',avatarHairColorLabel:ar?'لون الشعر':'Hair color',avatarEyesLabel:ar?'لون العينين':'Eye color',avatarExpressionLabel:ar?'التعبير':'Expression',accessoryLabel:ar?'اللمسة الأخيرة':'Finishing touch',avatarStyleNote:ar?'اختر بطلاً ومظهراً متناسقاً.':'Choose a hero and a coordinated look.'};Object.entries(labels).forEach(([id,v])=>{if($(id))$(id).textContent=v});const badge=document.querySelector('.avatar-editor-head small');if(badge)badge.textContent=ar?'أسلوب كتاب قصصي ثلاثي الأبعاد':'3D STORYBOOK STYLE';const status=$('avatarAIStatus');if(status&&!status.dataset.busy)status.textContent=ar?'سيحافظ الذكاء الاصطناعي على بطلك ويعيد رسم المظهر كاملاً بأسلوبه الأصلي. قد يطلب Puter تسجيل الدخول.':'AI redraws the complete look in the original style. Puter may ask you to sign in.';const opts={avatarHairStyle:[['Natural curls','Short and neat','Braids','Curly bun','Colorful head scarf'],['شعر مموج طبيعي','قصير ومرتب','ضفائر','كعكة مموجة','غطاء رأس ملون']],avatarOutfitStyle:[['Egypt explorer vest','Pharaoh festival outfit','Nile sailor outfit','Desert explorer outfit','Space explorer suit'],['سترة مستكشف مصر','زي احتفالي فرعوني','زي بحّار النيل','زي مستكشف الصحراء','بدلة مستكشف الفضاء']],avatarAccessory:[['Ankh necklace','Small golden crown','Explorer cap','Round glasses','Golden hair bow','No extra accessory'],['قلادة عنخ','تاج ذهبي صغير','قبعة مستكشف','نظارات دائرية','فيونكة ذهبية','بدون إكسسوار']],avatarSkin:[['Keep my original tone','Warm olive','Golden caramel','Rich brown','Deep brown'],['احتفظ بلوني الأصلي','قمحي دافئ','كراميل ذهبي','بني غني','بني داكن']],avatarHairColor:[['Natural black','Chestnut brown','Warm auburn','Golden brown'],['أسود طبيعي','بني كستنائي','بني محمر دافئ','بني ذهبي']],avatarEyes:[['Deep brown','Hazel','Bright blue','Emerald green'],['بني داكن','عسلي','أزرق لامع','أخضر زمردي']],avatarExpression:[['Friendly smile','Big joyful smile','Excited explorer','Thoughtful smile'],['ابتسامة ودودة','ابتسامة فرِحة','مستكشف متحمس','ابتسامة متأملة']],avatarColor:[['Nile teal','Pyramid blue','Coral red','Royal violet','Sun gold'],['فيروزي النيل','أزرق الأهرامات','أحمر مرجاني','بنفسجي ملكي','ذهبي الشمس']]};Object.entries(opts).forEach(([id,langs])=>{const el=$(id);if(el)Array.from(el.options).forEach((o,i)=>o.textContent=langs[ar?1:0][i])});const d=$('avatarPickerDesc');if(d)d.textContent=ar?'اختر بطلاً ثم صمّم مظهراً متناسقاً له.':'Choose a hero, then design a coordinated look.'}
-
+function paintAvatarNode(id,portrait,label){const node=$(id);if(!node)return;const safe=['omar','laila','youssef','nour'].includes(portrait)?portrait:'omar';node.src=`assets/avatar-${safe}.png`;node.alt=label||'Egyptian explorer'}
+function translateAvatarControls(){const d=$('avatarPickerDesc');if(d)d.textContent=state.lang==='ar'?'اختر واحدة من الشخصيات المصرية الكرتونية الأربع.':'Choose one of the four original chibi Egyptian kids.'}
 function updateAvatarSwatches(){const look=getAvatarLook();document.querySelectorAll('.look-swatches').forEach(group=>group.querySelectorAll('.look-swatch').forEach(button=>button.classList.toggle('selected',button.dataset.color===look[group.dataset.lookPart])))}
 
 const $=id=>document.getElementById(id);
@@ -546,7 +524,7 @@ function renderCurriculum(i,box){
 function renderHomework(i,box){
  const rows=HOMEWORK[i],key='mathQuestHomework-'+i,done=JSON.parse(localStorage.getItem(key)||'[]');
  box.innerHTML='<div class=\"homework-list\">'+rows.map((r,n)=>'<article class=\"homework-item '+(done.includes(n)?'done':'')+'\"><span class=\"homework-number\">'+digits(n+1)+'</span><div class=\"homework-task\"><small>'+(state.lang==='ar'?'واجب منزلي':'HOMEWORK')+'</small><h3>'+r[state.lang==='ar'?1:0]+'</h3><div class=\"homework-answer\"><input inputmode=\"numeric\" aria-label=\"'+(state.lang==='ar'?'إجابتك':'Your answer')+'\" id=\"homeworkAnswer'+n+'\" value=\"'+(done.includes(n)?r[2]:'')+'\"><button class=\"btn green\" data-homework-check=\"'+n+'\">'+(done.includes(n)?'✓ '+(state.lang==='ar'?'مكتمل':'Done'):(state.lang==='ar'?'تحقق':'Check'))+'</button></div><p id=\"homeworkFeedback'+n+'\" class=\"homework-feedback\"></p></div></article>').join('')+'</div>';
- box.querySelectorAll('[data-homework-check]').forEach(b=>b.onclick=()=>{const n=+b.dataset.homeworkCheck,input=$('homeworkAnswer'+n),fb=$('homeworkFeedback'+n),value=String(input.value).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));if(+value===rows[n][2]){const completed=JSON.parse(localStorage.getItem(key)||'[]');if(!completed.includes(n))completed.push(n);localStorage.setItem(key,JSON.stringify(completed));fb.textContent=state.lang==='ar'?'إجابة صحيحة! أحسنت ⭐':'Correct! Great work ⭐';fb.className='homework-feedback correct';b.textContent=state.lang==='ar'?'✓ مكتمل':'✓ Done';b.closest('.homework-item').classList.add('done');state.xp+=5;state.coins+=1;persist()}else{fb.textContent=state.lang==='ar'?'حاول مرة أخرى، أنت تستطيع!':'Try again—you can do it!';fb.className='homework-feedback'}});
+ box.querySelectorAll('[data-homework-check]').forEach(b=>b.onclick=()=>{const n=+b.dataset.homeworkCheck;if(done.includes(n))return;const input=$('homeworkAnswer'+n),fb=$('homeworkFeedback'+n),value=String(input.value).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));state.subject='math';state.mission='mathHomework';window.MathFeedback?.attempt(+value===rows[n][2]);if(+value===rows[n][2]){const completed=JSON.parse(localStorage.getItem(key)||'[]');if(!completed.includes(n))completed.push(n);localStorage.setItem(key,JSON.stringify(completed));fb.textContent=state.lang==='ar'?'إجابة صحيحة! أحسنت ⭐':'Correct! Great work ⭐';fb.className='homework-feedback correct';b.textContent=state.lang==='ar'?'✓ مكتمل':'✓ Done';b.closest('.homework-item').classList.add('done');state.xp+=5;state.coins+=1;persist()}else{fb.textContent=state.lang==='ar'?'حاول مرة أخرى، أنت تستطيع!':'Try again—you can do it!';fb.className='homework-feedback'}});
  addMathTopicPicker(box,renderHomework);
 }
 function renderSubjectGames(i,box){
@@ -594,10 +572,10 @@ function renderAssessment(i,box){
  const questions=(state.lang==='ar'?bankAr:bank)[i];let qi=0,score=0;
  function draw(){const q=questions[qi];box.innerHTML='<div class=\"assessment-card\"><div class=\"assessment-progress\">'+(state.lang==='ar'?'السؤال ':'Question ')+digits(qi+1)+' / '+digits(questions.length)+'</div><h3>'+q[0]+'</h3><div class=\"assessment-answers\">'+q[2].map(v=>'<button class=\"assessment-answer\" data-test-answer=\"'+v+'\">'+digits(v)+'</button>').join('')+'</div><p class=\"assessment-feedback\" id=\"assessmentFeedback\"></p></div>'}
  draw();
- box.onclick=e=>{const b=e.target.closest('[data-test-answer]');if(!b)return;const q=questions[qi],ok=+b.dataset.testAnswer===q[1];score+=ok?1:0;box.querySelectorAll('[data-test-answer]').forEach(x=>x.disabled=true);$('assessmentFeedback').textContent=ok?(state.lang==='ar'?'إجابة صحيحة! ⭐':'Correct! ⭐'):(state.lang==='ar'?'الإجابة الصحيحة: ':'Correct answer: ')+digits(q[1]);$('assessmentFeedback').className='assessment-feedback '+(ok?'correct':'');setTimeout(()=>{qi++;if(qi<questions.length)draw();else{state.xp+=score*5;if(score>=2)state.stars+=1;state.coins+=score;persist();box.onclick=null;box.innerHTML='<div class=\"assessment-finish\"><span>🏆</span><h3>'+(state.lang==='ar'?'انتهى الاختبار':'Test complete')+'</h3><p>'+digits(score)+' / '+digits(questions.length)+' · '+(state.lang==='ar'?'حصلت على نقاط ومكافآت':'You earned score and rewards')+'</p><button class=\"btn\" id=\"assessmentBack\">'+(state.lang==='ar'?'عودة للمادة':'Back to subject')+'</button></div>';const back=$('assessmentBack');back.onclick=()=>openWorld(state.world)}},700)}
+ box.onclick=e=>{const b=e.target.closest('[data-test-answer]');if(!b)return;const q=questions[qi],ok=+b.dataset.testAnswer===q[1];state.subject='math';state.mission='mathAssessment';window.MathFeedback?.attempt(ok);score+=ok?1:0;box.querySelectorAll('[data-test-answer]').forEach(x=>x.disabled=true);$('assessmentFeedback').textContent=ok?(state.lang==='ar'?'إجابة صحيحة! ⭐':'Correct! ⭐'):(state.lang==='ar'?'الإجابة الصحيحة: ':'Correct answer: ')+digits(q[1]);$('assessmentFeedback').className='assessment-feedback '+(ok?'correct':'');setTimeout(()=>{qi++;if(qi<questions.length)draw();else{state.xp+=score*5;if(score>=2)state.stars+=1;state.coins+=score;persist();box.onclick=null;box.innerHTML='<div class=\"assessment-finish\"><span>🏆</span><h3>'+(state.lang==='ar'?'انتهى الاختبار':'Test complete')+'</h3><p>'+digits(score)+' / '+digits(questions.length)+' · '+(state.lang==='ar'?'حصلت على نقاط ومكافآت':'You earned score and rewards')+'</p><button class=\"btn\" id=\"assessmentBack\">'+(state.lang==='ar'?'عودة للمادة':'Back to subject')+'</button></div>';const back=$('assessmentBack');back.onclick=()=>openWorld(state.world)}},700)}
  addMathTopicPicker(box,renderAssessment);
 }
-function openLanguageArcade(box,language){return window.renderLanguageArcade?.(box,language,{state,digits,persist,renderReadingCoach})}
+function openLanguageArcade(box,language){state.subject=language;state.mission='language_'+language+'_practice';return window.renderLanguageArcade?.(box,language,{state,digits,persist,attempt:ok=>window.MathFeedback?.attempt(ok),renderReadingCoach})}
 function renderArabicArcade(box){return openLanguageArcade(box,'arabic')}
 function renderReadingCoach(box,language,onBack){
  const en=language==='english',rows=en?[
@@ -685,7 +663,7 @@ function renderOtherSubject(subject,section,box){
  }else if(section==='homework'){
   const key='meDemoHomework-'+subject;let done=[];try{done=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
   box.innerHTML='<div class="homework-list">'+data.questions.map((q,n)=>{const answers=ar?q.arOptions:q.options;return '<article class="homework-item '+(done.includes(n)?'done':'')+'"><span class="homework-number">'+digits(n+1)+'</span><div class="homework-task"><small>'+(ar?'واجب منزلي':'HOMEWORK')+'</small><h3>'+(ar?q.ar:q.en)+'</h3><label class="homework-answer"><input aria-label="'+(ar?'إجابتك':'Your answer')+'" id="otherHomework'+n+'" value="'+(done.includes(n)?answers[q.answer]:'')+'" '+(done.includes(n)?'disabled':'')+'><button class="btn green" data-other-homework="'+n+'" '+(done.includes(n)?'disabled':'')+'>'+(done.includes(n)?'✓ '+(ar?'مكتمل':'Done'):(ar?'تحقق':'Check'))+'</button></label><p id="otherHomeworkFeedback'+n+'" class="homework-feedback"></p></div></article>'}).join('')+'</div>';
-  box.querySelectorAll('[data-other-homework]').forEach(b=>b.onclick=()=>{const n=+b.dataset.otherHomework,q=data.questions[n],input=$('otherHomework'+n),feedback=$('otherHomeworkFeedback'+n),value=input.value.trim().toLocaleLowerCase(),answers=ar?q.arOptions:q.options;if(value===String(answers[q.answer]).toLocaleLowerCase()){let completed=[];try{completed=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}if(!completed.includes(n)){completed.push(n);localStorage.setItem(key,JSON.stringify(completed));state.xp+=5;state.coins+=1;persist()}feedback.textContent=ar?'إجابة صحيحة! أحسنت ⭐':'Correct! Great work ⭐';feedback.className='homework-feedback correct';b.disabled=true;b.textContent='✓ '+(ar?'مكتمل':'Done');input.disabled=true;b.closest('.homework-item').classList.add('done')}else{feedback.textContent=t('answerRetry');feedback.className='homework-feedback'}});
+  box.querySelectorAll('[data-other-homework]').forEach(b=>b.onclick=()=>{const n=+b.dataset.otherHomework,q=data.questions[n],input=$('otherHomework'+n),feedback=$('otherHomeworkFeedback'+n),value=input.value.trim().toLocaleLowerCase(),answers=ar?q.arOptions:q.options;state.subject=subject;state.mission=subject+'_homework';window.MathFeedback?.attempt(value===String(answers[q.answer]).toLocaleLowerCase());if(value===String(answers[q.answer]).toLocaleLowerCase()){let completed=[];try{completed=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}if(!completed.includes(n)){completed.push(n);localStorage.setItem(key,JSON.stringify(completed));state.xp+=5;state.coins+=1;persist()}feedback.textContent=ar?'إجابة صحيحة! أحسنت ⭐':'Correct! Great work ⭐';feedback.className='homework-feedback correct';b.disabled=true;b.textContent='✓ '+(ar?'مكتمل':'Done');input.disabled=true;b.closest('.homework-item').classList.add('done')}else{feedback.textContent=t('answerRetry');feedback.className='homework-feedback'}});
  }else if(section==='classroom'){
   box.innerHTML='<article class="classroom-card"><span class="classroom-teacher">👩🏻‍🏫</span><div><span class="map-kicker">'+(ar?'فصل المادة':'SUBJECT CLASS')+'</span><h3>'+name+' · '+gradeLabel()+'</h3><p>'+(ar?'انضم إلى درس تفاعلي قصير وتدرّب مع معلمك.':'Join a short guided lesson and practise with your teacher.')+'</p><button class="btn blue" id="startOtherClass">'+(ar?'ابدأ الدرس':'Start classroom lesson')+' 🏫</button></div></article>';
   $('startOtherClass').onclick=()=>renderOtherActivity(subject,'classroom',box);
@@ -711,7 +689,7 @@ function renderOtherActivity(subject,kind,box){
  const data=OTHER_SUBJECT_DATA[subject],ar=state.lang==='ar';let qi=0,score=0;
  const title=kind==='games'?(ar?'لعبة الكلمات':'Word challenge'):kind==='quizzes'?(ar?'اختبار '+t(SUBJECTS.find(x=>x.id===subject).key):t(SUBJECTS.find(x=>x.id===subject).key)+' quiz'):(ar?'درس تفاعلي':'Interactive class');
  function draw(){const q=data.questions[qi],question=ar?q.ar:q.en,options=ar?q.arOptions:q.options;box.innerHTML='<div class="assessment-card"><div class="assessment-progress">'+title+' · '+(ar?'السؤال ':'Question ')+digits(qi+1)+' / '+digits(data.questions.length)+'</div><h3>'+question+'</h3><div class="assessment-answers">'+options.map((v,n)=>'<button class="assessment-answer" data-other-answer="'+n+'">'+v+'</button>').join('')+'</div><p class="assessment-feedback" id="otherActivityFeedback"></p></div>';
-  box.querySelectorAll('[data-other-answer]').forEach(button=>button.onclick=()=>{const ok=+button.dataset.otherAnswer===q.answer;score+=ok?1:0;box.querySelectorAll('[data-other-answer]').forEach(x=>x.disabled=true);const feedback=$('otherActivityFeedback');feedback.textContent=ok?(ar?'إجابة صحيحة! ⭐':'Correct! ⭐'):(ar?'الإجابة الصحيحة: ':'Correct answer: ')+options[q.answer];feedback.className='assessment-feedback '+(ok?'correct':'');setTimeout(()=>{qi++;if(qi<data.questions.length)draw();else finish()},550)});
+  box.querySelectorAll('[data-other-answer]').forEach(button=>button.onclick=()=>{const ok=+button.dataset.otherAnswer===q.answer;state.subject=subject;state.mission=subject+'_'+kind;window.MathFeedback?.attempt(ok);score+=ok?1:0;box.querySelectorAll('[data-other-answer]').forEach(x=>x.disabled=true);const feedback=$('otherActivityFeedback');feedback.textContent=ok?(ar?'إجابة صحيحة! ⭐':'Correct! ⭐'):(ar?'الإجابة الصحيحة: ':'Correct answer: ')+options[q.answer];feedback.className='assessment-feedback '+(ok?'correct':'');setTimeout(()=>{qi++;if(qi<data.questions.length)draw();else finish()},550)});
  }
  function finish(){state.xp+=score*5;state.coins+=score;if(score>=2)state.stars+=1;persist();box.innerHTML='<div class="assessment-finish"><span>🏆</span><h3>'+(ar?'انتهى النشاط':'Activity complete')+'</h3><p>'+digits(score)+' / '+digits(data.questions.length)+' · '+(ar?'حصلت على نقاط ومكافآت':'You earned score and rewards')+'</p><button class="btn" id="otherActivityAgain">'+(ar?'العب مرة أخرى':'Play again')+'</button></div>'; $('otherActivityAgain').onclick=()=>renderOtherActivity(subject,kind,box)}
  draw();
@@ -734,40 +712,39 @@ function showSubjectSection(section){
 }
 // Editable dimensional explorer avatar. Appearance is stored in the player's profile.
 function paintAvatar(){
- const portrait=state.avatarPortrait||({"🧒🏻":"omar","👧🏻":"laila","👦🏽":"youssef","👩🏽‍🚀":"nour"}[state.avatar]||"omar");
+ const portrait=['omar','laila','youssef','nour'].includes(state.avatarPortrait)?state.avatarPortrait:'omar';
  const name=$("playerName")?.value?.trim()||state.name||"Your Explorer";
- paintAvatarNode("avatarPortrait",portrait,`${name}, custom Egyptian explorer`);
+ paintAvatarNode("homeAvatar",portrait,name);
  const preview=$("avatarNamePreview");if(preview)preview.textContent=name;
+ window.PuterLearning?.updateCompanionImages();
 }
 function syncAvatarControls(){
- $("avatarGrid").querySelectorAll(".avatar-card").forEach(card=>card.classList.toggle("selected",card.dataset.avatar===avatarChoice));
- const look=getAvatarLook();$("avatarHairStyle").value=look.hairStyle;$("avatarOutfitStyle").value=look.outfitStyle;$("avatarAccessory").value=look.accessory;updateAvatarSwatches();paintAvatar();
+ if(!['omar','laila','youssef','nour'].includes(state.avatarPortrait)){state.avatarPortrait='omar';state.avatar='🧒🏻'}
+ const cards=$("avatarGrid").querySelectorAll(".avatar-card");
+ cards.forEach(card=>{
+  card.classList.toggle("selected",card.dataset.portrait===state.avatarPortrait);
+  const img=card.querySelector("img");if(img)img.src=`assets/avatar-${card.dataset.portrait}.png`;
+ });
+ avatarChoice=cards.length?([...cards].find(x=>x.dataset.portrait===state.avatarPortrait)?.dataset.avatar||'🧒🏻'):'🧒🏻';
+ paintAvatar();
 }
-function resetAvatarRender(){state.avatarImage="";const note=$("avatarAIStatus");if(note)note.textContent=state.lang==="ar"?"تم تغيير الاختيارات. اضغط أنشئ المظهر لإعادة رسم الشخصية كاملة.":"Your choices changed. Press Create this look to redraw the complete character."}
 $("playerName").addEventListener("input",paintAvatar);
-function randomFrom(values){return values[Math.floor(Math.random()*values.length)]}
-$("randomAvatar").onclick=()=>{
- const cards=Array.from($("avatarGrid").querySelectorAll(".avatar-card")),choice=randomFrom(cards);if(choice)choice.click();
- resetAvatarRender();state.avatarLook={...getAvatarLook(),hairStyle:randomFrom(["classic","short","braids","bun","covered"]),outfitStyle:randomFrom(["explorer","royal","nile","desert","galaxy"]),accessory:randomFrom(["ankh","crown","cap","glasses","bow","none"]),color:randomFrom(["teal","blue","coral","violet","gold"]),skinTone:randomFrom(["same","olive","caramel","brown","deep"]),hairTint:randomFrom(["black","brown","auburn","golden"]),eyes:randomFrom(["brown","hazel","blue","green"]),expression:randomFrom(["smile","joyful","excited","thoughtful"])};
- syncAvatarControls();persist();window.PuterLearning?.makeAvatar();
-};
 $("avatarGrid").querySelectorAll(".avatar-card").forEach(b=>b.onclick=()=>{
- avatarChoice=b.dataset.avatar;state.avatar=b.dataset.avatar;state.avatarPortrait=b.dataset.portrait||"omar";resetAvatarRender();syncAvatarControls();persist();
+ avatarChoice=b.dataset.avatar;state.avatar=b.dataset.avatar;state.avatarPortrait=b.dataset.portrait;
+ state.avatarImage="";syncAvatarControls();persist();
 });
-$("avatarHairStyle").onchange=e=>{resetAvatarRender();state.avatarLook={...getAvatarLook(),hairStyle:e.target.value};syncAvatarControls();persist()};
-$("avatarOutfitStyle").onchange=e=>{resetAvatarRender();state.avatarLook={...getAvatarLook(),outfitStyle:e.target.value};syncAvatarControls();persist()};
-$("avatarAccessory").onchange=e=>{resetAvatarRender();state.avatarLook={...getAvatarLook(),accessory:e.target.value};syncAvatarControls();persist()};
-$("avatarColor").onchange=e=>{resetAvatarRender();state.avatarLook={...getAvatarLook(),color:e.target.value};syncAvatarControls();persist()};
-$("avatarSkin").onchange=e=>{resetAvatarRender();state.avatarLook={...getAvatarLook(),skinTone:e.target.value};syncAvatarControls();persist()};
-$("avatarHairColor").onchange=e=>{resetAvatarRender();state.avatarLook={...getAvatarLook(),hairTint:e.target.value};syncAvatarControls();persist()};
-$("avatarEyes").onchange=e=>{resetAvatarRender();state.avatarLook={...getAvatarLook(),eyes:e.target.value};syncAvatarControls();persist()};
-$("avatarExpression").onchange=e=>{resetAvatarRender();state.avatarLook={...getAvatarLook(),expression:e.target.value};syncAvatarControls();persist()};
-
-$("applyAvatarLook").onclick=()=>window.PuterLearning?.makeAvatar();
-$("startAdventure").onclick=()=>{state.name=$("playerName").value.trim()||(state.lang==='ar'?'مستكشف':'Explorer');state.age=+$("playerAge").value;state.school=$("playerSchool").value;state.avatar=avatarChoice;state.avatarPortrait=document.querySelector(`.avatar-card[data-avatar="${avatarChoice}"]`)?.dataset.portrait||state.avatarPortrait||"omar";profileEditing=false;$("profileCancel").hidden=true;$("startAdventure").innerHTML='🚀 <span data-i18n="startAdventure">'+t('startAdventure')+'</span>';persist();renderMap();show("mapScreen")};
+$("startAdventure").onclick=()=>{
+ state.name=$("playerName").value.trim()||(state.lang==='ar'?'مستكشف':'Explorer');
+ state.age=+$("playerAge").value;state.school=$("playerSchool").value;
+ state.avatar=avatarChoice;state.avatarImage="";
+ state.avatarPortrait=['omar','laila','youssef','nour'].includes(state.avatarPortrait)?state.avatarPortrait:'omar';
+ profileEditing=false;$("profileCancel").hidden=true;
+ $("startAdventure").innerHTML='🚀 <span data-i18n="startAdventure">'+t('startAdventure')+'</span>';
+ persist();renderMap();show("mapScreen")
+};
 function showProfileEditor(){
  state.name=state.name||'';$("playerName").value=state.name;$("playerAge").value=String(state.age||9);$("playerSchool").value=state.school||'';
- avatarChoice=state.avatar||"🧒🏻";syncAvatarControls();
+ syncAvatarControls();
  profileEditing=true;$("profileCancel").hidden=false;localize();paintAvatar();show("profileScreen");window.scrollTo({top:0,behavior:"smooth"});
 }
 function closeUtility(){document.querySelectorAll('.utility-backdrop').forEach(x=>x.hidden=true)}
@@ -861,7 +838,7 @@ function beginMission(){
 }
 function renderGameText(){$("gameTitle").textContent=t(state.mission);$("gameScore").textContent=digits(state.score);$("gameTimer").textContent=formatClock(state.time);$("gameHint").textContent=t(state.mission+"Help")||"";updateGameHUD()}
 function updateGameHUD(){let total=state.mission==="boxPuzzle"?5:state.mission==="numberTrader"?1:state.mission==="cookingGame"?3:10;$ ("gameHearts").textContent="❤️".repeat(Math.max(0,state.hearts))+"🖤".repeat(3-Math.max(0,state.hearts));$("gameCombo").textContent="🔥 "+digits(state.combo);$("gameQuestionCount").textContent=digits(Math.min(state.qIndex,total))+" / "+digits(total);$("gameProgressFill").style.width=(Math.min(state.qIndex,total)/total*100)+"%"}
-function recordTrial(ok){state.attemptsTotal=(state.attemptsTotal||0)+1;if(ok)state.attemptsCorrect=(state.attemptsCorrect||0)+1}
+function recordTrial(ok){state.attemptsTotal=(state.attemptsTotal||0)+1;if(ok)state.attemptsCorrect=(state.attemptsCorrect||0)+1;const stats=state.answerStats||(state.answerStats={bySubject:{},byGame:{},bySubjectGame:{}}),subject=String(state.subject||'math'),game=String(state.mission||'practice');function add(bucket,key){const row=bucket[key]||(bucket[key]={total:0,correct:0,wrong:0});row.total++;if(ok)row.correct++;else row.wrong++}add(stats.bySubject,subject);add(stats.byGame,game);add(stats.bySubjectGame,subject+'::'+game);state.lastAnswer={correct:!!ok,subject,game,at:new Date().toISOString()};try{persist()}catch(e){console.warn('Could not save answer analytics',e)}}
 function cheerSound(){if(state.soundEnabled===false)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),t=c.currentTime;[523.25,659.25,783.99,1046.5].forEach((hz,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(hz,t+i*.065);g.gain.setValueAtTime(.0001,t+i*.065);g.gain.exponentialRampToValueAtTime(.11,t+i*.065+.025);g.gain.exponentialRampToValueAtTime(.0001,t+i*.065+.32);o.connect(g);g.connect(c.destination);o.start(t+i*.065);o.stop(t+i*.065+.34)});const n=Math.floor(c.sampleRate*.34),buf=c.createBuffer(1,n,c.sampleRate),data=buf.getChannelData(0);for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*(Math.random()<.54?.7:.15);for(let i=0;i<6;i++){const src=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter();src.buffer=buf;f.type='highpass';f.frequency.value=850;g.gain.setValueAtTime(.0001,t+.06+i*.038);g.gain.exponentialRampToValueAtTime(.17,t+.075+i*.038);g.gain.exponentialRampToValueAtTime(.0001,t+.2+i*.038);src.connect(f);f.connect(g);g.connect(c.destination);src.start(t+.06+i*.038);src.stop(t+.21+i*.038)}setTimeout(()=>c.close(),900)}catch{}}
 function celebrateCorrect(){cheerSound();const host=$('gamePlayArea')||document.body;host.querySelector('.me-cheer')?.remove();const d=document.createElement('div');d.className='me-cheer';d.setAttribute('role','status');d.innerHTML='<span>👏</span><b>'+(state.lang==='ar'?'أحسنت! رائع!':'Great job! Amazing!')+'</b><span>🎉</span>';host.appendChild(d);if(typeof confetti==='function')confetti();setTimeout(()=>d.remove(),1050)}
 window.MathFeedback={attempt:recordTrial,celebrate:celebrateCorrect};
@@ -1078,4 +1055,4 @@ function wrongFeedback(){recordTrial(false);$("gameMessage").textContent="💡 "
 function finishMission(success){if(state.finished)return;state.finished=true;stopTimer();stopShooter();let total=state.mission==="boxPuzzle"?5:state.mission==="numberTrader"?1:state.mission==="cookingGame"?3:10;let stars=success?(state.correct>=Math.ceil(total*.8)?3:state.correct>=Math.ceil(total*.5)?2:state.correct>=Math.ceil(total*.3)?1:0):state.correct>=Math.ceil(total*.3)?1:0;success=stars>0;let bonus=stars*15;state.resultStars=stars;state.resultBonus=bonus;state.resultSuccess=success;state.stars+=stars;state.coins+=bonus;state.xp+=stars*20;if(stars>0){let rewardPool=[{name:"gem",icon:"💎"},{name:"scarab",icon:"🪲"},{name:"compass",icon:"🧭"},{name:"goldCoin",icon:"🪙"},{name:"sailboat",icon:"⛵"}];let reward=rewardPool[rand(0,rewardPool.length-1)];state.inventory.push(reward);if(!state.badges.includes("firstWin"))state.badges.push("firstWin");}if(state.correct>=5&&!state.badges.includes("mathAce"))state.badges.push("mathAce");if(stars>0&&state.world===state.unlocked-1&&!state.cleared.includes(state.world)){state.cleared.push(state.world);state.unlocked=Math.min(7,state.unlocked+1)}if(state.cleared.length>=3&&!state.badges.includes("egyptExplorer"))state.badges.push("egyptExplorer");if(state.cleared.length>=7&&!state.badges.includes("allWorlds"))state.badges.push("allWorlds");persist();renderResult(stars,bonus,success);show("resultScreen")}
 function renderResult(stars=state.resultStars,bonus=state.resultBonus,success=state.resultSuccess!==false){$("resultStars").textContent=stars?"⭐".repeat(stars):"💪";$("resultMessage").textContent=success?t("perfect"):t("missionFailed");$("resultRewards").textContent=`${t("score")}: ${digits(state.score)} · 🔥 ${digits(state.bestCombo)} · ${t("youEarned")} ${digits(bonus)} ${t("coinsWord")} · ${digits(stars)} ${t("starsWord")}`;$("resultWorld").textContent=t("nextMission")}
 load();state.grade=window.PAGE_GRADE||state.grade||3;window.MathGrade=()=>gradeNumber();state.avatarPortrait=state.avatarPortrait||({"🧒🏻":"omar","👧🏻":"laila","👦🏽":"youssef","👩🏽‍🚀":"nour"}[state.avatar]||"omar");avatarChoice=state.avatar||avatarChoice;if(!Array.from($("avatarGrid").querySelectorAll(".avatar-card")).some(c=>c.dataset.avatar===avatarChoice))avatarChoice="🧒🏻";$("avatarGrid").querySelectorAll(".avatar-card").forEach(c=>c.classList.toggle("selected",c.dataset.avatar===avatarChoice));if(state.lang!=="en"&&state.lang!=="ar")state.lang="en";localize();syncAvatarControls();if(state.name){$("playerName").value=state.name;$("playerAge").value=state.age;$("playerSchool").value=state.school||"";show("mapScreen");renderMap()}else{show("profileScreen")}
-</script><script>renderMap();show('mapScreen');</script><script src="enhance.js"></script><script src="learning-hub.js"></script><script src="tower-defense.js"></script><script src="race-competition.js"></script><script src="queen-rescue.js"></script><script src="curriculum-games.js"></script><script src="/socket.io/socket.io.js"></script><script src="cloud-profiles.js?v=grade-curriculum-2"></script></body></html>
+</script><script>renderMap();show('mapScreen');</script><script src="enhance.js"></script><script src="learning-hub.js"></script><script src="tower-defense.js"></script><script src="race-competition.js"></script><script src="queen-rescue.js"></script><script src="curriculum-games.js"></script><script src="/socket.io/socket.io.js"></script><script src="cloud-profiles.js?v=questy-shared-refresh-race-fix-20261217g"></script></body></html>
