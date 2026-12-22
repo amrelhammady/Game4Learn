@@ -258,3 +258,76 @@ body{background:#dceff0}.app{background:linear-gradient(180deg,#bfe8ed 0%,#f8e9c
  .chibi-avatar-picker .avatar-card .face img{width:64px!important;height:76px!important}
  .welcome-avatar img,.welcome-avatar .avatar-composite{width:36px!important;height:42px!important;flex-basis:36px!important}
 }
+
+
+/* Questorya usability foundation — consistent interaction, accessibility and responsive layouts */
+:root{
+  --q-focus:#155f9a;
+  --q-ink:#173653;
+  --q-muted:#63798b;
+  --q-surface:#fffdf7;
+  --q-border:#e8dcc5;
+  --q-radius:20px;
+  --q-tap:46px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,a,input,select,textarea,[role="button"]{touch-action:manipulation}
+button,a{ -webkit-tap-highlight-color:transparent }
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{
+  outline:3px solid var(--q-focus)!important;
+  outline-offset:3px!important;
+  box-shadow:0 0 0 5px #8ed7ee66!important;
+}
+:where(button,a,[role="button"]){min-height:var(--q-tap)}
+:where(input,select,textarea){min-height:var(--q-tap);font-size:16px}
+:where(button):disabled{cursor:not-allowed;filter:grayscale(.18)}
+:where(.panel,.world-card,.feature,.subject-map-section,.game-panel){overflow-wrap:anywhere}
+:where(.muted,.map-instruction,.subject-sections-wrap>p){color:var(--q-muted)}
+:where(.panel,.world-card,.feature,.subject-map-section,.game-panel){scroll-margin-top:100px}
+:where(.avatar-card,.world-card,.mission-card,.subject-section-card,.answer-btn){
+  -webkit-user-select:none;user-select:none;
+}
+:where(.btn,.icon-action,.answer-btn,.subject-back,.map-pin,.reward-stat){
+  -webkit-tap-highlight-color:transparent;
+}
+:where(.btn,.icon-action,.answer-btn,.subject-back):active{filter:brightness(.97)}
+/* Avoid tiny controls and cramped card grids on phones. */
+@media(max-width:700px){
+  main{padding:14px 12px 34px}
+  .topbar{gap:8px;padding:9px 12px}
+  .top-actions{gap:7px}
+  .hud-chip,.score-badge{padding:6px 9px;font-size:12px}
+  .icon-action{width:var(--q-tap);height:var(--q-tap);flex:0 0 var(--q-tap)}
+  .student-welcome{align-items:flex-start;flex-wrap:wrap;padding:15px}
+  .welcome-avatar{min-width:0}
+  .student-rewards{grid-template-columns:1fr}
+  .subject-map-section{padding:12px}
+  .subject-map-heading,.subject-sections-wrap{align-items:flex-start;flex-direction:column}
+  .subject-sections-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .world-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mission-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .market-items{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .answers{gap:10px}
+  .answer-btn{flex:1 1 40%;min-width:0;padding:12px 10px}
+  .game-top,.game-info{align-items:flex-start}
+}
+@media(max-width:390px){
+  .subject-sections-grid{grid-template-columns:1fr}
+  .world-cards{grid-template-columns:1fr}
+  .welcome-avatar{width:100%}
+  .map-pin{min-width:76px}
+  .map-pin .pin-icon{width:52px;height:52px}
+  .map-pin .pin-label{font-size:10px}
+}
+/* Respect the learner's motion preferences while retaining clear feedback. */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}
