@@ -34,6 +34,13 @@
  function apply(el,s){
   if(!el)return;
   let src=el.getAttribute('src')||'';
+  // Promote the selected original portrait PNG to its matching articulated SVG rig.
+  // This keeps the same embedded artwork while allowing the individual limb groups to move.
+  const portrait=src.match(/(avatar-(omar|laila|nour|youssef))\.png((?:\?[^#]*)?)(?:#.*)?$/i);
+  if(portrait){
+   const base=src.split('#')[0].replace(/avatar-(omar|laila|nour|youssef)\.png/i,'avatar-$2-rig.svg');
+   src=base;
+  }
   const isRig=/avatar-(?:omar|laila|youssef|nour)-rig\.svg(?:[?#]|$)/.test(src)||/avatar-(?:omar|laila|youssef|nour)-rig\.svg(?:[?#]|$)/.test(el.dataset.aiMotionBase||'');
   el.classList.remove(...Array.from(el.classList).filter(c=>c.startsWith('avatar-motion-')));
   if(!isRig){void el.offsetWidth;el.classList.add('avatar-motion-'+s);}
