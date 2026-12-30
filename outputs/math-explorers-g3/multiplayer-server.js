@@ -32,8 +32,9 @@ function readAuthCookie(req) {
   if (!part) return '';
   try { return decodeURIComponent(part.slice(AUTH_COOKIE.length + 1)); } catch { return ''; }
 }
-function clearAuthCookie(res) {
-  res.setHeader('Set-Cookie', AUTH_COOKIE + '=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0' + (process.env.NODE_ENV === 'production' ? '; Secure' : ''));
+function clearAuthCookie(res, req) {
+  const secure = req && (req.secure || req.get('x-forwarded-proto') === 'https') ? '; Secure' : '';
+  res.setHeader('Set-Cookie', AUTH_COOKIE + '=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0' + secure);
 }
 app.post('/api/session', express.json({limit:'8kb'}), async (req,res) => {
   res.setHeader('Cache-Control','no-store');
@@ -48,7 +49,7 @@ app.post('/api/session', express.json({limit:'8kb'}), async (req,res) => {
     res.setHeader('Set-Cookie', AUTH_COOKIE + '=' + encodeURIComponent(token) + '; HttpOnly; SameSite=Lax; Path=/; Max-Age=3600' + secure);
     return res.json({ok:true,role:profile.role,grade:profile.grade || 3});
   } catch {
-    clearAuthCookie(res);
+    clearAuthCookie(res, req);
     return res.status(401).json({error:'Sign-in could not be verified. Please sign in again.'});
   }
 });
