@@ -16,17 +16,79 @@ const MESSAGES = new Set(['Hello!','Let’s solve a quest!','Great job!','Follow
 app.disable('x-powered-by');
 app.use((_req,res,next)=>{res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');res.setHeader('X-Frame-Options','DENY');next()});
 app.get('/api/config',(_req,res)=>res.json({url:process.env.SUPABASE_URL||'',key:process.env.SUPABASE_ANON_KEY||''}));
-app.use((req,res,next)=>{if(/^\/(supabase|node_modules)(\/|$)/i.test(req.path)||/\.(sql|ya?ml|md|json|bat|tmp|log)$/i.test(req.path)||req.path.startsWith('/.'))return res.sendStatus(404);next()});
-app.use(express.static(__dirname,{dotfiles:'deny'}));
-app.get('/health', (_req,res) => res.json({ ok:true, service:'Math Explorers multiplayer', rooms:rooms.size }));
+app.set('trust proxy', 1);
 const supabaseUrl = process.env.SUPABASE_URL || '';
 const supabaseKey = process.env.SUPABASE_ANON_KEY || '';
 async function supaGet(path, token) {
   if (!supabaseUrl || !supabaseKey || !token) throw new Error('PRESENCE_NOT_CONFIGURED');
-  const response = await fetch(supabaseUrl + path, { headers:{ apikey:supabaseKey, Authorization:'Bearer '+token } , signal:AbortSignal.timeout(5000) });
+  const response = await fetch(supabaseUrl + path, { headers:{ apikey:supabaseKey, Authorization:'Bearer '+token }, signal:AbortSignal.timeout(5000) });
   if (!response.ok) throw new Error('PRESENCE_AUTH_FAILED');
   return response.json();
 }
+const AUTH_COOKIE = 'g4l_access';
+function readAuthCookie(req) {
+  const header = String(req.headers.cookie || '');
+  const part = header.split(';').map(x => x.trim()).find(x => x.startsWith(AUTH_COOKIE + '='));
+  if (!part) return '';
+  try { return decodeURIComponent(part.slice(AUTH_COOKIE.length + 1)); } catch { return ''; }
+}
+function clearAuthCookie(res) {
+  res.setHeader('Set-Cookie', AUTH_COOKIE + '=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0' + (process.env.NODE_ENV === 'production' ? '; Secure' : ''));
+}
+app.post('/api/session', express.json({limit:'8kb'}), async (req,res) => {
+  res.setHeader('Cache-Control','no-store');
+  const token = typeof req.body?.access_token === 'string' ? req.body.access_token : '';
+  if (!token || token.length > 8192) return res.status(400).json({error:'A valid sign-in session is required.'});
+  try {
+    const user = await supaGet('/auth/v1/user', token);
+    const rows = await supaGet('/rest/v1/profiles?select=role,grade&user_id=eq.' + encodeURIComponent(user.id), token);
+    const profile = rows[0];
+    if (!profile || !['student','parent','teacher','admin'].includes(profile.role)) return res.status(403).json({error:'This account has no permitted app role.'});
+    const secure = req.secure || req.get('x-forwarded-proto') === 'https' ? '; Secure' : '';
+    res.setHeader('Set-Cookie', AUTH_COOKIE + '=' + encodeURIComponent(token) + '; HttpOnly; SameSite=Lax; Path=/; Max-Age=3600' + secure);
+    return res.json({ok:true,role:profile.role,grade:profile.grade || 3});
+  } catch {
+    clearAuthCookie(res);
+    return res.status(401).json({error:'Sign-in could not be verified. Please sign in again.'});
+  }
+});
+app.delete('/api/session', (_req,res) => {
+  res.setHeader('Cache-Control','no-store');
+  clearAuthCookie(res);
+  res.status(204).end();
+});
+app.get('/login', (_req,res) => {
+  res.setHeader('Cache-Control','no-store');
+  res.sendFile(path.join(__dirname,'index.html'));
+});
+// Protect page documents on the server as well as the existing client-side UI gate.
+app.use(async (req,res,next) => {
+  const page = req.path === '/' || ['/index.html','/grade1.html','/grade2.html','/world.html'].includes(req.path);
+  if (!page) return next();
+  res.setHeader('Cache-Control','no-store');
+  const token = readAuthCookie(req);
+  if (!token) return res.redirect(302, '/login?next=' + encodeURIComponent(req.originalUrl));
+  try {
+    const user = await supaGet('/auth/v1/user', token);
+    const rows = await supaGet('/rest/v1/profiles?select=role,grade&user_id=eq.' + encodeURIComponent(user.id), token);
+    const profile = rows[0];
+    if (!profile) throw new Error('PROFILE_REQUIRED');
+    const destination = profile.role === 'student'
+      ? (Number(profile.grade) === 1 ? '/grade1.html' : Number(profile.grade) === 2 ? '/grade2.html' : '/index.html')
+      : '/index.html';
+    if (req.path !== destination) return res.redirect(302, destination);
+    req.authUser = user;
+    req.authProfile = profile;
+    return next();
+  } catch {
+    clearAuthCookie(res);
+    return res.redirect(302, '/login?next=' + encodeURIComponent(req.originalUrl));
+  }
+});
+
+app.use((req,res,next)=>{if(/^\/(supabase|node_modules)(\/|$)/i.test(req.path)||/\.(sql|ya?ml|md|json|bat|tmp|log)$/i.test(req.path)||req.path.startsWith('/.'))return res.sendStatus(404);next()});
+app.use(express.static(__dirname,{dotfiles:'deny'}));
+app.get('/health', (_req,res) => res.json({ ok:true, service:'Math Explorers multiplayer', rooms:rooms.size }));
 const VOICE_PASSAGES = {
   ar: new Set([
     'ذهبَ سامي إلى المدرسةِ صباحاً.', 'تسبحُ الأسماكُ في مياهِ النيل.',
