@@ -509,4 +509,4 @@ io.on('connection', socket => {
   });
   socket.on('disconnect',()=>{const auth=socket.data.presence;if(auth?.role==='student'&&auth.learnerId){const p=livePresence.get(auth.learnerId);if(p){p.sockets.delete(socket.id);if(!p.sockets.size){p.online=false;p.activity='offline';p.game='';p.changedAt=Date.now();livePresence.set(auth.learnerId,p);io.to('learner:'+auth.learnerId).emit('presence:status',presenceSnapshot(auth.learnerId))}}}leave(socket)});
 });
-server.listen(PORT,()=>console.log(`Math Explorers multiplayer server listening on http://localhost:${PORT}`));
+server.listen(PORT, '0.0.0.0', () => console.log(`Math Explorers multiplayer server listening on 0.0.0.0:${PORT}`));
